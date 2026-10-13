@@ -1,14 +1,6 @@
-// Home page behaviour (index.html, en/, de/, fr/). The slider, particles and other effects of the
-// old home are gone; the header, cart, quick add and cookie banner keep using their shared scripts.
+// Home page behaviour (index.html, en/, de/, fr/). The header (js/site-header.js), cart, quick add
+// and cookie banner keep using their shared scripts.
 (function () {
-    // White header gets its shadow once the page scrolls
-    const header = document.getElementById('header');
-    if (header) {
-        const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 20);
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-    }
-
     // Hero slider. Timing lives in CSS: the progress bar fills in 7 s and its animationend moves
     // to the next photo, so pausing (hover, focus, pause button) just pauses that animation.
     const hero = document.querySelector('.h-hero[data-slider]');
@@ -161,15 +153,6 @@
             // Malformed data-variants: no badges, quick add still works
         }
     });
-
-    // Mobile menu button reflects its state for screen readers
-    const menuButton = document.getElementById('mobileMenuBtn');
-    const menu = document.getElementById('mobileMenu');
-    if (menuButton && menu && 'MutationObserver' in window) {
-        new MutationObserver(() => {
-            menuButton.setAttribute('aria-expanded', String(menu.classList.contains('active')));
-        }).observe(menu, { attributes: true, attributeFilter: ['class'] });
-    }
 
     // Saved user preferences (cookie-utils.js), as on the other pages
     try {

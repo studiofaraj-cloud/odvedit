@@ -1,0 +1,18 @@
+<!-- site-header:start · generated from src/partials/site-header-checkout.html by `npm run build:header`: edit there, not here -->
+<div class="sh-shell sh-shell--checkout" data-sh>
+    <header class="sh">
+        <div class="sh-wrap sh__inner">
+            <a class="sh__logo" href="{{=homePath}}"><img src="/assets/odvlogo.png" width="361" height="85" alt="l'Olio di Valeria" /></a>
+            <ol class="sh__steps">
+                <li class="is-done"><i class="fas fa-shopping-bag" aria-hidden="true"></i><span data-i18n="chk_cart">{{chk_cart}}</span></li>
+                <li class="is-current" aria-current="step"><i class="fas fa-truck" aria-hidden="true"></i><span data-i18n="chk_shipping_payment">{{chk_shipping_payment}}</span></li>
+                <li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="chk_confirm">{{chk_confirm}}</span></li>
+            </ol>
+            <div class="sh__actions">
+{{=langSwitcher}}
+                <span class="sh__secure"><i class="fas fa-lock" aria-hidden="true"></i><span data-i18n="chk_secure_pay">{{chk_secure_pay}}</span></span>
+            </div>
+        </div>
+    </header>
+</div>
+<!-- site-header:end -->

@@ -525,61 +525,40 @@
     </style>
     <link href="css/common-header.css" rel="stylesheet" />
     <link href="css/language-switcher.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/css/site-header.css?v=3c8b07b55d" />
+    <script defer src="/js/site-header.js?v=3c8b07b55d"></script>
 </head>
 
 <body>
-    <!-- Shipping Ticker -->
-    <div aria-live="polite" class="shipping-ticker" role="marquee">
-        <div class="ticker-content">
-            <div class="ticker-item active" data-i18n="t_41e7d15c"><i class="fas fa-truck-fast"></i> Spedizione in Italia: <span>€9,90</span> (GRATUITA sopra i 100€)</div>
-            <div class="ticker-item" data-i18n="t_b3de9194"><i class="fas fa-globe-europe"></i> Spedizioni in tutta Europa: <span>€24,90</span> per ordine</div>
-            <div class="ticker-item" data-i18n="t_8f26acd4"><i class="fas fa-earth-americas"></i> Spedizioni internazionali: <span>€47,90</span> per ordine</div>
-            <div class="ticker-item" data-i18n="t_5a8bc693"><i class="fas fa-boxes-stacked"></i> Per grandi quantità: <span>Contattaci</span></div>
-            <div class="ticker-item" data-i18n="t_41e7d15c"><i class="fas fa-truck-fast"></i> Spedizione in Italia: <span>€9,90</span> (GRATUITA sopra i 100€)</div>
-            <div class="ticker-item" data-i18n="t_b3de9194"><i class="fas fa-globe-europe"></i> Spedizioni in tutta Europa: <span>€24,90</span> per ordine</div>
-            <div class="ticker-item" data-i18n="t_8f26acd4"><i class="fas fa-earth-americas"></i> Spedizioni internazionali: <span>€47,90</span> per ordine</div>
-            <div class="ticker-item" data-i18n="t_5a8bc693"><i class="fas fa-boxes-stacked"></i> Per grandi quantità: <span>Contattaci</span></div>
-        </div>
-    </div>
+    
 
-    <header class="header">
-        <div class="header-content container">
-            <a href="index.html" class="logo">
-                <img src="assets/odvlogo.png" alt="l'Olio di Valeria">
-            </a>
-            <div class="checkout-steps">
-                <div class="step completed">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span data-i18n="chk_cart">Carrello</span>
-                </div>
-                <div class="step active">
-                    <i class="fas fa-truck"></i>
-                    <span data-i18n="chk_shipping_payment">Spedizione & Pagamento</span>
-                </div>
-                <div class="step inactive">
-                    <i class="fas fa-check-circle"></i>
-                    <span data-i18n="chk_confirm">Conferma</span>
-                </div>
-            </div>
-            <div class="header-actions" style="display: flex; align-items: center; gap: 15px;">
-                <div class="language-switcher">
-                    <button class="current-lang">
-                        <svg class="flag-svg" viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg"><rect width="213.3" height="480" fill="#009246"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ce2b37"/></svg> <span class="flag-text">IT</span> <i class="fas fa-chevron-down chevron"></i>
-                    </button>
+    <!-- site-header:start · generated from src/partials/site-header-checkout.html by `npm run build:header`: edit there, not here -->
+<div class="sh-shell sh-shell--checkout" data-sh>
+    <header class="sh">
+        <div class="sh-wrap sh__inner">
+            <a class="sh__logo" href="/"><img src="/assets/odvlogo.png" width="361" height="85" alt="l'Olio di Valeria" /></a>
+            <ol class="sh__steps">
+                <li class="is-done"><i class="fas fa-shopping-bag" aria-hidden="true"></i><span data-i18n="chk_cart">Carrello</span></li>
+                <li class="is-current" aria-current="step"><i class="fas fa-truck" aria-hidden="true"></i><span data-i18n="chk_shipping_payment">Spedizione & Pagamento</span></li>
+                <li><i class="fas fa-check" aria-hidden="true"></i><span data-i18n="chk_confirm">Conferma</span></li>
+            </ol>
+            <div class="sh__actions">
+                <div class="language-switcher sh__lang">
+                    <button class="current-lang" type="button" aria-haspopup="true" aria-label="Lingua" data-i18n-aria-label="header.language"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="213.3" height="480" fill="#009246"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ce2b37"/></svg><span class="flag-text">IT</span><svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="lang-dropdown">
-                        <button class="lang-btn active" data-lang="it"><svg class="flag-svg" viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg"><rect width="213.3" height="480" fill="#009246"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ce2b37"/></svg> Italiano</button>
-                        <button class="lang-btn" data-lang="en"><svg class="flag-svg" viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg"><path fill="#012169" d="M0 0h640v480H0z"/><path fill="#FFF" d="m75 0 244 181L562 0h78v62L400 241l240 178v61h-80L320 301 81 480H0v-60l239-178L0 64V0z"/><path fill="#C8102E" d="m424 281 216 159v40L369 281zm-184 20 6 35L54 480H0zM640 0v3L391 191l2-44L590 0zM0 0l239 176h-60L0 42z"/><path fill="#FFF" d="M241 0v480h160V0zM0 160v160h640V160z"/><path fill="#C8102E" d="M0 193v96h640v-96zM273 0v480h96V0z"/></svg> English</button>
-                        <button class="lang-btn" data-lang="de"><svg class="flag-svg" viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="160" fill="#000"/><rect y="160" width="640" height="160" fill="#D00"/><rect y="320" width="640" height="160" fill="#FFCE00"/></svg> Deutsch</button>
-                        <button class="lang-btn" data-lang="fr"><svg class="flag-svg" viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg"><rect width="213.3" height="480" fill="#002654"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ce1126"/></svg> Français</button>
+                        <button class="lang-btn active" type="button" data-lang="it" lang="it"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="213.3" height="480" fill="#009246"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ce2b37"/></svg> <span>Italiano</span></button>
+                        <button class="lang-btn" type="button" data-lang="en" lang="en"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><path fill="#012169" d="M0 0h640v480H0z"/><path fill="#FFF" d="m75 0 244 181L562 0h78v62L400 241l240 178v61h-80L320 301 81 480H0v-60l239-178L0 64V0z"/><path fill="#C8102E" d="m424 281 216 159v40L369 281zm-184 20 6 35L54 480H0zM640 0v3L391 191l2-44L590 0zM0 0l239 176h-60L0 42z"/><path fill="#FFF" d="M241 0v480h160V0zM0 160v160h640V160z"/><path fill="#C8102E" d="M0 193v96h640v-96zM273 0v480h96V0z"/></svg> <span>English</span></button>
+                        <button class="lang-btn" type="button" data-lang="de" lang="de"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="640" height="160" fill="#000"/><rect y="160" width="640" height="160" fill="#D00"/><rect y="320" width="640" height="160" fill="#FFCE00"/></svg> <span>Deutsch</span></button>
+                        <button class="lang-btn" type="button" data-lang="fr" lang="fr"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="213.3" height="480" fill="#002395"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ED2939"/></svg> <span>Français</span></button>
                     </div>
                 </div>
-                <div class="security-badge">
-                <i class="fas fa-shield-alt"></i>
-                <span data-i18n="chk_secure_pay">Pagamento Sicuro</span>
-                </div>
+                <span class="sh__secure"><i class="fas fa-lock" aria-hidden="true"></i><span data-i18n="chk_secure_pay">Pagamento Sicuro</span></span>
             </div>
         </div>
     </header>
+</div>
+<!-- site-header:end -->
 
     <main class="checkout-main">
         <div class="container">

@@ -37,6 +37,12 @@
             const key = el.getAttribute('data-i18n-placeholder');
             if (dict[key]) el.placeholder = dict[key];
         }
+
+        // Screen-reader names of icon buttons (cart, menu, language…)
+        if (el.hasAttribute('data-i18n-aria-label')) {
+            const key = el.getAttribute('data-i18n-aria-label');
+            if (dict[key]) el.setAttribute('aria-label', dict[key].replace(/<[^>]+>/g, '').trim());
+        }
     };
 
     // Links to the Italian home ("index.html", "/") lead to the home in the current language
@@ -54,7 +60,7 @@
     };
 
     const applyTranslations = (lang) => {
-        const elements = document.querySelectorAll('[data-i18n], [data-i18n-placeholder]');
+        const elements = document.querySelectorAll('[data-i18n], [data-i18n-placeholder], [data-i18n-aria-label]');
         elements.forEach(el => translateElement(el, lang));
         document.documentElement.lang = lang;
         rewriteHomeLinks(lang);

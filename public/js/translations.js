@@ -937,6 +937,8 @@ const translations = {
         "home.certs.bioNote": "Agricoltura biologica UE",
         "home.certs.slowfoodNote": "Qualità e tradizione riconosciute",
         "home.certs.drqNote": "Distretto Rurale di Qualità",
+        "header.skip": "Vai al contenuto",
+        "header.navLabel": "Menu principale",
     },
     en: {
         "chk_cart_empty": "The cart is empty",
@@ -1876,6 +1878,8 @@ const translations = {
         "home.certs.bioNote": "EU organic farming",
         "home.certs.slowfoodNote": "Recognised quality and tradition",
         "home.certs.drqNote": "Rural Quality District",
+        "header.skip": "Skip to content",
+        "header.navLabel": "Main menu",
     },
     de: {
         "chk_cart_empty": "Der Warenkorb ist leer",
@@ -2815,6 +2819,8 @@ const translations = {
         "home.certs.bioNote": "EU-Bio-Landwirtschaft",
         "home.certs.slowfoodNote": "Anerkannte Qualität und Tradition",
         "home.certs.drqNote": "Ländlicher Qualitätsbezirk",
+        "header.skip": "Zum Inhalt springen",
+        "header.navLabel": "Hauptmenü",
     },
     fr: {
         "chk_cart_empty": "Le panier est vide",
@@ -3754,6 +3760,8 @@ const translations = {
         "home.certs.bioNote": "Agriculture biologique UE",
         "home.certs.slowfoodNote": "Qualité et tradition reconnues",
         "home.certs.drqNote": "District rural de qualité",
+        "header.skip": "Aller au contenu",
+        "header.navLabel": "Menu principal",
     },
 };
 window.siteTranslations = translations;

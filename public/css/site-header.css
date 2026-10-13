@@ -1,0 +1,806 @@
+/* ==========================================================================
+   Site header, shared by every page (markup: src/partials/site-header*.html,
+   written into the pages by `npm run build:header`).
+
+   Black, so the logo sits on the background it was drawn for; the site's gold
+   for hover, the current page and the cart. The bar stays pinned at the top
+   (sticky, in the page flow). On the home page the header floats transparent
+   over the slider and turns black once you scroll.
+
+   Everything is scoped under .sh-shell / .sh-drawer: the pages still carry
+   their old header CSS, which must not reach this markup.
+   ========================================================================== */
+
+:root {
+    --sh-gold: #eab308;
+    --sh-gold-warm: #f59e0b;
+    --sh-black: #000;
+    --sh-line: rgba(255, 255, 255, 0.12);
+    --sh-text: rgba(255, 255, 255, 0.9);
+    --sh-muted: rgba(255, 255, 255, 0.64);
+    --sh-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --sh-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --sh-bar-h: 76px;
+}
+
+@media (max-width: 767px) {
+    :root {
+        --sh-bar-h: 64px;
+    }
+}
+
+/* `hidden` on body would turn it into a scroll container and break the sticky bar */
+html body {
+    overflow-x: clip;
+}
+
+html.sh-locked {
+    overflow: hidden;
+}
+
+/* ---------- Shell ---------- */
+
+.sh-shell {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    font-family: var(--sh-font);
+    -webkit-font-smoothing: antialiased;
+}
+
+.sh-shell *,
+.sh-drawer * {
+    box-sizing: border-box;
+}
+
+.sh-wrap {
+    width: min(1320px, 100% - 32px);
+    margin-inline: auto;
+}
+
+.sh-skip {
+    position: absolute;
+    left: 16px;
+    top: -64px;
+    z-index: 2100;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--sh-gold);
+    color: var(--sh-black);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.sh-skip:focus {
+    top: 8px;
+}
+
+.sh-shell :focus-visible,
+.sh-drawer :focus-visible {
+    outline: 2px solid var(--sh-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* ---------- Bar ---------- */
+
+.sh-shell .sh {
+    position: relative;
+    top: auto;
+    display: block;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: var(--sh-black);
+    border: 0;
+    border-bottom: 1px solid var(--sh-line);
+    box-shadow: none;
+    transform: none;
+    backdrop-filter: none;
+    transition: background-color 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+}
+
+.sh-shell.is-scrolled .sh {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+.sh-shell .sh__inner {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    height: var(--sh-bar-h);
+}
+
+.sh-shell .sh__logo {
+    display: block;
+    flex: none;
+    line-height: 0;
+}
+
+.sh-shell .sh__logo img {
+    display: block;
+    width: auto;
+    max-width: none;
+    height: 46px;
+}
+
+/* ---------- Desktop navigation ---------- */
+
+.sh-shell .sh__nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.sh-shell .sh__list {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2.4vw, 34px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sh-shell .sh__list li {
+    margin: 0;
+    padding: 0;
+}
+
+.sh-shell .sh__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    min-width: 0;
+    margin: 0;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    color: var(--sh-text);
+    font: 600 0.8125rem/1 var(--sh-font);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 150ms ease;
+}
+
+/* Gold rule under the link: grows on hover, stays on the current page */
+.sh-shell .sh__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 2px;
+    background: var(--sh-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms var(--sh-ease);
+}
+
+.sh-shell .sh__link:hover,
+.sh-shell .sh__link[aria-current="page"] {
+    color: #fff;
+}
+
+.sh-shell .sh__link:hover::after,
+.sh-shell .sh__link[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+.sh-shell .sh__toggle::after {
+    right: 18px;
+}
+
+.sh-shell .sh__chevron {
+    width: 10px;
+    height: 7px;
+    transition: transform 250ms var(--sh-ease);
+}
+
+.sh-shell .sh__item {
+    position: relative;
+}
+
+/* Invisible bridge so the pointer can travel from the link to the panel */
+.sh-shell .sh__item::before {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: -16px;
+    right: -16px;
+    height: 14px;
+}
+
+.sh-shell .sh__submenu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    z-index: 10;
+    display: grid;
+    min-width: 236px;
+    padding: 8px;
+    border: 1px solid var(--sh-line);
+    border-radius: 12px;
+    background: var(--sh-black);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -6px);
+    transition: opacity 160ms ease, transform 220ms var(--sh-ease), visibility 0s linear 220ms;
+}
+
+.sh-shell .sh__item:hover .sh__submenu,
+.sh-shell .sh__item:focus-within .sh__submenu,
+.sh-shell .sh__item.is-open .sh__submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition-delay: 0s;
+}
+
+.sh-shell .sh__item:hover .sh__chevron,
+.sh-shell .sh__item.is-open .sh__chevron {
+    transform: rotate(180deg);
+}
+
+.sh-shell .sh__submenu a {
+    display: block;
+    padding: 11px 14px;
+    border-radius: 8px;
+    color: var(--sh-text);
+    font: 500 0.9rem/1.3 var(--sh-font);
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.sh-shell .sh__submenu a:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--sh-gold);
+}
+
+.sh-shell .sh__submenu a[aria-current="page"] {
+    color: var(--sh-gold);
+}
+
+/* ---------- Actions: language, cart, menu ---------- */
+
+.sh-shell .sh__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.sh-shell .sh__lang {
+    position: relative;
+}
+
+.sh-shell .sh__lang .current-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    min-height: 40px;
+    min-width: 0;
+    padding: 0 12px;
+    border: 1px solid var(--sh-line);
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    font: 700 0.75rem/1 var(--sh-font);
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    box-shadow: none;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.sh-shell .sh__lang .current-lang:hover,
+.sh-shell .sh__lang .current-lang.active {
+    border-color: rgba(234, 179, 8, 0.6);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.sh-shell .sh__lang .flag-svg {
+    width: 20px;
+    height: 15px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+    flex: none;
+}
+
+.sh-shell .sh__lang .chevron {
+    width: 9px;
+    height: 6px;
+    color: var(--sh-muted);
+    transition: transform 250ms var(--sh-ease);
+}
+
+.sh-shell .sh__lang .current-lang.active .chevron {
+    transform: rotate(180deg);
+}
+
+.sh-shell .sh__lang .lang-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    min-width: 176px;
+    padding: 6px;
+    border: 1px solid var(--sh-line);
+    border-radius: 12px;
+    background: var(--sh-black);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    animation: none;
+    transition: opacity 160ms ease, transform 220ms var(--sh-ease), visibility 0s linear 220ms;
+}
+
+.sh-shell .sh__lang .lang-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+}
+
+.sh-shell .sh__lang .lang-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--sh-text);
+    font: 500 0.875rem/1.2 var(--sh-font);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.sh-shell .sh__lang .lang-btn:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+}
+
+.sh-shell .sh__lang .lang-btn.active {
+    background: rgba(234, 179, 8, 0.12);
+    color: var(--sh-gold);
+    font-weight: 700;
+}
+
+.sh-shell .sh__cart {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--sh-gold);
+    color: var(--sh-black);
+    cursor: pointer;
+    transition: background-color 150ms ease, transform 150ms var(--sh-ease);
+}
+
+.sh-shell .sh__cart:hover {
+    background: var(--sh-gold-warm);
+}
+
+.sh-shell .sh__cart:active {
+    transform: scale(0.94);
+}
+
+.sh-shell .sh__cart .cart-icon {
+    display: grid;
+    place-items: center;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--sh-black);
+    font-size: 1.05rem;
+    transform: none;
+}
+
+.sh-shell .sh__cart .cart-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    width: auto;
+    height: 20px;
+    padding: 0 5px;
+    border: 2px solid var(--sh-black);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--sh-black);
+    font: 700 0.6875rem/1 var(--sh-font);
+}
+
+.sh-shell .sh__burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 11px;
+    border: 1px solid var(--sh-line);
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    transition: border-color 150ms ease;
+}
+
+.sh-shell .sh__burger span {
+    display: block;
+    height: 2px;
+    border-radius: 1px;
+    background: #fff;
+    transition: background-color 150ms ease, transform 250ms var(--sh-ease);
+}
+
+.sh-shell .sh__burger span:nth-child(2) {
+    width: 70%;
+}
+
+.sh-shell .sh__burger:hover {
+    border-color: rgba(234, 179, 8, 0.6);
+}
+
+.sh-shell .sh__burger:hover span {
+    background: var(--sh-gold);
+}
+
+/* ---------- Checkout header: logo, steps, secure payment ---------- */
+
+.sh-shell .sh__steps {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    gap: clamp(14px, 3vw, 36px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--sh-muted);
+    font: 600 0.8125rem/1.2 var(--sh-font);
+}
+
+.sh-shell .sh__steps li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sh-shell .sh__steps li.is-done {
+    color: var(--sh-text);
+}
+
+.sh-shell .sh__steps li.is-current {
+    color: #fff;
+}
+
+.sh-shell .sh__steps li.is-current i,
+.sh-shell .sh__steps li.is-done i {
+    color: var(--sh-gold);
+}
+
+.sh-shell .sh__secure {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--sh-muted);
+    font: 600 0.8125rem/1 var(--sh-font);
+    white-space: nowrap;
+}
+
+.sh-shell .sh__secure i {
+    color: var(--sh-gold);
+}
+
+/* ---------- Home: transparent over the slider, black after scrolling ---------- */
+
+.sh-shell--overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+
+.sh-shell--overlay:not(.is-scrolled) .sh {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+    border-color: transparent;
+}
+
+/* ---------- Mobile drawer ---------- */
+
+.sh-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;   /* above the cookie banner (10000): an open menu is modal */
+    font-family: var(--sh-font);
+}
+
+.sh-drawer[hidden] {
+    display: none;
+}
+
+.sh-drawer__scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: opacity 250ms ease;
+}
+
+.sh-drawer__panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    width: min(88vw, 400px);
+    padding: 16px 24px calc(24px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-left: 1px solid var(--sh-line);
+    background: var(--sh-black);
+    color: var(--sh-text);
+    transform: translateX(100%);
+    transition: transform 380ms var(--sh-ease);
+}
+
+.sh-drawer.is-open .sh-drawer__scrim {
+    opacity: 1;
+}
+
+.sh-drawer.is-open .sh-drawer__panel {
+    transform: none;
+}
+
+.sh-drawer__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.sh-drawer__head img {
+    display: block;
+    width: auto;
+    height: 36px;
+}
+
+.sh-drawer__close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--sh-line);
+    border-radius: 50%;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+}
+
+.sh-drawer__close svg {
+    width: 14px;
+    height: 14px;
+}
+
+.sh-drawer__nav {
+    display: flex;
+    flex-direction: column;
+    margin-top: 24px;
+}
+
+.sh-drawer__link {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--sh-line);
+    color: #fff;
+    font: 600 1.05rem/1.2 var(--sh-font);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.sh-drawer__group {
+    margin: 18px 0 6px;
+    color: var(--sh-muted);
+    font: 600 0.75rem/1.2 var(--sh-font);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.sh-drawer__sub {
+    display: block;
+    padding: 10px 0 10px 14px;
+    border-left: 2px solid var(--sh-line);
+    color: var(--sh-text);
+    font: 500 1rem/1.25 var(--sh-font);
+    text-decoration: none;
+}
+
+.sh-drawer__sub:last-of-type {
+    margin-bottom: 8px;
+}
+
+.sh-drawer__link[aria-current="page"],
+.sh-drawer__sub[aria-current="page"] {
+    color: var(--sh-gold);
+    border-left-color: var(--sh-gold);
+}
+
+/* The menu reads as a list when it opens: a short, capped stagger */
+.sh-drawer.is-open .sh-drawer__nav > * {
+    animation: sh-in 420ms var(--sh-ease) both;
+}
+
+.sh-drawer.is-open .sh-drawer__nav > :nth-child(2) { animation-delay: 30ms; }
+.sh-drawer.is-open .sh-drawer__nav > :nth-child(3) { animation-delay: 60ms; }
+.sh-drawer.is-open .sh-drawer__nav > :nth-child(4) { animation-delay: 80ms; }
+.sh-drawer.is-open .sh-drawer__nav > :nth-child(5) { animation-delay: 100ms; }
+.sh-drawer.is-open .sh-drawer__nav > :nth-child(6) { animation-delay: 120ms; }
+.sh-drawer.is-open .sh-drawer__nav > :nth-child(n + 7) { animation-delay: 140ms; }
+
+@keyframes sh-in {
+    from { opacity: 0; transform: translateX(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+.sh-drawer__foot {
+    display: grid;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 28px;
+}
+
+.sh-drawer__shop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--sh-gold), var(--sh-gold-warm));
+    color: var(--sh-black);
+    font: 700 0.95rem/1 var(--sh-font);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.sh-drawer__contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 22px;
+}
+
+.sh-drawer__contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--sh-text);
+    font: 500 0.9rem/1 var(--sh-font);
+    text-decoration: none;
+}
+
+.sh-drawer__contact i {
+    color: var(--sh-gold);
+}
+
+/* ---------- Breakpoints ---------- */
+
+@media (max-width: 1099px) {
+    .sh-shell .sh__nav {
+        display: none;
+    }
+
+    .sh-shell .sh__burger {
+        display: flex;
+    }
+}
+
+@media (max-width: 767px) {
+    .sh-shell .sh__inner {
+        gap: 12px;
+    }
+
+    .sh-shell .sh__logo img {
+        height: 36px;
+    }
+
+    .sh-shell .sh__actions {
+        gap: 8px;
+    }
+
+    .sh-shell .sh__lang .current-lang {
+        padding: 0 10px;
+    }
+
+    /* Checkout on a phone: icons only (the current step keeps its gold icon);
+       labels stay available to screen readers */
+    .sh-shell .sh__steps {
+        gap: 16px;
+    }
+
+    .sh-shell .sh__steps span,
+    .sh-shell .sh__secure span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .sh-shell .sh__steps li {
+        color: rgba(255, 255, 255, 0.4);
+    }
+}
+
+/* Narrow phones: logo, flag-only language button, cart and menu keep a 16 px side margin */
+@media (max-width: 419px) {
+    .sh-shell .sh__logo img {
+        height: 32px;
+    }
+
+    .sh-shell .sh__lang .flag-text {
+        display: none;
+    }
+
+    .sh-shell .sh__actions {
+        gap: 6px;
+    }
+}
+
+@media (max-width: 359px) {
+    .sh-shell .sh__logo img {
+        height: 27px;
+    }
+
+    /* Smallest phones, checkout: the steps already carry the page */
+    .sh-shell .sh__secure {
+        display: none;
+    }
+
+    .sh-shell--checkout .sh__logo img {
+        height: 26px;
+    }
+
+    .sh-shell--checkout .sh__steps {
+        gap: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sh-shell,
+    .sh-shell *,
+    .sh-drawer,
+    .sh-drawer * {
+        transition-duration: 0.01ms !important;
+        animation: none !important;
+    }
+}

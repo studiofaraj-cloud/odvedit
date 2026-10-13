@@ -115,394 +115,101 @@
 
     <script defer="" src="js/translator.js"></script>
     <link href="css/language-switcher.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/css/site-header.css?v=3c8b07b55d" />
+    <script defer src="/js/site-header.js?v=3c8b07b55d"></script>
 </head>
 
 <body>
 
-    <!-- Shipping Ticker -->
-
-    <div aria-live="polite" class="shipping-ticker" role="marquee">
-
-        <div class="ticker-content">
-
-            <div class="ticker-item active" data-i18n="t_41e7d15c"><i class="fas fa-truck-fast"></i> Spedizione in
-                Italia:
-
-                <span>€9,90</span> (GRATUITA sopra i 100€)
-
-            </div>
-
-            <div class="ticker-item" data-i18n="t_b3de9194"><i class="fas fa-globe-europe"></i> Spedizioni in tutta
-                Europa:
-
-                <span>€24,90</span> per ordine
-
-            </div>
-
-            <div class="ticker-item" data-i18n="t_8f26acd4"><i class="fas fa-earth-americas"></i> Spedizioni
-                internazionali:
-
-                <span>€47,90</span> per ordine
-
-            </div>
-
-            <div class="ticker-item" data-i18n="t_5a8bc693"><i class="fas fa-boxes-stacked"></i> Per grandi quantità:
-
-                <span>Contattaci</span>
-
-            </div>
-
-            <div class="ticker-item active" data-i18n="t_41e7d15c"><i class="fas fa-truck-fast"></i> Spedizione in
-                Italia:
-
-                <span>€9,90</span> (GRATUITA sopra i 100€)
-
-            </div>
-
-            <div class="ticker-item" data-i18n="t_b3de9194"><i class="fas fa-globe-europe"></i> Spedizioni in tutta
-                Europa:
-
-                <span>€24,90</span> per ordine
-
-            </div>
-
-            <div class="ticker-item" data-i18n="t_8f26acd4"><i class="fas fa-earth-americas"></i> Spedizioni
-                internazionali:
-
-                <span>€47,90</span> per ordine
-
-            </div>
-
-            <div class="ticker-item" data-i18n="t_5a8bc693"><i class="fas fa-boxes-stacked"></i> Per grandi quantità:
-
-                <span>Contattaci</span>
-
-            </div>
-
-        </div>
-
-    </div>
+    
 
     <!-- Header -->
 
     <!-- Header -->
 
-    <header class="header" id="header">
+    <!-- site-header:start · generated from src/partials/site-header.html by `npm run build:header`: edit there, not here -->
+<div class="sh-shell" data-sh>
+    <a class="sh-skip" href="#sh-content" data-i18n="header.skip">Vai al contenuto</a>
+    <header class="sh">
+        <div class="sh-wrap sh__inner">
+            <a class="sh__logo" href="/"><img src="/assets/odvlogo.png" width="361" height="85" alt="l'Olio di Valeria" /></a>
 
-        <div class="header-content">
-
-            <!-- Logo -->
-
-            <div class="logo">
-
-                <a href="index.html">
-
-                    <img alt="l'Olio di Valeria - Olio Extravergine Siciliano" src="assets/odvlogo.png" />
-
-                </a>
-
-            </div>
-
-            <!-- Desktop Navigation -->
-
-            <nav class="nav-desktop">
-
-                <ul class="nav-menu">
-
-                    <li class="nav-item">
-
-                        <a class="nav-link" data-i18n="header.home" href="index.html">HOME</a>
-
-                    </li>
-
-                    <li class="nav-item">
-
-                        <a class="nav-link" data-i18n="header.about" href="#">
-
-                            L'OLIO DI VALERIA
-
-                            <i class="fas fa-chevron-down dropdown-arrow"></i>
-
-                        </a>
-
-                        <div class="dropdown">
-
-                            <div class="dropdown-content">
-
-                                <a class="dropdown-item" href="chisiamo.html">
-
-                                    <div class="dropdown-dot"></div>
-
-                                    <span data-i18n="header.chi_siamo">Chi Siamo</span>
-
-                                    <div class="dropdown-arrow-right">→</div>
-
-                                </a>
-
-                                <a class="dropdown-item" href="aziendaagr.html">
-
-                                    <div class="dropdown-dot"></div>
-
-                                    <span data-i18n="header.azienda">L'Azienda Agricola</span>
-
-                                    <div class="dropdown-arrow-right">→</div>
-
-                                </a>
-
-                                <a class="dropdown-item" href="qualita.html">
-
-                                    <div class="dropdown-dot"></div>
-
-                                    <span data-i18n="header.qualita">Qualità</span>
-
-                                    <div class="dropdown-arrow-right">→</div>
-
-                                </a>
-
-                                <a class="dropdown-item" href="galleria.html">
-
-                                    <div class="dropdown-dot"></div>
-
-                                    <span data-i18n="header.galleria">Galleria</span>
-
-                                    <div class="dropdown-arrow-right">→</div>
-
-                                </a>
-
-                            </div>
-
-                            <div class="dropdown-footer">
-
-                                <p>Scopri tutto su l'Olio di Valeria</p>
-
-                            </div>
-
+            <nav class="sh__nav" aria-label="Menu principale" data-i18n-aria-label="header.navLabel">
+                <ul class="sh__list">
+                    <li><a class="sh__link" href="/" data-i18n="header.home">HOME</a></li>
+                    <li class="sh__item" data-sh-menu>
+                        <button class="sh__link sh__toggle" type="button" aria-expanded="false" aria-controls="sh-about">
+                            <span data-i18n="header.about">L'OLIO DI VALERIA</span>
+                            <svg class="sh__chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <div class="sh__submenu" id="sh-about">
+                            <a href="/chisiamo.html" data-i18n="header.chi_siamo">Chi Siamo</a>
+                            <a href="/aziendaagr.html" data-i18n="header.azienda">L'Azienda Agricola</a>
+                            <a href="/qualita.html" data-i18n="header.qualita">Qualità</a>
+                            <a href="/galleria.html" data-i18n="header.galleria">Galleria</a>
                         </div>
-
                     </li>
-
-                    <li class="nav-item">
-
-                        <a class="nav-link" data-i18n="header.products" href="shop.html">I NOSTRI PRODOTTI</a>
-
-                    </li>
-
-                    <li class="nav-item">
-
-                        <a class="nav-link" data-i18n="header.where" href="dovesiamo.html">DOVE SIAMO</a>
-
-                    </li>
-
-                    <li class="nav-item">
-
-                        <a class="nav-link" data-i18n="header.contact" href="contatti.html">CONTATTI</a>
-
-                    </li>
-
+                    <li><a class="sh__link" aria-current="page" href="/shop.html" data-i18n="header.products">I NOSTRI PRODOTTI</a></li>
+                    <li><a class="sh__link" href="/dovesiamo.html" data-i18n="header.where">DOVE SIAMO</a></li>
+                    <li><a class="sh__link" href="/contatti.html" data-i18n="header.contact">CONTATTI</a></li>
                 </ul>
-
             </nav>
 
-            <!-- Right Section -->
-
-            <div class="header-actions">
-                <!-- Language Switcher -->
-                <div class="language-switcher">
-                    <button class="current-lang">
-                        <svg class="flag-svg" viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="213.3" height="480" fill="#009246" />
-                            <rect x="213.3" width="213.4" height="480" fill="#fff" />
-                            <rect x="426.7" width="213.3" height="480" fill="#ce2b37" />
-                        </svg> <span class="flag-text">IT</span> <i class="fas fa-chevron-down chevron"></i>
-                    </button>
+            <div class="sh__actions">
+                <div class="language-switcher sh__lang">
+                    <button class="current-lang" type="button" aria-haspopup="true" aria-label="Lingua" data-i18n-aria-label="header.language"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="213.3" height="480" fill="#009246"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ce2b37"/></svg><span class="flag-text">IT</span><svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="lang-dropdown">
-                        <button class="lang-btn active" data-lang="it"><svg class="flag-svg" viewBox="0 0 640 480"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <rect width="213.3" height="480" fill="#009246" />
-                                <rect x="213.3" width="213.4" height="480" fill="#fff" />
-                                <rect x="426.7" width="213.3" height="480" fill="#ce2b37" />
-                            </svg> Italiano</button>
-                        <button class="lang-btn" data-lang="en"><svg class="flag-svg" viewBox="0 0 640 480"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <path fill="#012169" d="M0 0h640v480H0z" />
-                                <path fill="#FFF"
-                                    d="m75 0 244 181L562 0h78v62L400 241l240 178v61h-80L320 301 81 480H0v-60l239-178L0 64V0z" />
-                                <path fill="#C8102E"
-                                    d="m424 281 216 159v40L369 281zm-184 20 6 35L54 480H0zM640 0v3L391 191l2-44L590 0zM0 0l239 176h-60L0 42z" />
-                                <path fill="#FFF" d="M241 0v480h160V0zM0 160v160h640V160z" />
-                                <path fill="#C8102E" d="M0 193v96h640v-96zM273 0v480h96V0z" />
-                            </svg> English</button>
-                        <button class="lang-btn" data-lang="de"><svg class="flag-svg" viewBox="0 0 640 480"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <rect width="640" height="160" fill="#000" />
-                                <rect y="160" width="640" height="160" fill="#D00" />
-                                <rect y="320" width="640" height="160" fill="#FFCE00" />
-                            </svg> Deutsch</button>
-                        <button class="lang-btn" data-lang="fr"><svg class="flag-svg" viewBox="0 0 640 480"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <rect width="213.3" height="480" fill="#002395" />
-                                <rect x="213.3" width="213.4" height="480" fill="#fff" />
-                                <rect x="426.7" width="213.3" height="480" fill="#ED2939" />
-                            </svg> Fran&ccedil;ais</button>
+                        <button class="lang-btn active" type="button" data-lang="it" lang="it"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="213.3" height="480" fill="#009246"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ce2b37"/></svg> <span>Italiano</span></button>
+                        <button class="lang-btn" type="button" data-lang="en" lang="en"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><path fill="#012169" d="M0 0h640v480H0z"/><path fill="#FFF" d="m75 0 244 181L562 0h78v62L400 241l240 178v61h-80L320 301 81 480H0v-60l239-178L0 64V0z"/><path fill="#C8102E" d="m424 281 216 159v40L369 281zm-184 20 6 35L54 480H0zM640 0v3L391 191l2-44L590 0zM0 0l239 176h-60L0 42z"/><path fill="#FFF" d="M241 0v480h160V0zM0 160v160h640V160z"/><path fill="#C8102E" d="M0 193v96h640v-96zM273 0v480h96V0z"/></svg> <span>English</span></button>
+                        <button class="lang-btn" type="button" data-lang="de" lang="de"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="640" height="160" fill="#000"/><rect y="160" width="640" height="160" fill="#D00"/><rect y="320" width="640" height="160" fill="#FFCE00"/></svg> <span>Deutsch</span></button>
+                        <button class="lang-btn" type="button" data-lang="fr" lang="fr"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="213.3" height="480" fill="#002395"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ED2939"/></svg> <span>Français</span></button>
                     </div>
                 </div>
-
-
-                <!-- Mobile Menu Button -->
-
-                <button class="mobile-menu-btn" id="mobileMenuBtn">
-
-                    <i class="fas fa-bars"></i>
-
+                <button class="sh__cart cart-container" id="cartToggle" type="button" aria-label="Carrello" data-i18n-aria-label="header.cart">
+                    <span class="cart-icon"><i class="fas fa-shopping-bag" aria-hidden="true"></i></span>
+                    <span class="cart-badge" id="cartBadge">0</span>
                 </button>
-
-                <div class="cart-container" id="cartToggle">
-
-                    <div class="cart-icon">
-
-                        <i class="fas fa-shopping-cart"></i>
-
-                    </div>
-
-                    <div class="cart-badge" id="cartBadge">0</div>
-
-                </div>
-
+                <button class="sh__burger" type="button" data-sh-open aria-controls="sh-drawer" aria-expanded="false" aria-label="Apri il menu" data-i18n-aria-label="header.menu">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
-
         </div>
-
     </header>
+</div>
 
-    <!-- Mobile Menu Overlay -->
-
-    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
-
-    <div class="mobile-menu" id="mobileMenu">
-
-        <div class="mobile-menu-header">
-
-            <img alt="l'Olio di Valeria" src="assets/odvlogo.png" />
-
-            <button class="mobile-menu-close" id="mobileMenuClose"><i class="fas fa-times"></i></button>
-
+<div class="sh-drawer" id="sh-drawer" data-sh-drawer hidden>
+    <div class="sh-drawer__scrim" data-sh-close></div>
+    <div class="sh-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu principale" data-i18n-aria-label="header.navLabel">
+        <div class="sh-drawer__head">
+            <img src="/assets/odvlogo.png" width="361" height="85" alt="l'Olio di Valeria" />
+            <button class="sh-drawer__close" type="button" data-sh-close aria-label="Chiudi il menu" data-i18n-aria-label="header.closeMenu">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
         </div>
-
-        <nav class="mobile-nav">
-
-            <div class="mobile-nav-item">
-
-                <a class="mobile-nav-link" data-i18n="header.home" href="index.html">
-
-                    <span data-i18n="header.home">HOME</span>
-                </a>
-            </div>
-
-            <div class="mobile-nav-item">
-
-                <a class="mobile-nav-link" data-i18n="header.about" href="#" id="mobileDropdownToggle"><span
-                        data-i18n="header.about">L'OLIO DI VALERIA</span><i
-                        class="fas fa-chevron-down dropdown-arrow"></i></a>
-
-                <div class="mobile-dropdown" id="mobileDropdown">
-
-                    <a class="mobile-dropdown-item" href="chisiamo.html">
-
-                        <div class="dropdown-dot"></div><span data-i18n="header.chi_siamo">Chi Siamo</span>
-
-                        <div style="margin-left:auto;color:#9ca3af">→</div>
-
-                    </a>
-
-                    <a class="mobile-dropdown-item" href="aziendaagr.html">
-
-                        <div class="dropdown-dot"></div><span data-i18n="header.azienda">L'Azienda Agricola</span>
-
-                        <div style="margin-left:auto;color:#9ca3af">→</div>
-
-                    </a>
-
-                    <a class="mobile-dropdown-item" href="qualita.html">
-
-                        <div class="dropdown-dot"></div><span data-i18n="header.qualita">Qualità</span>
-
-                        <div style="margin-left:auto;color:#9ca3af">→</div>
-
-                    </a>
-
-                    <a class="mobile-dropdown-item" href="galleria.html">
-
-                        <div class="dropdown-dot"></div><span data-i18n="header.galleria">Galleria</span>
-
-                        <div style="margin-left:auto;color:#9ca3af">→</div>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-            <div class="mobile-nav-item">
-
-                <a class="mobile-nav-link" data-i18n="header.products" href="shop.html">
-                    <span data-i18n="header.products">I NOSTRI PRODOTTI</span></a>
-
-            </div>
-
-            <div class="mobile-nav-item">
-
-                <a class="mobile-nav-link" data-i18n="header.where" href="dovesiamo.html">
-                    <span data-i18n="header.where">DOVE SIAMO</span></a>
-
-            </div>
-
-            <div class="mobile-nav-item">
-
-                <a class="mobile-nav-link" data-i18n="header.contact" href="contatti.html">
-                    <span data-i18n="header.contact">CONTATTI</span></a>
-            </div>
-
-            <div class="mobile-nav-item">
-
-                <a class="mobile-nav-link" href="faq.html">
-                    <span>FAQ</span></a>
-            </div>
-
+        <nav class="sh-drawer__nav" aria-label="Menu principale" data-i18n-aria-label="header.navLabel">
+            <a class="sh-drawer__link" href="/" data-i18n="header.home">HOME</a>
+            <p class="sh-drawer__group" data-i18n="header.about">L'OLIO DI VALERIA</p>
+            <a class="sh-drawer__sub" href="/chisiamo.html" data-i18n="header.chi_siamo">Chi Siamo</a>
+            <a class="sh-drawer__sub" href="/aziendaagr.html" data-i18n="header.azienda">L'Azienda Agricola</a>
+            <a class="sh-drawer__sub" href="/qualita.html" data-i18n="header.qualita">Qualità</a>
+            <a class="sh-drawer__sub" href="/galleria.html" data-i18n="header.galleria">Galleria</a>
+            <a class="sh-drawer__link" aria-current="page" href="/shop.html" data-i18n="header.products">I NOSTRI PRODOTTI</a>
+            <a class="sh-drawer__link" href="/dovesiamo.html" data-i18n="header.where">DOVE SIAMO</a>
+            <a class="sh-drawer__link" href="/contatti.html" data-i18n="header.contact">CONTATTI</a>
+            <a class="sh-drawer__link" href="/faq.html">FAQ</a>
         </nav>
-
-        <div class="mobile-contact">
-
-            <div class="mobile-contact-item">
-
-                <div class="mobile-contact-icon yellow"><i class="fas fa-phone"></i></div>
-
-                <div>
-
-                    <p data-i18n="t_2ca2a483" style="font-weight:600;color:#374151">Chiamaci</p>
-
-                    <p style="color:#6b7280">+39 327 309 8513</p>
-
-                </div>
-
+        <div class="sh-drawer__foot">
+            <a class="sh-drawer__shop" href="/shop.html"><i class="fas fa-shopping-bag" aria-hidden="true"></i><span data-i18n="header.shop">SHOP</span></a>
+            <div class="sh-drawer__contact">
+                <a href="tel:+393273098513"><i class="fas fa-phone" aria-hidden="true"></i>+39 327 309 8513</a>
+                <a href="https://wa.me/393273098513" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>
             </div>
-
-            <div class="mobile-contact-item">
-
-                <div class="mobile-contact-icon black"><i class="fas fa-map-marker-alt"></i></div>
-
-                <div>
-
-                    <p data-i18n="t_1e29c5f9" style="font-weight:600;color:#374151">Sede Operativa</p>
-
-                    <p data-i18n="t_7eada641" style="color:#6b7280">San Biagio Platani (AG)</p>
-
-                </div>
-
-            </div>
-
         </div>
-
     </div>
+</div>
+<span id="sh-content"></span>
+<!-- site-header:end -->
 
     <!-- Breadcrumbs -->
 
@@ -1030,8 +737,6 @@
         </div>
 
     </div>
-
-    <script src="js/mobile-nav.js"></script>
 
     <script src="js/product-page.js"></script>
 

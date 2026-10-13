@@ -1,0 +1,74 @@
+<!-- site-header:start · generated from src/partials/site-header.html by `npm run build:header`: edit there, not here -->
+<div class="sh-shell{{=shellClass}}" data-sh>
+    <a class="sh-skip" href="#sh-content" data-i18n="header.skip">{{header.skip}}</a>
+    <header class="sh">
+        <div class="sh-wrap sh__inner">
+            <a class="sh__logo" href="{{=homePath}}"><img src="/assets/odvlogo.png" width="361" height="85" alt="l'Olio di Valeria" /></a>
+
+            <nav class="sh__nav" aria-label="{{attr:header.navLabel}}" data-i18n-aria-label="header.navLabel">
+                <ul class="sh__list">
+                    <li><a class="sh__link"{{=current:home}} href="{{=homePath}}" data-i18n="header.home">{{header.home}}</a></li>
+                    <li class="sh__item" data-sh-menu>
+                        <button class="sh__link sh__toggle"{{=current:about}} type="button" aria-expanded="false" aria-controls="sh-about">
+                            <span data-i18n="header.about">{{header.about}}</span>
+                            <svg class="sh__chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <div class="sh__submenu" id="sh-about">
+                            <a href="/chisiamo.html"{{=current:chisiamo}} data-i18n="header.chi_siamo">{{header.chi_siamo}}</a>
+                            <a href="/aziendaagr.html"{{=current:azienda}} data-i18n="header.azienda">{{header.azienda}}</a>
+                            <a href="/qualita.html"{{=current:qualita}} data-i18n="header.qualita">{{header.qualita}}</a>
+                            <a href="/galleria.html"{{=current:galleria}} data-i18n="header.galleria">{{header.galleria}}</a>
+                        </div>
+                    </li>
+                    <li><a class="sh__link"{{=current:shop}} href="/shop.html" data-i18n="header.products">{{header.products}}</a></li>
+                    <li><a class="sh__link"{{=current:where}} href="/dovesiamo.html" data-i18n="header.where">{{header.where}}</a></li>
+                    <li><a class="sh__link"{{=current:contact}} href="/contatti.html" data-i18n="header.contact">{{header.contact}}</a></li>
+                </ul>
+            </nav>
+
+            <div class="sh__actions">
+{{=langSwitcher}}
+                <button class="sh__cart cart-container" id="cartToggle" type="button" aria-label="{{attr:header.cart}}" data-i18n-aria-label="header.cart">
+                    <span class="cart-icon"><i class="fas fa-shopping-bag" aria-hidden="true"></i></span>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button class="sh__burger" type="button" data-sh-open aria-controls="sh-drawer" aria-expanded="false" aria-label="{{attr:header.menu}}" data-i18n-aria-label="header.menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+</div>
+
+<div class="sh-drawer" id="sh-drawer" data-sh-drawer hidden>
+    <div class="sh-drawer__scrim" data-sh-close></div>
+    <div class="sh-drawer__panel" role="dialog" aria-modal="true" aria-label="{{attr:header.navLabel}}" data-i18n-aria-label="header.navLabel">
+        <div class="sh-drawer__head">
+            <img src="/assets/odvlogo.png" width="361" height="85" alt="l'Olio di Valeria" />
+            <button class="sh-drawer__close" type="button" data-sh-close aria-label="{{attr:header.closeMenu}}" data-i18n-aria-label="header.closeMenu">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+        </div>
+        <nav class="sh-drawer__nav" aria-label="{{attr:header.navLabel}}" data-i18n-aria-label="header.navLabel">
+            <a class="sh-drawer__link"{{=current:home}} href="{{=homePath}}" data-i18n="header.home">{{header.home}}</a>
+            <p class="sh-drawer__group" data-i18n="header.about">{{header.about}}</p>
+            <a class="sh-drawer__sub"{{=current:chisiamo}} href="/chisiamo.html" data-i18n="header.chi_siamo">{{header.chi_siamo}}</a>
+            <a class="sh-drawer__sub"{{=current:azienda}} href="/aziendaagr.html" data-i18n="header.azienda">{{header.azienda}}</a>
+            <a class="sh-drawer__sub"{{=current:qualita}} href="/qualita.html" data-i18n="header.qualita">{{header.qualita}}</a>
+            <a class="sh-drawer__sub"{{=current:galleria}} href="/galleria.html" data-i18n="header.galleria">{{header.galleria}}</a>
+            <a class="sh-drawer__link"{{=current:shop}} href="/shop.html" data-i18n="header.products">{{header.products}}</a>
+            <a class="sh-drawer__link"{{=current:where}} href="/dovesiamo.html" data-i18n="header.where">{{header.where}}</a>
+            <a class="sh-drawer__link"{{=current:contact}} href="/contatti.html" data-i18n="header.contact">{{header.contact}}</a>
+            <a class="sh-drawer__link" href="/faq.html">FAQ</a>
+        </nav>
+        <div class="sh-drawer__foot">
+            <a class="sh-drawer__shop" href="/shop.html"><i class="fas fa-shopping-bag" aria-hidden="true"></i><span data-i18n="header.shop">{{header.shop}}</span></a>
+            <div class="sh-drawer__contact">
+                <a href="tel:+393273098513"><i class="fas fa-phone" aria-hidden="true"></i>+39 327 309 8513</a>
+                <a href="https://wa.me/393273098513" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>
+            </div>
+        </div>
+    </div>
+</div>
+<span id="sh-content"></span>
+<!-- site-header:end -->

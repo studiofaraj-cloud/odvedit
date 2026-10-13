@@ -32,97 +32,21 @@
         onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" /></noscript>
 
-    <link rel="stylesheet" href="/css/common-header.css" />
-    <link rel="stylesheet" href="/css/mobile-nav.css" />
-    <link rel="stylesheet" href="/css/language-switcher.css" />
     <link rel="stylesheet" href="/css/cart.css" />
     <link rel="stylesheet" href="/css/quick-add.css" />
     <link rel="stylesheet" href="/css/footer.css" />
     <link rel="stylesheet" href="/css/home.css?v={{=version}}" />
+    <link rel="stylesheet" href="/css/site-header.css?v={{=version}}" />
 
     <script defer src="/js/translations.js?v={{=version}}"></script>
     <script defer src="/js/translator.js?v={{=version}}"></script>
+    <script defer src="/js/site-header.js?v={{=version}}"></script>
 
     <script type="application/ld+json">{{=jsonld}}</script>
 </head>
 
 <body class="home">
-    <a class="h-skip" href="#main">{{home.skip}}</a>
-
-    <header class="header" id="header">
-        <div class="header-content">
-            <div class="logo">
-                <a href="{{=homePath}}"><img src="/assets/odvlogo.png" width="213" height="50" alt="l'Olio di Valeria" /></a>
-            </div>
-
-            <nav class="nav-desktop" aria-label="Menu">
-                <ul class="nav-menu">
-                    <li class="nav-item"><a class="nav-link" href="{{=homePath}}" aria-current="page">{{header.home}}</a></li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="/chisiamo.html">{{header.about}} <i class="fas fa-chevron-down dropdown-arrow" aria-hidden="true"></i></a>
-                        <div class="dropdown">
-                            <div class="dropdown-content">
-                                <a class="dropdown-item" href="/chisiamo.html"><div class="dropdown-dot"></div><span>{{header.chi_siamo}}</span><div class="dropdown-arrow-right">→</div></a>
-                                <a class="dropdown-item" href="/aziendaagr.html"><div class="dropdown-dot"></div><span>{{header.azienda}}</span><div class="dropdown-arrow-right">→</div></a>
-                                <a class="dropdown-item" href="/qualita.html"><div class="dropdown-dot"></div><span>{{header.qualita}}</span><div class="dropdown-arrow-right">→</div></a>
-                                <a class="dropdown-item" href="/galleria.html"><div class="dropdown-dot"></div><span>{{header.galleria}}</span><div class="dropdown-arrow-right">→</div></a>
-                            </div>
-                            <div class="dropdown-footer"><p>{{header.discover}}</p></div>
-                        </div>
-                    </li>
-                    <li class="nav-item"><a class="nav-link" href="/shop.html">{{header.products}}</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/dovesiamo.html">{{header.where}}</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/contatti.html">{{header.contact}}</a></li>
-                </ul>
-            </nav>
-
-            <div class="header-actions">
-{{=langSwitcher}}
-                <a class="shop-btn" href="/shop.html"><i class="fas fa-shopping-bag" aria-hidden="true"></i><span>{{header.shop}}</span></a>
-                <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="{{attr:header.menu}}" aria-controls="mobileMenu" aria-expanded="false">
-                    <i class="fas fa-bars" aria-hidden="true"></i>
-                </button>
-                <button class="cart-container" id="cartToggle" type="button" aria-label="{{attr:header.cart}}">
-                    <span class="cart-icon"><i class="fas fa-shopping-cart" aria-hidden="true"></i></span>
-                    <span class="cart-badge" id="cartBadge">0</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
-    <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-menu-header">
-            <img src="/assets/odvlogo.png" width="213" height="50" alt="l'Olio di Valeria" />
-            <button class="mobile-menu-close" id="mobileMenuClose" type="button" aria-label="{{attr:header.closeMenu}}"><i class="fas fa-times" aria-hidden="true"></i></button>
-        </div>
-        <nav class="mobile-nav" aria-label="Menu">
-            <div class="mobile-nav-item"><a class="mobile-nav-link" href="{{=homePath}}"><span>{{header.home}}</span></a></div>
-            <div class="mobile-nav-item">
-                <a class="mobile-nav-link" href="#" id="mobileDropdownToggle"><span>{{header.about}}</span> <i class="fas fa-chevron-down dropdown-arrow" aria-hidden="true"></i></a>
-                <div class="mobile-dropdown" id="mobileDropdown">
-                    <a class="mobile-dropdown-item" href="/chisiamo.html"><span>{{header.chi_siamo}}</span></a>
-                    <a class="mobile-dropdown-item" href="/aziendaagr.html"><span>{{header.azienda}}</span></a>
-                    <a class="mobile-dropdown-item" href="/qualita.html"><span>{{header.qualita}}</span></a>
-                    <a class="mobile-dropdown-item" href="/galleria.html"><span>{{header.galleria}}</span></a>
-                </div>
-            </div>
-            <div class="mobile-nav-item"><a class="mobile-nav-link" href="/shop.html"><span>{{header.products}}</span></a></div>
-            <div class="mobile-nav-item"><a class="mobile-nav-link" href="/dovesiamo.html"><span>{{header.where}}</span></a></div>
-            <div class="mobile-nav-item"><a class="mobile-nav-link" href="/contatti.html"><span>{{header.contact}}</span></a></div>
-            <div class="mobile-nav-item"><a class="mobile-nav-link" href="/faq.html"><span>FAQ</span></a></div>
-        </nav>
-        <div class="mobile-contact">
-            <a class="mobile-contact-item" href="tel:+393273098513">
-                <span class="mobile-contact-icon yellow"><i class="fas fa-phone" aria-hidden="true"></i></span>
-                <span><strong>{{t_2ca2a483}}</strong><br />+39 327 309 8513</span>
-            </a>
-            <div class="mobile-contact-item">
-                <span class="mobile-contact-icon black"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span>
-                <span><strong>{{t_1e29c5f9}}</strong><br />San Biagio Platani (AG)</span>
-            </div>
-        </div>
-    </div>
+{{=siteHeader}}
 
     <main id="main">
         <!-- Hero slider (js/home.js). The H1 is the badge and never changes; the slogans of all four
@@ -493,7 +417,6 @@
         </div>
     </div>
 
-    <script src="/js/mobile-nav.js"></script>
     <script type="module">
         import { ShoppingCart } from '/js/cart.js?v={{=version}}';
         window.shoppingCart = new ShoppingCart();

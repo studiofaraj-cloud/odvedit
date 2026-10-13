@@ -6,22 +6,17 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadTranslations } from './lib/translations-file.mjs';
+import { assetVersion, escapeAttr, fillTemplate, LOCALES, rootRelativeLinks, stripTags, translator } from './lib/template.mjs';
+import { renderSiteHeader } from './lib/site-header.mjs';
 
 const root = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 const SITE = 'https://oliodivaleria.it';
 
 const LANGS = {
-    it: { path: '/', file: 'public/index.html', ogLocale: 'it_IT', intl: 'it-IT', label: 'Italiano' },
-    en: { path: '/en/', file: 'public/en/index.html', ogLocale: 'en_GB', intl: 'en-GB', label: 'English' },
-    de: { path: '/de/', file: 'public/de/index.html', ogLocale: 'de_DE', intl: 'de-DE', label: 'Deutsch' },
-    fr: { path: '/fr/', file: 'public/fr/index.html', ogLocale: 'fr_FR', intl: 'fr-FR', label: 'Français' }
-};
-
-const FLAGS = {
-    it: '<svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="213.3" height="480" fill="#009246"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ce2b37"/></svg>',
-    en: '<svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><path fill="#012169" d="M0 0h640v480H0z"/><path fill="#FFF" d="m75 0 244 181L562 0h78v62L400 241l240 178v61h-80L320 301 81 480H0v-60l239-178L0 64V0z"/><path fill="#C8102E" d="m424 281 216 159v40L369 281zm-184 20 6 35L54 480H0zM640 0v3L391 191l2-44L590 0zM0 0l239 176h-60L0 42z"/><path fill="#FFF" d="M241 0v480h160V0zM0 160v160h640V160z"/><path fill="#C8102E" d="M0 193v96h640v-96zM273 0v480h96V0z"/></svg>',
-    de: '<svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="640" height="160" fill="#000"/><rect y="160" width="640" height="160" fill="#D00"/><rect y="320" width="640" height="160" fill="#FFCE00"/></svg>',
-    fr: '<svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="213.3" height="480" fill="#002395"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ED2939"/></svg>'
+    it: { path: '/', file: 'public/index.html', ogLocale: 'it_IT' },
+    en: { path: '/en/', file: 'public/en/index.html', ogLocale: 'en_GB' },
+    de: { path: '/de/', file: 'public/de/index.html', ogLocale: 'de_DE' },
+    fr: { path: '/fr/', file: 'public/fr/index.html', ogLocale: 'fr_FR' }
 };
 
 // Prices and sizes must match shop.html and the product pages (the cart keys items by name + size)
@@ -42,34 +37,18 @@ const PRODUCTS = [
 
 const FAQ_COUNT = 6;
 
-const escapeAttr = (value) => String(value).replace(/&(?!(?:[a-z]+|#\d+);)/gi, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const stripTags = (html) => String(html).replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const absolute = (path) => SITE + path;
 
 function buildPage(lang, dict) {
     const config = LANGS[lang];
-    const t = (key) => {
-        const value = dict[key];
-        if (typeof value !== 'string') throw new Error(`[${lang}] missing translation "${key}"`);
-        return value;
-    };
-    const money = (amount) => new Intl.NumberFormat(config.intl, { style: 'currency', currency: 'EUR' }).format(amount);
+    const t = translator(lang, dict);
+    const money = (amount) => new Intl.NumberFormat(LOCALES[lang], { style: 'currency', currency: 'EUR' }).format(amount);
     const fromPrice = (amount) => t('home.price.from').replace('{price}', money(amount));
     const productPrice = (product) => {
         const lowest = Math.min(...product.variants.map(v => v.price));
         return product.variants.length > 1 ? fromPrice(lowest) : money(lowest);
     };
     const productAlt = (product) => t('home.products.alt').replace('{name}', product.name);
-
-    const langSwitcher = [
-        '                <div class="language-switcher">',
-        `                    <button class="current-lang" type="button" aria-label="${escapeAttr(t('header.language'))}">${FLAGS[lang]} <span class="flag-text">${lang.toUpperCase()}</span> <i class="fas fa-chevron-down chevron" aria-hidden="true"></i></button>`,
-        '                    <div class="lang-dropdown">',
-        ...Object.entries(LANGS).map(([code, other]) =>
-            `                        <a class="lang-btn${code === lang ? ' active' : ''}" data-lang="${code}" href="${other.path}" hreflang="${code}" lang="${code}"${code === lang ? ' aria-current="page"' : ''}>${FLAGS[code]} ${other.label}</a>`),
-        '                    </div>',
-        '                </div>'
-    ].join('\n');
 
     const alternates = [
         ...Object.entries(LANGS).map(([code, other]) => `    <link rel="alternate" hreflang="${code}" href="${absolute(other.path)}" />`),
@@ -187,32 +166,15 @@ function buildPage(lang, dict) {
         ogLocale: config.ogLocale,
         homePath: config.path,
         alternates,
-        langSwitcher,
+        // Shared header, floating transparent over the hero slider
+        siteHeader: renderSiteHeader(lang, dict, { staticLang: true, page: 'home', overlay: true }),
         productCards,
         faqItems,
         version: VERSION,
         jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c')
     };
 
-    let html = TEMPLATE.replace(/\{\{(=|attr:|json:|url:|price:|from:|lines:)?([^{}\s]+)\}\}/g, (match, kind, name) => {
-        switch (kind) {
-            // Each <br>-separated line in its own mask, so the hero can reveal the slogan line by line
-            case 'lines:': return t(name).split(/\s*<br\s*\/?>\s*/i)
-                .map((line, i) => `<span class="h-line" style="--line: ${i}"><span class="h-line__inner">${line}</span></span>`).join('');
-            case '=':
-                if (!(name in vars)) throw new Error(`unknown build variable {{=${name}}}`);
-                return vars[name];
-            case 'attr:': return escapeAttr(stripTags(t(name)));
-            case 'json:': return JSON.stringify(stripTags(t(name))).slice(1, -1).replace(/</g, '\\u003c');
-            case 'url:': return encodeURIComponent(stripTags(t(name)));
-            case 'price:': return money(Number(name));
-            case 'from:': return fromPrice(Number(name));
-            default: return t(name);
-        }
-    });
-
-    // Strings from translations.js use page-relative links ("shop.html"): make them root-relative for /en/ etc.
-    html = html.replace(/\b(href|src)="(?!\/|#|[a-z][a-z0-9+.-]*:)([^"]+)"/gi, '$1="/$2"');
+    const html = rootRelativeLinks(fillTemplate(TEMPLATE, { lang, dict, vars }));
 
     if (html.includes('{{')) throw new Error(`[${lang}] unreplaced placeholder near: ${html.slice(html.indexOf('{{'), html.indexOf('{{') + 60)}`);
     for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(block[1]);
@@ -221,7 +183,10 @@ function buildPage(lang, dict) {
 
 const TEMPLATE = readFileSync(root('src/home.html'), 'utf8').replace(/<!-- Template for the home page[\s\S]*?-->\n/, '');
 // Cache-busting for the CSS/JS the home links to (Hosting caches them for 5 minutes)
-const VERSION = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+const VERSION = assetVersion([
+    'css/home.css', 'css/site-header.css', 'js/home.js', 'js/site-header.js', 'js/translations.js',
+    'js/translator.js', 'js/cart.js', 'js/quick-add.js', 'js/cookie-consent.js'
+]);
 
 const translations = loadTranslations();
 for (const [lang, config] of Object.entries(LANGS)) {
