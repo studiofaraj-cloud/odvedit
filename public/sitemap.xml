@@ -3,12 +3,50 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   
-  <!-- Homepage -->
+  <!-- Homepage in four languages (built by scripts/build-home.mjs); each lists all versions -->
   <url>
-    <loc>https://oliodivaleria.it/index.html</loc>
-    <lastmod>2026-04-15</lastmod>
+    <loc>https://oliodivaleria.it/</loc>
+    <lastmod>2026-10-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://oliodivaleria.it/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://oliodivaleria.it/en/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://oliodivaleria.it/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oliodivaleria.it/fr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oliodivaleria.it/" />
+  </url>
+  <url>
+    <loc>https://oliodivaleria.it/en/</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://oliodivaleria.it/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://oliodivaleria.it/en/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://oliodivaleria.it/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oliodivaleria.it/fr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oliodivaleria.it/" />
+  </url>
+  <url>
+    <loc>https://oliodivaleria.it/de/</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://oliodivaleria.it/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://oliodivaleria.it/en/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://oliodivaleria.it/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oliodivaleria.it/fr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oliodivaleria.it/" />
+  </url>
+  <url>
+    <loc>https://oliodivaleria.it/fr/</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://oliodivaleria.it/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://oliodivaleria.it/en/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://oliodivaleria.it/de/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oliodivaleria.it/fr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://oliodivaleria.it/" />
   </url>
   
   <!-- Shop Page -->

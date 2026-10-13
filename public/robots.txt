@@ -27,6 +27,9 @@ Disallow: /fix_faq.js
 
 # Allow crawling of all public pages
 Allow: /index.html
+Allow: /en/
+Allow: /de/
+Allow: /fr/
 Allow: /shop.html
 Allow: /chisiamo.html
 Allow: /aziendaagr.html

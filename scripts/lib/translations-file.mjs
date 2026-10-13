@@ -54,3 +54,15 @@ export function updateTranslationsFile(updates, path = TRANSLATIONS_PATH) {
 
     writeFileSync(path, lines.join('\n'));
 }
+
+// Removes keys from every language block
+export function removeTranslationKeys(keys, path = TRANSLATIONS_PATH) {
+    const drop = new Set(keys);
+    const lines = readFileSync(path, 'utf8').split('\n');
+    const kept = lines.filter(line => {
+        const entry = line.match(/^\s+"([^"]+)":\s/);
+        return !(entry && drop.has(entry[1]));
+    });
+    writeFileSync(path, kept.join('\n'));
+    return lines.length - kept.length;
+}

@@ -1,6 +1,16 @@
 (function() {
     const defaultLang = 'it';
-    let currentLang = localStorage.getItem('site_lang') || defaultLang;
+    // Home pages generated per language (/, /en/, /de/, /fr/) by scripts/build-home.mjs
+    const HOME_PATHS = { it: '/', en: '/en/', de: '/de/', fr: '/fr/' };
+    // Set on those pages: their content is already in this language, switching language means changing URL
+    const staticLang = document.documentElement.dataset.staticLang || null;
+
+    const readStoredLang = () => { try { return localStorage.getItem('site_lang'); } catch (e) { return null; } };
+    const storeLang = (lang) => { try { localStorage.setItem('site_lang', lang); } catch (e) { /* private mode */ } };
+
+    let currentLang = staticLang || readStoredLang() || defaultLang;
+    // Pages opened from /de/ (shop, products…) should stay in German
+    if (staticLang) storeLang(staticLang);
 
     // Helper to get dictionary
     const getDict = (lang) => (window.siteTranslations && window.siteTranslations[lang]) ? window.siteTranslations[lang] : null;
@@ -29,10 +39,25 @@
         }
     };
 
+    // Links to the Italian home ("index.html", "/") lead to the home in the current language
+    const isHomeHref = (href) => /^(\.?\/)?(index\.html)?(#.*)?$/.test(href) && href !== '' && !href.startsWith('#');
+    const rewriteHomeLinks = (lang) => {
+        if (staticLang) return;
+        document.querySelectorAll('a[href]').forEach(a => {
+            const href = a.getAttribute('href');
+            if (a.dataset.homeLink === undefined) {
+                if (!isHomeHref(href)) return;
+                a.dataset.homeLink = (href.match(/#.*$/) || [''])[0];
+            }
+            a.setAttribute('href', (HOME_PATHS[lang] || '/') + a.dataset.homeLink);
+        });
+    };
+
     const applyTranslations = (lang) => {
         const elements = document.querySelectorAll('[data-i18n], [data-i18n-placeholder]');
         elements.forEach(el => translateElement(el, lang));
         document.documentElement.lang = lang;
+        rewriteHomeLinks(lang);
         updateLanguageUI(lang);
         
         // Dispatch event so other components (like CheckoutUI) can update
@@ -80,8 +105,13 @@
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     const newLang = btn.getAttribute('data-lang');
+                    storeLang(newLang);
+                    if (staticLang) {
+                        // The button is a link to that language's page: let the browser follow it
+                        if (btn.tagName !== 'A') window.location.href = HOME_PATHS[newLang] || '/';
+                        return;
+                    }
                     currentLang = newLang;
-                    localStorage.setItem('site_lang', newLang);
                     applyTranslations(newLang);
                     dropdown.classList.remove('show');
                     if(currentBtn) currentBtn.classList.remove('active');

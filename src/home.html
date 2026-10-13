@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<!-- Template for the home page in every language. Do not edit public/index.html or public/{en,de,fr}/index.html:
+     edit this file and the "home.*" strings in public/js/translations.js, then run `npm run build:home`. -->
+<html lang="{{=lang}}" data-static-lang="{{=lang}}">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{home.meta.title}}</title>
+    <meta name="description" content="{{attr:home.meta.description}}" />
+    <link rel="canonical" href="{{=canonical}}" />
+{{=alternates}}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="l'Olio di Valeria" />
+    <meta property="og:locale" content="{{=ogLocale}}" />
+    <meta property="og:url" content="{{=canonical}}" />
+    <meta property="og:title" content="{{attr:home.meta.title}}" />
+    <meta property="og:description" content="{{attr:home.meta.description}}" />
+    <meta property="og:image" content="https://oliodivaleria.it/assets/odv-bott.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" />
+
+    <link rel="icon" href="/assets/favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/assets/site.webmanifest" />
+
+    <link rel="preload" as="image" type="image/webp" href="/assets/home/slide-1-1024.webp"
+        imagesrcset="/assets/home/slide-1-640.webp 640w, /assets/home/slide-1-1024.webp 1024w" imagesizes="100vw" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" /></noscript>
+
+    <link rel="stylesheet" href="/css/common-header.css" />
+    <link rel="stylesheet" href="/css/mobile-nav.css" />
+    <link rel="stylesheet" href="/css/language-switcher.css" />
+    <link rel="stylesheet" href="/css/cart.css" />
+    <link rel="stylesheet" href="/css/quick-add.css" />
+    <link rel="stylesheet" href="/css/footer.css" />
+    <link rel="stylesheet" href="/css/home.css?v={{=version}}" />
+
+    <script defer src="/js/translations.js?v={{=version}}"></script>
+    <script defer src="/js/translator.js?v={{=version}}"></script>
+
+    <script type="application/ld+json">{{=jsonld}}</script>
+</head>
+
+<body class="home">
+    <a class="h-skip" href="#main">{{home.skip}}</a>
+
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="logo">
+                <a href="{{=homePath}}"><img src="/assets/odvlogo.png" width="213" height="50" alt="l'Olio di Valeria" /></a>
+            </div>
+
+            <nav class="nav-desktop" aria-label="Menu">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a class="nav-link" href="{{=homePath}}" aria-current="page">{{header.home}}</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/chisiamo.html">{{header.about}} <i class="fas fa-chevron-down dropdown-arrow" aria-hidden="true"></i></a>
+                        <div class="dropdown">
+                            <div class="dropdown-content">
+                                <a class="dropdown-item" href="/chisiamo.html"><div class="dropdown-dot"></div><span>{{header.chi_siamo}}</span><div class="dropdown-arrow-right">→</div></a>
+                                <a class="dropdown-item" href="/aziendaagr.html"><div class="dropdown-dot"></div><span>{{header.azienda}}</span><div class="dropdown-arrow-right">→</div></a>
+                                <a class="dropdown-item" href="/qualita.html"><div class="dropdown-dot"></div><span>{{header.qualita}}</span><div class="dropdown-arrow-right">→</div></a>
+                                <a class="dropdown-item" href="/galleria.html"><div class="dropdown-dot"></div><span>{{header.galleria}}</span><div class="dropdown-arrow-right">→</div></a>
+                            </div>
+                            <div class="dropdown-footer"><p>{{header.discover}}</p></div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/shop.html">{{header.products}}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/dovesiamo.html">{{header.where}}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/contatti.html">{{header.contact}}</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+{{=langSwitcher}}
+                <a class="shop-btn" href="/shop.html"><i class="fas fa-shopping-bag" aria-hidden="true"></i><span>{{header.shop}}</span></a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="{{attr:header.menu}}" aria-controls="mobileMenu" aria-expanded="false">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+                <button class="cart-container" id="cartToggle" type="button" aria-label="{{attr:header.cart}}">
+                    <span class="cart-icon"><i class="fas fa-shopping-cart" aria-hidden="true"></i></span>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <img src="/assets/odvlogo.png" width="213" height="50" alt="l'Olio di Valeria" />
+            <button class="mobile-menu-close" id="mobileMenuClose" type="button" aria-label="{{attr:header.closeMenu}}"><i class="fas fa-times" aria-hidden="true"></i></button>
+        </div>
+        <nav class="mobile-nav" aria-label="Menu">
+            <div class="mobile-nav-item"><a class="mobile-nav-link" href="{{=homePath}}"><span>{{header.home}}</span></a></div>
+            <div class="mobile-nav-item">
+                <a class="mobile-nav-link" href="#" id="mobileDropdownToggle"><span>{{header.about}}</span> <i class="fas fa-chevron-down dropdown-arrow" aria-hidden="true"></i></a>
+                <div class="mobile-dropdown" id="mobileDropdown">
+                    <a class="mobile-dropdown-item" href="/chisiamo.html"><span>{{header.chi_siamo}}</span></a>
+                    <a class="mobile-dropdown-item" href="/aziendaagr.html"><span>{{header.azienda}}</span></a>
+                    <a class="mobile-dropdown-item" href="/qualita.html"><span>{{header.qualita}}</span></a>
+                    <a class="mobile-dropdown-item" href="/galleria.html"><span>{{header.galleria}}</span></a>
+                </div>
+            </div>
+            <div class="mobile-nav-item"><a class="mobile-nav-link" href="/shop.html"><span>{{header.products}}</span></a></div>
+            <div class="mobile-nav-item"><a class="mobile-nav-link" href="/dovesiamo.html"><span>{{header.where}}</span></a></div>
+            <div class="mobile-nav-item"><a class="mobile-nav-link" href="/contatti.html"><span>{{header.contact}}</span></a></div>
+            <div class="mobile-nav-item"><a class="mobile-nav-link" href="/faq.html"><span>FAQ</span></a></div>
+        </nav>
+        <div class="mobile-contact">
+            <a class="mobile-contact-item" href="tel:+393273098513">
+                <span class="mobile-contact-icon yellow"><i class="fas fa-phone" aria-hidden="true"></i></span>
+                <span><strong>{{t_2ca2a483}}</strong><br />+39 327 309 8513</span>
+            </a>
+            <div class="mobile-contact-item">
+                <span class="mobile-contact-icon black"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></span>
+                <span><strong>{{t_1e29c5f9}}</strong><br />San Biagio Platani (AG)</span>
+            </div>
+        </div>
+    </div>
+
+    <main id="main">
+        <!-- Hero slider (js/home.js). The H1 is the badge and never changes; the slogans of all four
+             slides are in the HTML, only the active one is visible. -->
+        <section class="h-hero" data-slider aria-roledescription="carousel" aria-label="{{attr:home.hero.carousel}}">
+            <div class="h-hero__slides">
+                <div class="h-hero__slide is-active is-entering">
+                    <picture>
+                        <source type="image/webp" srcset="/assets/home/slide-1-640.webp 640w, /assets/home/slide-1-1024.webp 1024w" sizes="100vw" />
+                        <img src="/assets/wp1.jpg" width="1024" height="683" alt="" fetchpriority="high" decoding="async" />
+                    </picture>
+                </div>
+                <div class="h-hero__slide">
+                    <picture>
+                        <source type="image/webp" data-srcset="/assets/home/slide-2-640.webp 640w, /assets/home/slide-2-1024.webp 1024w" sizes="100vw" />
+                        <img data-src="/assets/wp22.webp" width="1024" height="576" alt="" decoding="async" />
+                    </picture>
+                </div>
+                <div class="h-hero__slide">
+                    <picture>
+                        <source type="image/webp" data-srcset="/assets/home/slide-3-960.webp 960w, /assets/home/slide-3-1600.webp 1600w" sizes="100vw" />
+                        <img data-src="/assets/dalalto.webp" width="1600" height="1066" alt="" decoding="async" />
+                    </picture>
+                </div>
+                <div class="h-hero__slide">
+                    <picture>
+                        <source type="image/webp" data-srcset="/assets/home/slide-4-640.webp 640w, /assets/home/slide-4-1113.webp 1113w" sizes="100vw" />
+                        <img data-src="/assets/wp4.webp" width="1113" height="626" alt="" decoding="async" />
+                    </picture>
+                </div>
+            </div>
+            <div class="h-hero__shade"></div>
+
+            <div class="h-wrap h-hero__content">
+                <h1 class="h-hero__badge">{{home.hero.title}}</h1>
+                <div class="h-hero__texts" aria-live="off">
+                    <div class="h-hero__text is-active">
+                        <p class="h-hero__title">{{lines:hero.slide1.title}}</p>
+                        <p class="h-hero__desc">{{hero.slide1.description}}</p>
+                    </div>
+                    <div class="h-hero__text" aria-hidden="true">
+                        <p class="h-hero__title">{{lines:hero.slide2.title}}</p>
+                        <p class="h-hero__desc">{{hero.slide2.description}}</p>
+                    </div>
+                    <div class="h-hero__text" aria-hidden="true">
+                        <p class="h-hero__title">{{lines:hero.slide3.title}}</p>
+                        <p class="h-hero__desc">{{hero.slide3.description}}</p>
+                    </div>
+                    <div class="h-hero__text" aria-hidden="true">
+                        <p class="h-hero__title">{{lines:hero.slide4.title}}</p>
+                        <p class="h-hero__desc">{{hero.slide4.description}}</p>
+                    </div>
+                </div>
+                <div class="h-hero__actions">
+                    <a class="h-btn h-btn--gold h-btn--lg" href="/shop.html">{{home.hero.ctaShop}}</a>
+                    <a class="h-btn h-btn--line-light h-btn--lg" href="/chisiamo.html">{{home.hero.ctaStory}}</a>
+                </div>
+            </div>
+
+            <button class="h-hero__nav h-hero__nav--prev" type="button" data-prev aria-label="{{attr:home.hero.prev}}"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+            <button class="h-hero__nav h-hero__nav--next" type="button" data-next aria-label="{{attr:home.hero.next}}"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+
+            <div class="h-hero__controls">
+                <button class="h-hero__dot is-active" type="button" aria-label="{{attr:home.hero.slide1}}" aria-current="true"></button>
+                <button class="h-hero__dot" type="button" aria-label="{{attr:home.hero.slide2}}"></button>
+                <button class="h-hero__dot" type="button" aria-label="{{attr:home.hero.slide3}}"></button>
+                <button class="h-hero__dot" type="button" aria-label="{{attr:home.hero.slide4}}"></button>
+                <button class="h-hero__pause" type="button" data-pause aria-pressed="false"
+                    aria-label="{{attr:home.hero.pause}}" data-label-pause="{{attr:home.hero.pause}}" data-label-play="{{attr:home.hero.play}}">
+                    <i class="fas fa-pause" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="h-hero__progress" aria-hidden="true"><span></span></div>
+        </section>
+
+        <!-- Certifications -->
+        <section class="h-certs" aria-label="{{attr:home.certs.title}}">
+            <div class="h-wrap">
+                <ul class="h-certs__list">
+                    <li><img src="/assets/home/cert-bio-ue.webp" width="112" height="112" alt="" loading="lazy" /><span>{{home.certs.bio}}</span></li>
+                    <li><img src="/assets/home/cert-slow-food.webp" width="202" height="112" alt="" loading="lazy" /><span>Slow Food</span></li>
+                    <li><img src="/assets/home/cert-drq-sicani.webp" width="224" height="112" alt="" loading="lazy" /><span>{{home.certs.drq}}</span></li>
+                    <li><span class="h-certs__mark" aria-hidden="true"><i class="fas fa-seedling"></i></span><span>{{home.certs.vegan}}</span></li>
+                    <li><span class="h-certs__mark" aria-hidden="true"><i class="fas fa-route"></i></span><span>{{home.certs.csqa}}</span></li>
+                </ul>
+                <p class="h-certs__more"><a class="h-link" href="/qualita.html">{{home.certs.link}}</a></p>
+            </div>
+        </section>
+
+        <!-- Bestsellers, laid out like bottles on a shelf -->
+        <section class="h-section" id="prodotti" aria-labelledby="products-title">
+            <div class="h-wrap">
+                <div class="h-head">
+                    <h2 class="h-title" id="products-title">{{home.products.title}}</h2>
+                    <p class="h-lead">{{home.products.lead}}</p>
+                </div>
+                <ul class="h-shelf">
+{{=productCards}}
+                </ul>
+                <p class="h-after"><a class="h-btn h-btn--dark" href="/shop.html">{{home.products.all}}</a></p>
+            </div>
+        </section>
+
+        <!-- Family -->
+        <section class="h-section h-section--leaf" id="famiglia" aria-labelledby="family-title">
+            <div class="h-wrap h-split">
+                <figure class="h-split__media">
+                    <picture>
+                        <source type="image/webp" srcset="/assets/home/family-560.webp 560w, /assets/home/family-1080.webp 1080w" sizes="(min-width: 960px) 42vw, 100vw" />
+                        <img src="/assets/1st-photo.jpg" width="1080" height="1080" alt="{{attr:home.family.imageAlt}}" loading="lazy" decoding="async" />
+                    </picture>
+                </figure>
+                <div class="h-split__text">
+                    <h2 class="h-title" id="family-title">{{home.family.title}}</h2>
+                    <p>{{home.family.p1}}</p>
+                    <p>{{home.family.p2}}</p>
+                    <div class="h-actions">
+                        <a class="h-btn h-btn--dark" href="/chisiamo.html">{{home.family.ctaStory}}</a>
+                        <a class="h-btn h-btn--line" href="/aziendaagr.html">{{home.family.ctaFarm}}</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- From tree to bottle: a real sequence, so the steps are numbered -->
+        <section class="h-section" id="metodo" aria-labelledby="process-title">
+            <div class="h-wrap h-process">
+                <div class="h-process__intro">
+                    <h2 class="h-title" id="process-title">{{home.process.title}}</h2>
+                    <p class="h-lead">{{home.process.lead}}</p>
+                    <picture>
+                        <source type="image/webp" srcset="/assets/home/harvest-560.webp 560w, /assets/home/harvest-1080.webp 1080w" sizes="(min-width: 960px) 38vw, 100vw" />
+                        <img src="/assets/raccolta.jpg" width="1080" height="1080" alt="{{attr:home.process.imageAlt}}" loading="lazy" decoding="async" />
+                    </picture>
+                    <p><a class="h-link" href="/qualita.html">{{home.process.cta}}</a></p>
+                </div>
+                <ol class="h-steps">
+                    <li><h3>{{home.process.s1.title}}</h3><p>{{home.process.s1.text}}</p></li>
+                    <li><h3>{{home.process.s2.title}}</h3><p>{{home.process.s2.text}}</p></li>
+                    <li><h3>{{home.process.s3.title}}</h3><p>{{home.process.s3.text}}</p></li>
+                    <li><h3>{{home.process.s4.title}}</h3><p>{{home.process.s4.text}}</p></li>
+                    <li><h3>{{home.process.s5.title}}</h3><p>{{home.process.s5.text}}</p></li>
+                    <li><h3>{{home.process.s6.title}}</h3><p>{{home.process.s6.text}}</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Shipping: tabular data, so a table -->
+        <section class="h-section h-section--leaf" id="spedizioni" aria-labelledby="shipping-title">
+            <div class="h-wrap h-narrow">
+                <h2 class="h-title" id="shipping-title">{{home.shipping.title}}</h2>
+                <table class="h-rates">
+                    <thead>
+                        <tr><th scope="col">{{home.shipping.zone}}</th><th scope="col">{{home.shipping.cost}}</th><th scope="col">{{home.shipping.notes}}</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">{{home.shipping.italy}}</th>
+                            <td class="h-rates__price">{{price:9.90}}</td>
+                            <td><strong>{{home.shipping.italyNote}}</strong></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">{{home.shipping.europe}}</th>
+                            <td class="h-rates__price">{{price:24.90}}</td>
+                            <td>{{home.shipping.europeNote}}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">{{home.shipping.world}}</th>
+                            <td class="h-rates__price">{{price:47.90}}</td>
+                            <td>{{home.shipping.worldNote}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="h-small">{{home.shipping.perOrderNote}} {{home.shipping.customs}}</p>
+                <p class="h-pay"><i class="fas fa-lock" aria-hidden="true"></i> {{home.shipping.payments}}</p>
+            </div>
+        </section>
+
+        <!-- FAQ (also in the JSON-LD as FAQPage) -->
+        <section class="h-section" id="faq" aria-labelledby="faq-title">
+            <div class="h-wrap h-faq">
+                <div>
+                    <h2 class="h-title" id="faq-title">{{home.faq.title}}</h2>
+                    <p><a class="h-link" href="/faq.html">{{home.faq.more}}</a></p>
+                </div>
+                <div class="h-faq__list">
+{{=faqItems}}
+                </div>
+            </div>
+        </section>
+
+        <!-- Visit and contact -->
+        <section class="h-section h-section--leaf" id="contatti" aria-labelledby="visit-title">
+            <div class="h-wrap h-split h-split--reverse">
+                <figure class="h-split__media">
+                    <picture>
+                        <source type="image/webp" srcset="/assets/home/platani-valley-640.webp 640w, /assets/home/platani-valley-960.webp 960w" sizes="(min-width: 960px) 42vw, 100vw" />
+                        <img src="/assets/Valle_del_Platani.jpg" width="960" height="720" alt="{{attr:home.visit.imageAlt}}" loading="lazy" decoding="async" />
+                    </picture>
+                </figure>
+                <div class="h-split__text">
+                    <h2 class="h-title" id="visit-title">{{home.visit.title}}</h2>
+                    <p>{{home.visit.lead}}</p>
+                    <div class="h-places">
+                        <address>
+                            <strong>{{home.visit.production}}</strong>
+                            Via Alcide De Gasperi, 4<br />92020 San Biagio Platani (AG)
+                        </address>
+                        <address>
+                            <strong>{{home.visit.office}}</strong>
+                            Contrada Serre, 19<br />92020 San Biagio Platani (AG)
+                        </address>
+                        <address>
+                            <strong>{{home.visit.phone}}</strong>
+                            <a href="tel:+393273098513">+39 327 309 8513</a><br /><a href="tel:+393395305990">+39 339 530 5990</a>
+                        </address>
+                        <address>
+                            <strong>Email</strong>
+                            <a href="mailto:info@oliodivaleria.it">info@oliodivaleria.it</a>
+                        </address>
+                    </div>
+                    <div class="h-actions">
+                        <a class="h-btn h-btn--dark" href="https://wa.me/393273098513?text={{url:home.visit.whatsappText}}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> {{home.visit.whatsapp}}</a>
+                        <a class="h-btn h-btn--line" href="tel:+393273098513">{{home.visit.call}}</a>
+                    </div>
+                    <p><a class="h-link" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Alcide+De+Gasperi+4+92020+San+Biagio+Platani" target="_blank" rel="noopener noreferrer">{{home.visit.map}}</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div class="footer-logo"><img src="/assets/odvlogo.png" width="213" height="50" alt="l'Olio di Valeria" loading="lazy" /></div>
+                    <p class="footer-description">{{t_c0e95901}}</p>
+                    <div class="footer-details"><p>{{t_8f194203}}</p></div>
+                </div>
+                <div class="footer-section">
+                    <p class="footer-title">{{t_e55cd90f}}</p>
+                    <ul class="footer-links">
+                        <li>{{t_ed0d4d1c}}</li>
+                        <li>{{t_14e215ed}}</li>
+                        <li>{{t_ff9639cd}}</li>
+                        <li>{{t_2c4fc6bf}}</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <p class="footer-title">{{t_b47745a8}}</p>
+                    <ul class="footer-links">
+                        <li><a href="/chisiamo.html">{{header.chi_siamo}}</a></li>
+                        <li>{{t_f4b27699}}</li>
+                        <li><a href="/qualita.html">{{header.qualita}}</a></li>
+                        <li><a href="/galleria.html">{{header.galleria}}</a></li>
+                        <li>{{t_817e5d8c}}</li>
+                        <li><a href="/faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <p class="footer-title">{{t_3996679c}}</p>
+                    <div class="footer-contact">
+                        <p>{{t_243b5002}}</p>
+                        <p><strong>Tel:</strong> <a href="tel:+393273098513">+39 327 309 8513</a><br /><strong>Tel:</strong> <a href="tel:+393395305990">+39 339 530 5990</a></p>
+                        <p>{{t_dbaadcaf}}</p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <p class="footer-title">{{t_019a7b35}}</p>
+                    <ul class="footer-links">
+                        <li>{{t_cd629114}}</li>
+                        <li>{{t_0944b410}}</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <p class="footer-title">{{t_e6f48293}}</p>
+                    <p class="social-description">{{t_33ada3dd}}</p>
+                    <div class="footer-social-mobile">
+                        <a class="social-icon facebook" href="https://www.facebook.com/OliodiValeria/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a class="social-icon instagram" href="https://www.instagram.com/oliodivaleria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a class="social-icon tiktok" href="https://www.tiktok.com/@oliodivaleria" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <p class="footer-title">{{t_b96a1530}}</p>
+                    <div class="payment-methods">
+                        <i class="fab fa-cc-visa payment-icon" title="Visa"></i>
+                        <i class="fab fa-cc-mastercard payment-icon" title="Mastercard"></i>
+                        <i class="fab fa-cc-amex payment-icon" title="American Express"></i>
+                        <i class="fas fa-university payment-icon" title="{{attr:home.shipping.payments}}"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p class="footer-copyright">{{t_bdb77de5}}</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quick add modal (js/quick-add.js) -->
+    <div class="quick-add-modal-overlay" id="quickAddOverlay">
+        <div class="quick-add-modal" role="dialog" aria-modal="true" aria-labelledby="qa-title">
+            <button class="quick-add-close" type="button" aria-label="{{attr:header.closeMenu}}"><i class="fas fa-times" aria-hidden="true"></i></button>
+            <div class="quick-add-content">
+                <img class="qa-image" id="qa-image" alt="" />
+                <div class="qa-details">
+                    <h3 class="qa-title" id="qa-title"></h3>
+                    <p class="qa-brand">L'OLIO DI VALERIA</p>
+                    <div class="qa-sizes-title">{{t_bf1fd692}}</div>
+                    <div class="qa-sizes" id="qa-sizes"></div>
+                    <div class="qa-qty-wrapper">
+                        <div class="qa-qty-title">{{t_86b059d7}}</div>
+                        <div class="qa-qty-selector">
+                            <button class="qa-qty-btn minus" type="button" aria-label="−"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                            <span class="qa-qty-val" id="qa-qty">1</span>
+                            <button class="qa-qty-btn plus" type="button" aria-label="+"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                    <div class="qa-price" id="qa-price"></div>
+                    <button class="qa-submit" id="qa-submit" type="button">{{t_1f8f127a}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart sidebar (js/cart.js) -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar" aria-label="{{attr:header.cart}}">
+        <div class="cart-header">
+            <h3 class="cart-title">{{t_f413f074}}</h3>
+            <button class="cart-close" id="cartClose" type="button" aria-label="{{attr:header.closeMenu}}"><i class="fas fa-times" aria-hidden="true"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                <p>{{t_a4c3bdc7}}</p>
+                <p>{{t_50e4bd3d}}</p>
+            </div>
+        </div>
+        <div class="cart-total" id="cartTotal" style="display: none;">
+            <div class="total-row">{{t_262b3279}}</div>
+            <button class="checkout-btn" type="button">{{t_9639a132}}</button>
+        </div>
+    </div>
+
+    <script src="/js/mobile-nav.js"></script>
+    <script type="module">
+        import { ShoppingCart } from '/js/cart.js?v={{=version}}';
+        window.shoppingCart = new ShoppingCart();
+    </script>
+    <script src="/js/quick-add.js?v={{=version}}"></script>
+    <script src="/js/cookie-utils.js"></script>
+    <script src="/js/cookie-consent.js?v={{=version}}"></script>
+    <script defer src="/js/home.js?v={{=version}}"></script>
+</body>
+
+</html>

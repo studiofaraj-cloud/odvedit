@@ -1,0 +1,1466 @@
+/* Home page styles.
+   1. Header, menus, cart and footer rules carried over unchanged from the old inline <style> of index.html
+   2. The home sections (h-*) */
+
+* { margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fff;
+    color: #333;
+    line-height: 1.7;
+}
+
+.container { max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.header { position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+    transition: all 0.3s ease;
+}
+
+.header.scrolled { background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(234, 179, 8, 0.2);
+}
+
+.header-content { display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    padding: 0 20px;
+}
+
+.logo { flex-shrink: 0;
+}
+
+.logo img { height: 50px;
+    width: auto;
+    transition: all 0.3s ease;
+}
+
+.logo:hover img { transform: scale(1.05);
+}
+
+.nav-desktop { display: none;
+    flex: 1;
+    justify-content: center;
+    margin: 0 32px;
+}
+
+.nav-menu { display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+}
+
+.nav-item { position: relative;
+}
+
+.nav-link { text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    padding: 8px 0;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-link:hover { color: #eab308;
+}
+
+.nav-link::after { content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #eab308;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after { transform: scaleX(1);
+}
+
+.dropdown { position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    width: 256px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(229, 231, 235, 0.5);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(-4px);
+    transition: all 0.3s ease;
+}
+
+.nav-item:hover .dropdown { opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(8px);
+}
+
+.dropdown-content { padding: 16px 0;
+}
+
+.dropdown-item { display: flex;
+    align-items: center;
+    padding: 12px 24px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover { color: #eab308;
+    background: rgba(254, 240, 138, 0.8);
+}
+
+.dropdown-dot { width: 8px;
+    height: 8px;
+    background: #eab308;
+    border-radius: 50%;
+    margin-right: 12px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.dropdown-item:hover .dropdown-dot { opacity: 1;
+}
+
+.dropdown-arrow { margin-left: 6px;
+    font-size: 0.75em;
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.nav-item:hover .dropdown-arrow { transform: rotate(180deg);
+}
+
+.dropdown-arrow-right { margin-left: auto;
+    color: #9ca3af;
+    transition: color 0.2s ease;
+}
+
+.dropdown-item:hover .dropdown-arrow-right { color: #eab308;
+}
+
+.dropdown-footer { padding: 16px 24px;
+    background: linear-gradient(to right, rgba(254, 240, 138, 0.5), rgba(249, 250, 251, 0.5));
+    border-top: 1px solid rgba(229, 231, 235, 1);
+    text-align: center;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.header-actions { display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.shop-btn { background: linear-gradient(to right, #eab308, #f59e0b);
+    color: #000;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.shop-btn:hover { background: linear-gradient(to right, #f59e0b, #f97316);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.size-badges { position: absolute;
+    bottom: 12px;
+    left: 12px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 5px;
+    z-index: 3;
+    max-width: calc(100% - 24px);
+}
+
+.size-badge { background: rgba(15, 15, 15, 0.78);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.4px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+@media (min-width: 1280px) {
+  .nav-desktop { display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .header .shop-btn,
+  .header-actions .shop-btn { display: none !important;
+  }
+  body { overflow-x: hidden;
+      width: 100%;
+  }
+  .container { padding: 0 16px;
+  }
+}
+
+@media (max-width: 768px) and (min-width: 481px) {
+  .header-actions { gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  * { max-width: 100%;
+  }
+  body { overflow-x: hidden;
+  }
+  .header-actions { gap: 8px;
+  }
+  .header-content { padding: 0 12px;
+  }
+  .shop-btn { display: none !important;
+  }
+}
+
+@media (max-width: 360px) {
+  body { overflow-x: hidden;
+  }
+  .shop-btn { display: none !important;
+  }
+  .container { padding: 0 12px;
+  }
+}
+
+@keyframes flyToCart { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(0.3); opacity: 0; } }
+
+.flying-item { position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(234, 179, 8, 0.4);
+    animation: flyToCart 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes cartPulse { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+.cart-pulse { animation: cartPulse 0.3s ease-in-out;
+}
+
+@keyframes flyToCart { 0% { opacity: 1; transform: translate(0, 0) scale(1); } 15% { transform: translate(50px, -80px) scale(0.95); } 30% { transform: translate(150px, -140px) scale(0.85); } 50% { opacity: 0.9; transform: translate(var(--midX), var(--midY)) scale(0.7); } 70% { transform: translate(var(--endX70), var(--endY70)) scale(0.5); } 85% { opacity: 0.7; transform: translate(var(--endX85), var(--endY85)) scale(0.3); } 100% { opacity: 0; transform: translate(var(--endX), var(--endY)) scale(0.1); } }
+
+.flying-product-card { position: fixed;
+    width: 120px;
+    background: #fff;
+    border: 2px solid #eab308;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    padding: 12px;
+    z-index: 9999;
+    pointer-events: none;
+    animation: flyProductToCart 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.flying-product-card img { width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.flying-product-card .product-name { font-size: 10px;
+    font-weight: bold;
+    color: #000;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@keyframes flyProductToCart { 0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); } 15% { transform: translate(50px, -100px) scale(0.95) rotate(5deg); } 30% { transform: translate(150px, -180px) scale(0.85) rotate(10deg); } 50% { opacity: 0.9; transform: translate(var(--midX), var(--midY)) scale(0.65) rotate(15deg); } 70% { transform: translate(var(--endX70), var(--endY70)) scale(0.45) rotate(20deg); } 85% { opacity: 0.6; transform: translate(var(--endX85), var(--endY85)) scale(0.25) rotate(25deg); } 100% { opacity: 0; transform: translate(var(--endX), var(--endY)) scale(0.1) rotate(30deg); } }
+
+@keyframes cartPulse { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.2); } 50% { transform: scale(1.1); } 75% { transform: scale(1.15); } }
+
+.shop-btn.pulse { animation: cartPulse 0.6s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flying-cart,
+  .flying-product-card { animation: none !important;
+      transition: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none;
+  }
+  .social-links { flex-direction: row;
+      gap: 8px;
+  }
+  .social-link span { display: none;
+  }
+}
+
+/* ==========================================================================
+   Home page (index.html, en/, de/, fr/), built from src/home.html
+
+   Design: one bold element, the photo slider in the hero (the site's original
+   one, rebuilt lighter); everything else is white paper and olive-leaf grey,
+   left-aligned, the site's own fonts and gold, no shadows.
+   ========================================================================== */
+
+:root {
+    --label-black: #000000;
+    --label-gold: #eab308;   /* the site's gold, as in the header and the old hero */
+    --gold-light: #fbbf24;   /* second line of the hero slogans */
+    --gold-warm: #f59e0b;    /* end of the gold button gradient */
+    --gold-ink: #854d0e;     /* the same yellow, dark enough for text on white and on the leaf grey */
+    --paper: #ffffff;
+    --leaf: #edf0e8;         /* underside of an olive leaf */
+    --text: #262626;
+    --muted: #5d5d56;
+    --rule: #d9dccf;
+    /* Same fonts as the rest of the site */
+    --sans: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --display: var(--sans);
+    --section: clamp(64px, 9vw, 112px);
+}
+
+body.home {
+    background: var(--paper);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 1.0625rem;   /* 17px */
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.home main {
+    padding-top: 80px;
+    overflow-wrap: break-word;   /* long German compounds never push the page sideways */
+}
+
+.home img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.home [id] {
+    scroll-margin-top: 96px;
+}
+
+.home ::selection {
+    background: var(--label-gold);
+    color: var(--label-black);
+}
+
+.home {
+    caret-color: var(--gold-ink);
+    accent-color: var(--label-gold);
+}
+
+html:has(body.home) {
+    scrollbar-color: var(--gold-ink) #f1f1ec;
+}
+
+.home :focus-visible {
+    outline: 2px solid var(--gold-ink);
+    outline-offset: 3px;
+}
+
+.h-hero :focus-visible {
+    outline-color: var(--label-gold);
+}
+
+.h-skip {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 2000;
+    padding: 10px 16px;
+    background: var(--label-black);
+    color: #fff;
+    text-decoration: none;
+}
+
+.h-skip:focus {
+    top: 12px;
+}
+
+/* Header controls that used to be divs */
+.home .cart-container,
+.home .mobile-menu-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+}
+
+.home .language-switcher a.lang-btn,
+.home .mobile-contact-item {
+    text-decoration: none;
+    color: #374151;
+}
+
+/* ---------- Type ---------- */
+
+.h-title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 2.5rem);   /* as .section-title on the other pages */
+    line-height: 1.25;
+    color: var(--label-black);
+    margin-bottom: 20px;
+    text-wrap: balance;
+}
+
+.h-lead {
+    font-size: 1.3125rem;   /* 21 */
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.h-small {
+    font-size: 0.875rem;    /* 14 */
+    color: var(--muted);
+}
+
+.h-link {
+    color: var(--label-black);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--label-gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+}
+
+.h-link:hover {
+    color: var(--gold-ink);
+}
+
+/* ---------- Layout ---------- */
+
+.h-wrap {
+    width: min(1200px, 100% - 32px);
+    margin-inline: auto;
+}
+
+.h-narrow {
+    max-width: 880px;
+}
+
+.h-section {
+    padding-block: var(--section);
+}
+
+.h-section--leaf {
+    background: var(--leaf);
+}
+
+.h-head {
+    max-width: 40rem;
+    margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.h-after {
+    margin-top: clamp(32px, 4vw, 48px);
+}
+
+.h-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block: 28px 20px;
+}
+
+.h-actions--center {
+    justify-content: center;
+}
+
+/* ---------- Buttons ---------- */
+
+.h-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.h-btn:active {
+    transform: scale(0.97);
+}
+
+.h-btn--lg {
+    min-height: 52px;
+    padding: 14px 28px;
+}
+
+/* Same gold gradient as the site's original buttons */
+.h-btn--gold {
+    background: linear-gradient(135deg, var(--label-gold), var(--gold-warm));
+    color: var(--label-black);
+}
+
+.h-btn--gold:hover {
+    background: linear-gradient(135deg, var(--gold-warm), #f97316);
+}
+
+.h-btn--dark {
+    background: var(--label-black);
+    color: #fff;
+}
+
+.h-btn--dark:hover {
+    background: #2b2b2b;
+}
+
+.h-btn--line {
+    border-color: var(--label-black);
+    color: var(--label-black);
+}
+
+.h-btn--line:hover {
+    background: var(--label-black);
+    color: #fff;
+}
+
+.h-btn--line-light {
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #fff;
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.h-btn--line-light:hover {
+    border-color: var(--label-gold);
+    color: var(--label-gold);
+}
+
+/* ---------- Hero slider (js/home.js) ----------
+   The page's one authored motion. Same rhythm as the original slider (7 s per
+   photo, slow zoom), with two material ideas carried through every change:
+   - focus: the incoming photo resolves from soft and close to sharp, like an
+     eye adjusting on the olive groves;
+   - mask: each slogan line rises out of its own clip, the old one leaves upward,
+     faster than the new one arrives.
+   Content is visible without JavaScript: the entrance is a CSS animation that
+   runs on load and ends visible. */
+
+.h-hero {
+    --slide-duration: 7s;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: max(560px, calc(100svh - 80px));
+    padding-block: 64px 104px;
+    overflow: hidden;
+    background: var(--label-black);
+    color: #fff;
+    touch-action: pan-y pinch-zoom;
+}
+
+.h-hero__slides,
+.h-hero__slide {
+    position: absolute;
+    inset: 0;
+}
+
+.h-hero__slide {
+    opacity: 0;
+    transition: opacity 900ms var(--ease-out);
+}
+
+.h-hero__slide.is-active {
+    opacity: 1;
+    z-index: 1;
+}
+
+/* Slow zoom on the wrapper, focus on the image: two properties, two elements */
+.h-hero__slide picture {
+    display: block;
+    height: 100%;
+    transform-origin: center;
+}
+
+.h-hero__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Keeps zooming while it fades out (same animation name = it continues, no jump) */
+.h-hero.is-running .h-hero__slide:is(.is-active, .is-leaving) picture {
+    animation: h-zoom var(--slide-duration) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.h-hero__slide.is-entering img {
+    will-change: filter, transform;
+    animation: h-focus 1200ms var(--ease-out) both;
+}
+
+.h-hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5), transparent);
+}
+
+.h-hero__content {
+    position: relative;
+    z-index: 3;
+}
+
+.h-hero__content > * {
+    max-width: 800px;
+}
+
+/* The H1: fixed keyword, styled as the old gold badge */
+.h-hero__badge {
+    display: inline-block;
+    margin-bottom: 24px;
+    padding: 10px 22px;
+    border-radius: 50px;
+    background: var(--label-gold);
+    color: var(--label-black);
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    animation: h-badge-in 700ms var(--ease-out) both;
+}
+
+/* All four slogans share one grid cell, so changing slide never moves the buttons */
+.h-hero__texts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);   /* a long word must not widen every slogan */
+}
+
+.h-hero__text {
+    grid-area: 1 / 1;
+    visibility: hidden;
+}
+
+.h-hero__text.is-active,
+.h-hero__text.is-leaving {
+    visibility: visible;
+}
+
+.h-hero__title {
+    margin-bottom: 24px;
+    font-family: var(--sans);
+    font-size: clamp(1.75rem, 5vw + 0.5rem, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    overflow-wrap: anywhere;   /* HANDWERKSKUNST on a 320 px phone */
+    hyphens: auto;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.h-hero__title .hero-subtitle {
+    color: var(--gold-light);
+}
+
+/* One mask per line; a little bottom room keeps descenders inside the clip */
+.h-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+}
+
+.h-line__inner {
+    display: block;
+}
+
+.h-hero__text.is-active .h-line__inner {
+    animation: h-line-in 760ms var(--ease-out) calc(280ms + var(--line) * 110ms) both;
+}
+
+.h-hero__text.is-leaving .h-line__inner {
+    animation: h-line-out 300ms var(--ease-in) calc(var(--line) * 40ms) both;
+}
+
+.h-hero__desc {
+    max-width: 600px;
+    margin-bottom: 32px;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.h-hero__text.is-active .h-hero__desc {
+    animation: h-desc-in 700ms var(--ease-out) 520ms both;
+}
+
+.h-hero__text.is-leaving .h-hero__desc {
+    animation: h-desc-out 220ms ease-in both;
+}
+
+.h-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    animation: h-desc-in 700ms var(--ease-out) 760ms both;
+}
+
+.h-hero__nav {
+    position: absolute;
+    top: 50%;
+    z-index: 4;
+    width: 48px;
+    height: 48px;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: background-color 150ms ease, transform 150ms var(--ease-out);
+}
+
+.h-hero__nav:hover {
+    background: rgba(255, 255, 255, 0.32);
+}
+
+.h-hero__nav:active {
+    transform: translateY(-50%) scale(0.92);
+}
+
+.h-hero__nav--prev {
+    left: 16px;
+}
+
+.h-hero__nav--next {
+    right: 16px;
+}
+
+.h-hero__controls {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    transform: translateX(-50%);
+}
+
+/* 32x24 touch target; the visible dot is a 32x12 pill clipped to a 12 px circle,
+   and the clip opens when it becomes active (no width animation, siblings never move) */
+.h-hero__dot {
+    position: relative;
+    width: 32px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.h-hero__dot::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 6px;
+    height: 12px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.5);
+    clip-path: inset(0 10px 0 10px round 6px);
+    transition: clip-path 450ms var(--ease-out), background-color 300ms ease;
+}
+
+.h-hero__dot:hover::after {
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.h-hero__dot.is-active::after {
+    background: var(--label-gold);
+    clip-path: inset(0 0 0 0 round 6px);
+}
+
+/* The active pill fills up while the photo is on screen */
+.h-hero.is-running .h-hero__dot.is-active::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    top: 6px;
+    height: 12px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.55);
+    transform-origin: left;
+    animation: h-fill var(--slide-duration) linear both;
+}
+
+.h-hero__pause {
+    width: 28px;
+    height: 28px;
+    margin-left: 4px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font-size: 0.65rem;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+}
+
+.h-hero__pause:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.h-hero__progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.h-hero__progress span {
+    display: block;
+    height: 100%;
+    background: var(--label-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+/* home.js moves to the next photo when this animation ends */
+.h-hero__progress span.is-filling {
+    animation: h-fill var(--slide-duration) linear both;
+}
+
+/* Hover, focus, the pause button, off-screen or a hidden tab all hold the current photo */
+.h-hero:is(.is-paused, .is-offscreen) :is(.h-hero__progress span, .h-hero__slide picture) {
+    animation-play-state: paused;
+}
+
+.h-hero:is(.is-paused, .is-offscreen) .h-hero__dot.is-active::before {
+    animation-play-state: paused;
+}
+
+@keyframes h-zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+@keyframes h-focus {
+    from { filter: blur(14px) saturate(0.8); transform: scale(1.06); }
+    to { filter: blur(0) saturate(1); transform: scale(1); }
+}
+
+@keyframes h-line-in {
+    from { transform: translateY(110%); }
+    to { transform: translateY(0); }
+}
+
+@keyframes h-line-out {
+    from { transform: translateY(0); }
+    to { transform: translateY(-110%); }
+}
+
+@keyframes h-desc-in {
+    from { opacity: 0; filter: blur(6px); transform: translateY(10px); }
+    to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+@keyframes h-desc-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes h-badge-in {
+    from { opacity: 0; clip-path: inset(0 100% 0 0 round 50px); }
+    to { opacity: 1; clip-path: inset(0 0 0 0 round 50px); }
+}
+
+@keyframes h-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@media (max-width: 768px) {
+    .h-hero {
+        text-align: center;
+    }
+
+    .h-hero__shade {
+        background: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4));
+    }
+
+    .h-hero__content > * {
+        margin-inline: auto;
+    }
+
+    .h-hero__badge {
+        font-size: 0.75rem;
+        padding: 8px 18px;
+    }
+
+    .h-hero__desc {
+        font-size: 1rem;
+    }
+
+    .h-hero__actions {
+        justify-content: center;
+    }
+
+    .h-hero__nav {
+        display: none;   /* swipe instead */
+    }
+}
+
+/* Reduced motion: no zoom, blur or travel; photos and slogans still cross-fade so the change is legible */
+@media (prefers-reduced-motion: reduce) {
+    .h-hero__slide {
+        transition-duration: 300ms;
+    }
+
+    .h-hero.is-running .h-hero__slide:is(.is-active, .is-leaving) picture,
+    .h-hero__slide.is-entering img {
+        animation: none;
+    }
+
+    .h-hero__text.is-active .h-line__inner,
+    .h-hero__text.is-active .h-hero__desc,
+    .h-hero__badge,
+    .h-hero__actions {
+        animation: h-fade 250ms ease both;
+    }
+
+    .h-hero__text.is-leaving .h-line__inner,
+    .h-hero__text.is-leaving .h-hero__desc {
+        animation: h-desc-out 150ms ease both;
+    }
+}
+
+@keyframes h-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ---------- Certifications ---------- */
+
+.h-certs {
+    padding-block: 32px;
+    border-bottom: 1px solid var(--rule);
+}
+
+.h-certs__list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px 40px;
+}
+
+.h-certs__list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.h-certs__list li > span:last-child {
+    max-width: 13em;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+
+.h-certs__list img {
+    height: 44px;
+    width: auto;
+    flex-shrink: 0;
+}
+
+.h-certs__mark {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--label-gold);
+    border-radius: 50%;
+    color: var(--gold-ink);
+}
+
+.h-certs__more {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.9375rem;
+}
+
+/* ---------- Bestsellers: bottles on a shelf ---------- */
+
+.h-shelf {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px clamp(16px, 2.5vw, 28px);
+}
+
+.h-bottle {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.h-bottle__photo {
+    position: relative;
+    background: var(--label-black);   /* product shots are on a black studio background */
+    margin-bottom: 16px;
+}
+
+.h-bottle__photo {
+    overflow: hidden;
+}
+
+.h-bottle__photo img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.h-bottle:hover .h-bottle__photo img {
+    transform: scale(1.045);
+}
+
+.h-bottle .quick-add-trigger {
+    z-index: 2;
+}
+
+.h-bottle__name {
+    font-family: var(--display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+}
+
+.h-bottle__name a {
+    color: var(--label-black);
+    text-decoration: none;
+}
+
+/* The whole bottle is the link; the quick-add button sits above it */
+.h-bottle__name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.h-bottle:hover .h-bottle__name a {
+    text-decoration: underline;
+    text-decoration-color: var(--label-gold);
+    text-underline-offset: 5px;
+}
+
+.h-bottle__desc {
+    margin-top: 4px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.h-bottle__price {
+    margin-top: 8px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (hover: none) {
+    .h-bottle .quick-add-trigger {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- Split sections (family, visit) ---------- */
+
+.h-split {
+    display: grid;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+}
+
+.h-split__media {
+    margin: 0;
+}
+
+.h-split__media img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.h-split--reverse .h-split__media img {
+    aspect-ratio: 4 / 3;
+}
+
+.h-split__text > p {
+    max-width: 36em;
+    margin-bottom: 14px;
+}
+
+/* ---------- Process: a numbered sequence ---------- */
+
+.h-process {
+    display: grid;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+}
+
+.h-process__intro picture img {
+    width: 100%;
+    margin-block: 28px 18px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.h-steps {
+    list-style: none;
+    counter-reset: step;
+    border-bottom: 1px solid var(--rule);
+}
+
+.h-steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    column-gap: 16px;
+    padding-block: 22px;
+    border-top: 1px solid var(--rule);
+}
+
+.h-steps li::before {
+    content: counter(step);
+    grid-row: span 2;
+    font-family: var(--display);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+    color: var(--gold-ink);
+}
+
+.h-steps h3 {
+    font-family: var(--display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--label-black);
+}
+
+.h-steps p {
+    margin-top: 4px;
+    color: var(--muted);
+}
+
+/* ---------- Shipping table ---------- */
+
+.h-rates {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.h-rates thead th {
+    padding: 0 12px 12px 0;
+    border-bottom: 1px solid var(--label-black);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.h-rates tbody th,
+.h-rates td {
+    padding: 18px 12px 18px 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: baseline;
+}
+
+.h-rates tbody th {
+    font-family: var(--display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--label-black);
+}
+
+.h-rates__price {
+    font-size: 1.3125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--label-black);
+}
+
+.h-rates td:last-child {
+    font-size: 0.9375rem;
+    color: var(--muted);
+}
+
+.h-rates td strong {
+    color: var(--gold-ink);
+}
+
+.h-rates + .h-small {
+    margin-top: 14px;
+}
+
+.h-pay {
+    margin-top: 18px;
+}
+
+.h-pay i {
+    color: var(--gold-ink);
+}
+
+/* ---------- FAQ ---------- */
+
+.h-faq {
+    display: grid;
+    gap: 24px;
+}
+
+.h-faq__list {
+    border-top: 1px solid var(--rule);
+}
+
+.h-faq__item {
+    border-bottom: 1px solid var(--rule);
+}
+
+.h-faq__item summary {
+    position: relative;
+    list-style: none;
+    cursor: pointer;
+    padding: 20px 40px 20px 0;
+    font-family: var(--display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--label-black);
+}
+
+.h-faq__item summary::-webkit-details-marker {
+    display: none;
+}
+
+.h-faq__item summary::after {
+    content: '+';
+    position: absolute;
+    right: 4px;
+    top: 16px;
+    font-family: var(--sans);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--gold-ink);
+}
+
+.h-faq__item summary::after {
+    transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.h-faq__item[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.h-faq {
+    interpolate-size: allow-keywords;
+}
+
+.h-faq__item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 350ms cubic-bezier(0.16, 1, 0.3, 1), content-visibility 350ms allow-discrete;
+}
+
+.h-faq__item[open]::details-content {
+    block-size: auto;
+}
+
+.h-faq__item p {
+    max-width: 38em;
+    padding: 0 40px 22px 0;
+}
+
+/* ---------- Visit ---------- */
+
+.h-places {
+    display: grid;
+    gap: 18px 32px;
+    margin-top: 24px;
+}
+
+.h-places address {
+    font-style: normal;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+}
+
+.h-places strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--label-black);
+}
+
+.h-places a {
+    color: var(--text);
+}
+
+/* ---------- Breakpoints ---------- */
+
+@media (max-width: 639px) {
+    .h-rates thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    .h-rates tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        column-gap: 12px;
+        padding-block: 16px;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .h-rates tbody th,
+    .h-rates td {
+        padding: 0;
+        border: 0;
+    }
+
+    .h-rates td:last-child {
+        grid-column: 1 / -1;
+        margin-top: 6px;
+    }
+
+    .h-actions .h-btn {
+        flex: 1 1 100%;
+    }
+}
+
+@media (min-width: 520px) {
+    .h-places {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 479px) {
+    .h-hero__actions .h-btn {
+        flex: 1 1 100%;
+    }
+}
+
+@media (min-width: 960px) {
+    .h-split {
+        grid-template-columns: 5fr 6fr;
+    }
+
+    .h-split--reverse {
+        grid-template-columns: 6fr 5fr;
+    }
+
+    .h-split--reverse .h-split__media {
+        order: 2;
+    }
+
+    .h-process {
+        grid-template-columns: 5fr 7fr;
+    }
+
+    .h-process__intro {
+        position: sticky;
+        top: 112px;
+    }
+
+    .h-faq {
+        grid-template-columns: 4fr 7fr;
+        gap: 64px;
+    }
+}
+
+@media (min-width: 1040px) {
+    .h-shelf {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html:has(body.home) {
+        scroll-behavior: smooth;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .h-bottle:hover .h-bottle__photo img,
+    .h-btn:active {
+        transform: none;
+    }
+
+    .h-faq__item::details-content {
+        transition: none;
+    }
+}

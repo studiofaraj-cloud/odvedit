@@ -29,7 +29,7 @@ l'Olio di Valeria is an Italian e-commerce website specializing in premium Sicil
 ## Main Pages
 
 ### Public Pages (Crawlable)
-- **Homepage**: /index.html - Main landing page with product overview
+- **Homepage**: / - Main landing page with product overview, also in English (/en/), German (/de/) and French (/fr/)
 - **Shop**: /shop.html - E-commerce product catalog and purchase page
 - **About Us**: /chisiamo.html - Company story and mission
 - **Farm**: /aziendaagr.html - Agricultural company information

@@ -27,6 +27,11 @@
       "**/.*",
       "**/node_modules/**"
     ],
+    "redirects": [
+      { "source": "/en", "destination": "/en/", "type": 301 },
+      { "source": "/de", "destination": "/de/", "type": 301 },
+      { "source": "/fr", "destination": "/fr/", "type": 301 }
+    ],
     "rewrites": [
       {
         "source": "/stripeWebhook",
@@ -36,6 +41,18 @@
     "headers": [
       {
         "source": "**/*.@(html|json)",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        ]
+      },
+      {
+        "source": "/@(en|de|fr)/",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        ]
+      },
+      {
+        "source": "/",
         "headers": [
           { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
         ]

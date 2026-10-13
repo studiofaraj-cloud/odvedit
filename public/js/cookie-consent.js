@@ -308,23 +308,23 @@ class CookieConsent {
             <div class="cookie-banner">
                 <div class="cookie-content">
                     <div class="cookie-text">
-                        <h3>Consenso Cookie</h3>
-                        <p>Utilizziamo i cookie per migliorare la tua esperienza e analizzare l'utilizzo del sito. Puoi personalizzare le tue preferenze o accettare tutti i cookie.</p>
+                        <h3 data-i18n="cookie.title">Cookie</h3>
+                        <p data-i18n="cookie.text">Usiamo i cookie per far funzionare il sito e, con il tuo consenso, per capire come viene utilizzato. Puoi accettarli tutti, rifiutarli o scegliere quali consentire.</p>
                     </div>
                     <div class="cookie-actions">
-                        <button id="acceptAllCookies" class="cookie-btn cookie-accept">Accetta Tutti</button>
-                        <button id="customizeCookies" class="cookie-btn cookie-customize">Personalizza</button>
-                        <button id="declineAllCookies" class="cookie-btn cookie-decline">Rifiuta Tutti</button>
+                        <button id="acceptAllCookies" class="cookie-btn cookie-accept" data-i18n="cookie.acceptAll">Accetta tutti</button>
+                        <button id="customizeCookies" class="cookie-btn cookie-customize" data-i18n="cookie.customize">Personalizza</button>
+                        <button id="declineAllCookies" class="cookie-btn cookie-decline" data-i18n="cookie.rejectAll">Rifiuta tutti</button>
                     </div>
                 </div>
                 <div id="cookiePreferences" class="cookie-preferences hidden">
-                    <h4>Preferenze Cookie</h4>
+                    <h4 data-i18n="cookie.preferencesTitle">Preferenze cookie</h4>
                     <div class="preference-item">
                         <label>
                             <input type="checkbox" id="necessary" checked disabled>
                             <div class="preference-info">
-                                <strong>Cookie Necessari</strong>
-                                <p>Necessari per il funzionamento base del sito</p>
+                                <strong data-i18n="cookie.necessary">Cookie necessari</strong>
+                                <p data-i18n="cookie.necessaryText">Servono al funzionamento di base del sito.</p>
                             </div>
                         </label>
                     </div>
@@ -332,8 +332,8 @@ class CookieConsent {
                         <label>
                             <input type="checkbox" id="analytics">
                             <div class="preference-info">
-                                <strong>Cookie Analitici</strong>
-                                <p>Ci aiutano a capire come i visitatori interagiscono con il nostro sito web</p>
+                                <strong data-i18n="cookie.analytics">Cookie analitici</strong>
+                                <p data-i18n="cookie.analyticsText">Ci aiutano a capire come i visitatori usano il sito.</p>
                             </div>
                         </label>
                     </div>
@@ -341,8 +341,8 @@ class CookieConsent {
                         <label>
                             <input type="checkbox" id="marketing">
                             <div class="preference-info">
-                                <strong>Cookie di Marketing</strong>
-                                <p>Utilizzati per tracciare i visitatori su vari siti web a scopo pubblicitario</p>
+                                <strong data-i18n="cookie.marketing">Cookie di marketing</strong>
+                                <p data-i18n="cookie.marketingText">Servono a mostrarti pubblicità pertinente su altri siti.</p>
                             </div>
                         </label>
                     </div>
@@ -350,20 +350,23 @@ class CookieConsent {
                         <label>
                             <input type="checkbox" id="preferences">
                             <div class="preference-info">
-                                <strong>Cookie delle Preferenze</strong>
-                                <p>Memorizzano le tue impostazioni e preferenze</p>
+                                <strong data-i18n="cookie.preferences">Cookie di preferenza</strong>
+                                <p data-i18n="cookie.preferencesText">Ricordano le tue impostazioni, come la lingua.</p>
                             </div>
                         </label>
                     </div>
                     <div class="preference-actions">
-                        <button id="savePreferences" class="cookie-btn cookie-accept">Salva Preferenze</button>
-                        <button id="cancelPreferences" class="cookie-btn cookie-cancel">Annulla</button>
+                        <button id="savePreferences" class="cookie-btn cookie-accept" data-i18n="cookie.save">Salva preferenze</button>
+                        <button id="cancelPreferences" class="cookie-btn cookie-cancel" data-i18n="cookie.cancel">Annulla</button>
                     </div>
                 </div>
             </div>
         `;
 
         document.body.appendChild(banner);
+        if (typeof window.translate === 'function') {
+            banner.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = window.translate(el.dataset.i18n, el.innerHTML); });
+        }
         this.loadCurrentPreferences();
     }
 

@@ -1,4 +1,7 @@
-    document.addEventListener('DOMContentLoaded', () => {
+    // UI strings come from translations.js when it is loaded (window.translate), Italian otherwise
+const qaT = (key, fallback) => (typeof window.translate === 'function' ? window.translate(key, fallback) : fallback);
+
+document.addEventListener('DOMContentLoaded', () => {
         const triggers = document.querySelectorAll('.quick-add-trigger');
         const overlay = document.getElementById('quickAddOverlay');
         const closeBtn = document.querySelector('.quick-add-close');
@@ -67,7 +70,7 @@
             // Allow animation to finish before reset
             setTimeout(() => {
                 if (btnSubmit) {
-                    btnSubmit.innerHTML = '<i class="fas fa-cart-plus"></i> Aggiungi al Carrello';
+                    btnSubmit.innerHTML = qaT('t_1f8f127a', '<i class="fas fa-cart-plus"></i> Aggiungi al carrello');
                     btnSubmit.style.background = '';
                 }
             }, 300);
@@ -106,7 +109,7 @@
                             await window.shoppingCart.addItem(item);
                             
                             // Show sleek modern notification
-                            window.shoppingCart.showNotification(`<strong>${productName}</strong> aggiunto al carrello!`, 'success');
+                            window.shoppingCart.showNotification(qaT('cart.added', '{name} aggiunto al carrello').replace('{name}', `<strong>${productName}</strong>`), 'success');
                             
                             // Re-use global flying animation from shoppingCart!
                             if (window.shoppingCart.createFlyingCartAnimation) {
@@ -157,15 +160,15 @@
             };
             
             if (window.shoppingCart) {
-                btnSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Aggiunta in corso...';
+                btnSubmit.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + qaT('cart.adding', 'Aggiunta in corso…');
                 
                 try {
                     await window.shoppingCart.addItem(item);
                     
                     // Show sleek modern notification
-                    window.shoppingCart.showNotification(`<strong>${currentProduct}</strong> aggiunto al carrello!`, 'success');
+                    window.shoppingCart.showNotification(qaT('cart.added', '{name} aggiunto al carrello').replace('{name}', `<strong>${currentProduct}</strong>`), 'success');
                     
-                    btnSubmit.innerHTML = '<i class="fas fa-check"></i> Aggiunto!';
+                    btnSubmit.innerHTML = '<i class="fas fa-check"></i> ' + qaT('cart.addedShort', 'Aggiunto!');
                     btnSubmit.style.background = 'linear-gradient(135deg, #10b981, #059669)';
                     
                     // Automatically open cart overlay after success delay (let them see success first!)
@@ -177,7 +180,7 @@
                     }, 500);
                 } catch(err) {
                     console.error('[Quick Modal] Add failed:', err);
-                    btnSubmit.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Errore';
+                    btnSubmit.innerHTML = '<i class="fas fa-exclamation-triangle"></i> ' + qaT('cart.error', 'Errore');
                     btnSubmit.style.background = '#ef4444';
                 }
             }

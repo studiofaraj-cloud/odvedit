@@ -8,6 +8,9 @@ import { secureStorage, migrateToEncryptedStorage } from './encryption-utils.js'
 // Migrate existing cart data to encrypted storage if needed
 migrateToEncryptedStorage(['oliodiValeriaCart']);
 
+// UI strings come from translations.js when it is loaded (window.translate), Italian otherwise
+const t = (key, fallback) => (typeof window.translate === 'function' ? window.translate(key, fallback) : fallback);
+
 export class ShoppingCart {
     constructor() {
         this.items = []
@@ -56,12 +59,12 @@ export class ShoppingCart {
                 
                 this.openCart();
                 
-                this.showNotification('Prodotto aggiunto al carrello!', 'success');
+                this.showNotification(t('cart.addedGeneric', 'Prodotto aggiunto al carrello'), 'success');
             }
         } catch (error) {
             console.error('Error processing pending cart item:', error);
             sessionStorage.removeItem('pendingCartItem');
-            this.showNotification('Errore nell\'aggiungere il prodotto al carrello', 'error');
+            this.showNotification(t('cart.addError', 'Non siamo riusciti ad aggiungere il prodotto al carrello'), 'error');
         }
     }
 
@@ -182,7 +185,7 @@ export class ShoppingCart {
             }
 
             if (!selectedSize) {
-                this.showNotification("Seleziona una taglia prima di aggiungere al carrello", "warning")
+                this.showNotification(t("cart.chooseSize", "Scegli un formato prima di aggiungere al carrello"), "warning")
                 return
             }
 
@@ -206,7 +209,7 @@ export class ShoppingCart {
             this.showAddedToCartAnimation(button)
         } catch (error) {
             console.error("Error adding item to cart:", error)
-            this.showNotification("Errore nell'aggiungere il prodotto al carrello", "error")
+            this.showNotification(t("cart.addError", "Non siamo riusciti ad aggiungere il prodotto al carrello"), "error")
         }
     }
 
@@ -294,8 +297,8 @@ export class ShoppingCart {
         return `
             <div class="empty-cart">
                 <i class="fas fa-shopping-cart"></i>
-                <p class="footer-title">Il tuo carrello è vuoto</p>
-                <p>Aggiungi alcuni prodotti per iniziare</p>
+                <p class="footer-title">${t("t_a4c3bdc7", "Il tuo carrello è vuoto")}</p>
+                <p>${t("t_50e4bd3d", "Aggiungi alcuni prodotti per iniziare")}</p>
             </div>
         `
     }
@@ -385,7 +388,7 @@ export class ShoppingCart {
         button.disabled = true
 
         // Create sleek modern toast notification
-        this.showNotification('Prodotto aggiunto al carrello!', 'success');
+        this.showNotification(t('cart.addedGeneric', 'Prodotto aggiunto al carrello'), 'success');
 
         // Create flying animation if applicable
         this.createFlyingCartAnimation(button);
@@ -534,10 +537,10 @@ export class ShoppingCart {
     handleCheckout(e) {
         e.preventDefault()
         if (this.items.length === 0) {
-            this.showNotification("Il carrello è vuoto", "warning")
+            this.showNotification(t("cart.empty", "Il carrello è vuoto"), "warning")
             return
         }
-        window.location.href = "checkout.html"
+        window.location.href = "/checkout.html"
     }
 
     // Utility method to escape HTML

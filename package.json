@@ -1,1 +1,9 @@
-{"dependencies":{"firebase-functions":"^7.2.5"}}
+{
+  "dependencies": {
+    "firebase-functions": "^7.2.5"
+  },
+  "scripts": {
+    "build:home": "node scripts/build-home.mjs",
+    "check:translations": "node scripts/check-translations.mjs"
+  }
+}
