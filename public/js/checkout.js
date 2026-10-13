@@ -1,6 +1,7 @@
 import { getFirebaseFirestore, isFirebaseConnected, withFirebaseRetry } from './firebase-config.js';
 import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
 import { secureStorage, migrateToEncryptedStorage } from './encryption-utils.js';
+import { calculateShipping } from './shipping.js';
 import { 
     sanitizeInput, 
     sanitizeEmail, 
@@ -70,34 +71,6 @@ function isNetworkError(error) {
     
     const errorString = (error.message || error.toString()).toLowerCase();
     return networkErrorPatterns.some(pattern => errorString.includes(pattern));
-}
-
-// Country-based shipping calculation
-function calculateShipping(subtotal, country) {
-    // European Union countries
-    const euCountries = [
-        'FR', 'DE', 'ES', 'AT', 'BE', 'NL', 'PT', 'GR', 'PL', 
-        'SE', 'DK', 'FI', 'IE', 'CZ', 'HU', 'RO', 'BG', 'HR', 
-        'SK', 'SI', 'LT', 'LV', 'EE', 'LU', 'MT', 'CY',
-        'CH', 'NO', 'GB'
-    ];
-    
-    // High shipping cost countries
-    const highShippingCountries = ['US', 'CA', 'AU', 'ZA'];
-
-    if (country === 'IT') {
-        // Italy: free shipping over €100, otherwise €9.90 flat
-        return (Number(subtotal) || 0) >= 100 ? 0 : 9.90;
-    } else if (euCountries.includes(country)) {
-        // European countries (including CH, NO, GB): €24.90 flat rate
-        return 24.90;
-    } else if (highShippingCountries.includes(country) || country === 'OTHER') {
-        // USA, Canada, Australia, South Africa, and other non-EU countries: €47.90
-        return 47.90;
-    } else {
-        // Default for any other country: €47.90
-        return 47.90;
-    }
 }
 
 export function isCheckoutReady() {

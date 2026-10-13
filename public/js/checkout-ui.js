@@ -6,6 +6,7 @@ import { secureStorage } from './encryption-utils.js';
 import { escapeHtml, sanitizeInput, addCSRFTokenToForm } from './security-utils.js';
 import paymentService from './payment-service.js';
 import { getConnectionState, checkFirebaseHealth } from './firebase-config.js';
+import { calculateShipping, CHECKOUT_COUNTRIES, countryName, canLocalizeCountryNames, resolveCountryCode } from './shipping.js';
 
 export class CheckoutUI {
     constructor() {
@@ -20,14 +21,16 @@ export class CheckoutUI {
     }
 
     async init() {
+        this.renderCountryOptions();
         this.loadOrderSummary();
         this.bindEvents();
         this.setupFormValidation();
         this.toggleCustomCountryInput(this.selectedCountry);
-        
+
         // Listen for language changes to update dynamic strings
         window.addEventListener('languageChanged', () => {
             console.log('[CheckoutUI] Language changed, refreshing summary');
+            this.renderCountryOptions();
             this.loadOrderSummary();
             this.updateTotals();
         });
@@ -194,28 +197,74 @@ export class CheckoutUI {
         return saved || [];
     }
 
-    calculateShipping(subtotal, country) {
-        const euCountries = [
-            'FR', 'DE', 'ES', 'AT', 'BE', 'NL', 'PT', 'GR', 'PL',
-            'SE', 'DK', 'FI', 'IE', 'CZ', 'HU', 'RO', 'BG', 'HR',
-            'SK', 'SI', 'LT', 'LV', 'EE', 'LU', 'MT', 'CY',
-            'CH', 'NO', 'GB'
-        ];
+    // Country names in the visitor's language, sorted in that language (Italy first,
+    // "Altro..." last). Without Intl.DisplayNames the Italian list in checkout.html stays.
+    renderCountryOptions() {
+        const select = document.getElementById('country');
+        if (!select || !canLocalizeCountryNames()) {
+            return;
+        }
 
-        const highShippingCountries = ['US', 'CA', 'AU', 'ZA'];
+        const t = (key, fallback) => (typeof window.translate === 'function') ? window.translate(key, fallback) : fallback;
+        const lang = document.documentElement.lang || 'it';
+        const current = select.value || this.selectedCountry;
 
-        if (country === 'IT') {
-            // Italy: free shipping over €100, otherwise €9.90 flat
-            return (Number(subtotal) || 0) >= 100 ? 0 : 9.90;
-        } else if (euCountries.includes(country)) {
-            // European countries (including CH, NO, GB): €24.90 flat rate
-            return 24.90;
-        } else if (highShippingCountries.includes(country) || country === 'OTHER') {
-            // USA, Canada, Australia, South Africa, and other non-EU countries: €47.90
-            return 47.90;
-        } else {
-            // Default for any other country: €47.90
-            return 47.90;
+        const others = CHECKOUT_COUNTRIES
+            .filter(code => code !== 'IT')
+            .map(code => ({ code, name: countryName(code, lang) }))
+            .sort((a, b) => a.name.localeCompare(b.name, lang));
+        const options = [{ code: 'IT', name: countryName('IT', lang) }, ...others]
+            .map(({ code, name }) => new Option(name, code));
+        const otherOption = new Option(t('chk_other', 'Altro...'), 'OTHER');
+        otherOption.setAttribute('data-i18n', 'chk_other');
+
+        select.replaceChildren(...options, otherOption);
+        select.value = current;
+        if (!select.value) {
+            select.value = 'IT';
+        }
+        this.selectedCountry = select.value;
+    }
+
+    // "Altro..." + a country that is in the list (e.g. "Olanda") -> select it, so the
+    // customer pays that country's rate instead of the international one
+    applyTypedCountry() {
+        const select = document.getElementById('country');
+        const customCountryInput = document.getElementById('customCountry');
+        if (!select || !customCountryInput || select.value !== 'OTHER') {
+            return;
+        }
+
+        const code = resolveCountryCode(customCountryInput.value);
+        if (!code || !Array.from(select.options).some(option => option.value === code)) {
+            return;
+        }
+
+        select.value = code;
+        this.selectedCountry = code;
+        this.clearFieldError(customCountryInput);
+        this.toggleCustomCountryInput(code);
+        this.updateTotals();
+
+        const t = (key, fallback) => (typeof window.translate === 'function') ? window.translate(key, fallback) : fallback;
+        const name = select.options[select.selectedIndex].text;
+        this.showCountryHint(t('chk_country_matched', '«{country}» è nell\'elenco: lo abbiamo selezionato per te.').replace('{country}', name));
+        console.log('[CheckoutUI] Typed country matched to list:', customCountryInput.value, '->', code);
+    }
+
+    showCountryHint(message) {
+        const hint = document.getElementById('countryHint');
+        if (hint) {
+            hint.textContent = message;
+            hint.hidden = false;
+        }
+    }
+
+    hideCountryHint() {
+        const hint = document.getElementById('countryHint');
+        if (hint) {
+            hint.hidden = true;
+            hint.textContent = '';
         }
     }
 
@@ -258,7 +307,7 @@ export class CheckoutUI {
 
     updateTotals() {
         const subtotal = this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-        const shipping = this.calculateShipping(subtotal, this.selectedCountry);
+        const shipping = calculateShipping(subtotal, this.selectedCountry);
         const total = subtotal + shipping;
 
         const t = (key, fallback) => (typeof window.translate === 'function') ? window.translate(key, fallback) : fallback;
@@ -273,9 +322,15 @@ export class CheckoutUI {
         if (countrySelect) {
             countrySelect.addEventListener('change', (e) => {
                 this.selectedCountry = e.target.value;
+                this.hideCountryHint();
                 this.toggleCustomCountryInput(e.target.value);
                 this.updateTotals();
             });
+        }
+
+        const customCountryInput = document.getElementById('customCountry');
+        if (customCountryInput) {
+            customCountryInput.addEventListener('change', () => this.applyTypedCountry());
         }
 
         document.querySelectorAll('.payment-method').forEach(method => {
@@ -719,6 +774,9 @@ export class CheckoutUI {
         
         const form = e.target;
         let fieldsToValidate;
+
+        // Submitting with Enter skips the field's change event: match the typed country here too
+        this.applyTypedCountry();
         
         const cardFieldIds = ['cardNumber', 'expiryDate', 'cvv', 'cardName', 'cardNameManual'];
         const sepaFieldIds = ['sepaIban', 'sepaAccountHolder'];
@@ -1199,7 +1257,7 @@ export class CheckoutUI {
 
         const subtotal = cart.reduce((total, item) => total + (parseFloat(item.price) * item.quantity), 0);
         const country = formData.get('country') || 'IT';
-        const shipping = this.calculateShipping(subtotal, country);
+        const shipping = calculateShipping(subtotal, country);
         const totalAmount = subtotal + shipping;
         
         const actualCountry = country === 'OTHER' ? (formData.get('customCountry') || '') : country;

@@ -310,6 +310,16 @@
             display: block;
         }
 
+        .country-hint {
+            color: #166534;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .country-hint[hidden] {
+            display: none;
+        }
+
         /* Payment Methods */
         .payment-methods {
             display: flex;
@@ -635,12 +645,16 @@
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label" for="country" data-i18n="chk_country">Paese *</label>
+                                    <!-- Rebuilt in the visitor's language by CheckoutUI.renderCountryOptions();
+                                         this Italian list is the fallback. Codes and rates: js/shipping.js -->
                                     <select id="country" name="country" class="form-input" required>
                                         <option value="IT" selected>Italia</option>
+                                        <option value="AD">Andorra</option>
                                         <option value="AT">Austria</option>
                                         <option value="BE">Belgio</option>
                                         <option value="BG">Bulgaria</option>
                                         <option value="CY">Cipro</option>
+                                        <option value="VA">Città del Vaticano</option>
                                         <option value="HR">Croazia</option>
                                         <option value="DK">Danimarca</option>
                                         <option value="EE">Estonia</option>
@@ -649,17 +663,21 @@
                                         <option value="DE">Germania</option>
                                         <option value="GR">Grecia</option>
                                         <option value="IE">Irlanda</option>
+                                        <option value="IS">Islanda</option>
                                         <option value="LV">Lettonia</option>
+                                        <option value="LI">Liechtenstein</option>
                                         <option value="LT">Lituania</option>
                                         <option value="LU">Lussemburgo</option>
                                         <option value="MT">Malta</option>
+                                        <option value="MC">Monaco</option>
                                         <option value="NO">Norvegia</option>
-                                        <option value="NL">Paesi Bassi</option>
+                                        <option value="NL">Paesi Bassi (Olanda)</option>
                                         <option value="PL">Polonia</option>
                                         <option value="PT">Portogallo</option>
                                         <option value="GB">Regno Unito</option>
                                         <option value="CZ">Repubblica Ceca</option>
                                         <option value="RO">Romania</option>
+                                        <option value="SM">San Marino</option>
                                         <option value="SK">Slovacchia</option>
                                         <option value="SI">Slovenia</option>
                                         <option value="ES">Spagna</option>
@@ -669,6 +687,7 @@
                                         <option value="OTHER" data-i18n="chk_other">Altro...</option>
                                     </select>
                                     <div class="error-message"></div>
+                                    <div id="countryHint" class="country-hint" role="status" hidden></div>
                                 </div>
                                 <div class="form-group full-width" id="customCountryGroup" style="display: none;">
                                     <label class="form-label" for="customCountry" data-i18n="chk_spec_country">Specifica Paese *</label>
@@ -856,7 +875,7 @@
     <script src="js/cookie-consent.js"></script>
     
     <script type="module">
-        import { CheckoutUI } from './js/checkout-ui.js?v=20260514-1910';
+        import { CheckoutUI } from './js/checkout-ui.js?v=20261013-1';
         document.addEventListener('DOMContentLoaded', () => {
             window.checkoutUI = new CheckoutUI();
             const form = document.getElementById('checkout-form');
