@@ -37,6 +37,7 @@
     <link rel="stylesheet" href="/css/footer.css" />
     <link rel="stylesheet" href="/css/home.css?v={{=version}}" />
     <link rel="stylesheet" href="/css/site-header.css?v={{=version}}" />
+    <link rel="stylesheet" href="/css/site-footer.css?v={{=version}}" />
 
     <script defer src="/js/translations.js?v={{=version}}"></script>
     <script defer src="/js/translator.js?v={{=version}}"></script>
@@ -301,75 +302,7 @@
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-section">
-                    <div class="footer-logo"><img src="/assets/odvlogo.png" width="213" height="50" alt="l'Olio di Valeria" loading="lazy" /></div>
-                    <p class="footer-description">{{t_c0e95901}}</p>
-                    <div class="footer-details"><p>{{t_8f194203}}</p></div>
-                </div>
-                <div class="footer-section">
-                    <p class="footer-title">{{t_e55cd90f}}</p>
-                    <ul class="footer-links">
-                        <li>{{t_ed0d4d1c}}</li>
-                        <li>{{t_14e215ed}}</li>
-                        <li>{{t_ff9639cd}}</li>
-                        <li>{{t_2c4fc6bf}}</li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <p class="footer-title">{{t_b47745a8}}</p>
-                    <ul class="footer-links">
-                        <li><a href="/chisiamo.html">{{header.chi_siamo}}</a></li>
-                        <li>{{t_f4b27699}}</li>
-                        <li><a href="/qualita.html">{{header.qualita}}</a></li>
-                        <li><a href="/galleria.html">{{header.galleria}}</a></li>
-                        <li>{{t_817e5d8c}}</li>
-                        <li><a href="/faq.html">FAQ</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <p class="footer-title">{{t_3996679c}}</p>
-                    <div class="footer-contact">
-                        <p>{{t_243b5002}}</p>
-                        <p><strong>Tel:</strong> <a href="tel:+393273098513">+39 327 309 8513</a><br /><strong>Tel:</strong> <a href="tel:+393395305990">+39 339 530 5990</a></p>
-                        <p>{{t_dbaadcaf}}</p>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <p class="footer-title">{{t_019a7b35}}</p>
-                    <ul class="footer-links">
-                        <li>{{t_cd629114}}</li>
-                        <li>{{t_0944b410}}</li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <p class="footer-title">{{t_e6f48293}}</p>
-                    <p class="social-description">{{t_33ada3dd}}</p>
-                    <div class="footer-social-mobile">
-                        <a class="social-icon facebook" href="https://www.facebook.com/OliodiValeria/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-                        <a class="social-icon instagram" href="https://www.instagram.com/oliodivaleria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-                        <a class="social-icon tiktok" href="https://www.tiktok.com/@oliodivaleria" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <p class="footer-title">{{t_b96a1530}}</p>
-                    <div class="payment-methods">
-                        <i class="fab fa-cc-visa payment-icon" title="Visa"></i>
-                        <i class="fab fa-cc-mastercard payment-icon" title="Mastercard"></i>
-                        <i class="fab fa-cc-amex payment-icon" title="American Express"></i>
-                        <i class="fas fa-university payment-icon" title="{{attr:home.shipping.payments}}"></i>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <div class="footer-bottom-content">
-                    <p class="footer-copyright">{{t_bdb77de5}}</p>
-                </div>
-            </div>
-        </div>
-    </footer>
+{{=siteFooter}}
 
     <!-- Quick add modal (js/quick-add.js) -->
     <div class="quick-add-modal-overlay" id="quickAddOverlay">

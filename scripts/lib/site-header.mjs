@@ -59,3 +59,9 @@ export function renderSiteHeader(lang, dict, { staticLang = false, page = null, 
     const file = variant === 'checkout' ? 'src/partials/site-header-checkout.html' : 'src/partials/site-header.html';
     return fillTemplate(readFileSync(root(file), 'utf8'), { lang, dict, vars }).trim();
 }
+
+/** The shared site footer (src/partials/site-footer.html) for one page. */
+export function renderSiteFooter(lang, dict, { staticLang = false } = {}) {
+    const vars = { homePath: staticLang ? HOME_PATHS[lang] : '/' };
+    return fillTemplate(readFileSync(root('src/partials/site-footer.html'), 'utf8'), { lang, dict, vars }).trim();
+}

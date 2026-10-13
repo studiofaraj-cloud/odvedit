@@ -1,0 +1,296 @@
+/* ==========================================================================
+   Site footer, shared by every page (markup: src/partials/site-footer.html,
+   written into the pages by `npm run build:header`).
+
+   The header's black and gold, same container width so the two line up.
+   Brand and social on the left, then products, company and contact; legal
+   line, VAT number and the payment methods the checkout really accepts at
+   the bottom. Scoped under .sf: the pages still load the old footer.css.
+   ========================================================================== */
+
+.sf {
+    --sf-gold: #eab308;
+    --sf-line: rgba(255, 255, 255, 0.12);
+    --sf-text: rgba(255, 255, 255, 0.74);
+    --sf-muted: rgba(255, 255, 255, 0.58);
+    position: relative;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgba(234, 179, 8, 0.45);
+    background: #000;
+    color: var(--sf-text);
+    font: 400 0.9375rem/1.6 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.sf *,
+.sf *::before,
+.sf *::after {
+    box-sizing: border-box;
+}
+
+.sf p,
+.sf ul,
+.sf h2,
+.sf address {
+    margin: 0;
+    padding: 0;
+}
+
+.sf ul {
+    list-style: none;
+}
+
+.sf a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.sf a:hover {
+    color: var(--sf-gold);
+}
+
+.sf :focus-visible {
+    outline: 2px solid var(--sf-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.sf-wrap {
+    width: min(1320px, 100% - 32px);
+    margin-inline: auto;
+}
+
+.sf-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ---------- Main grid ---------- */
+
+.sf .sf__main {
+    display: grid;
+    gap: 40px 32px;
+    padding-block: clamp(48px, 7vw, 72px) clamp(40px, 5vw, 56px);
+}
+
+.sf .sf__logo img {
+    display: block;
+    width: auto;
+    max-width: none;
+    height: 44px;
+}
+
+.sf .sf__about {
+    max-width: 34ch;
+    margin-top: 18px;
+}
+
+.sf .sf__follow {
+    margin-top: 24px;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.sf .sf__social {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.sf .sf__social a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--sf-line);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.sf .sf__social a:hover {
+    border-color: var(--sf-gold);
+    background: var(--sf-gold);
+    color: #000;
+}
+
+.sf .sf__title {
+    margin-bottom: 16px;
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.sf .sf__links li {
+    margin-bottom: 8px;
+}
+
+.sf .sf__links a {
+    display: inline-block;
+    padding-block: 3px;
+}
+
+.sf .sf__contact address {
+    font-style: normal;
+}
+
+.sf .sf__contact strong {
+    color: #fff;
+    font-weight: 600;
+}
+
+.sf .sf__lines {
+    display: grid;
+    gap: 6px;
+    margin-top: 14px;
+}
+
+.sf .sf__lines a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    overflow-wrap: anywhere;
+}
+
+.sf .sf__lines i {
+    width: 14px;
+    color: var(--sf-gold);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.sf .sf__whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    margin-top: 18px;
+    padding: 0 18px;
+    border: 1px solid var(--sf-line);
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.sf .sf__whatsapp i {
+    color: #25d366;
+    font-size: 1.1rem;
+}
+
+.sf .sf__whatsapp:hover {
+    border-color: #25d366;
+    color: #fff;
+}
+
+/* ---------- Bottom line ---------- */
+
+.sf .sf__bottom {
+    padding-block: 20px calc(20px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--sf-line);
+    color: var(--sf-muted);
+    font-size: 0.8125rem;
+}
+
+.sf .sf__bottom-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 28px;
+}
+
+.sf .sf__legal-id {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+}
+
+.sf .sf__legal-id a {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+}
+
+.sf .sf__legal-id a:hover {
+    text-decoration-color: currentColor;
+}
+
+.sf .sf__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+}
+
+.sf .sf__pay {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.sf .sf__pay i {
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.sf .sf__bank {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.75rem;
+}
+
+.sf .sf__bank i {
+    font-size: 1rem;
+}
+
+/* ---------- Layout by width ---------- */
+
+@media (min-width: 560px) {
+    .sf .sf__main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sf .sf__brand,
+    .sf .sf__contact {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 1024px) {
+    .sf .sf__main {
+        grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+        gap: 48px;
+    }
+
+    .sf .sf__brand,
+    .sf .sf__contact {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 767px) {
+    .sf .sf__bottom-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sf a {
+        transition: none;
+    }
+}

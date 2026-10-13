@@ -1,6 +1,6 @@
 /* Home page styles.
-   1. Cart, quick add and footer rules carried over unchanged from the old inline <style> of index.html
-      (the header has its own stylesheet: css/site-header.css)
+   1. Cart and quick add rules carried over unchanged from the old inline <style> of index.html
+      (header and footer have their own stylesheets: css/site-header.css, css/site-footer.css)
    2. The home sections (h-*) */
 
 * { margin: 0;
@@ -120,14 +120,6 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   .flying-cart,
   .flying-product-card { animation: none !important;
       transition: none !important;
-  }
-}
-
-@media (max-width: 768px) {
-  .social-links { flex-direction: row;
-      gap: 8px;
-  }
-  .social-link span { display: none;
   }
 }
 

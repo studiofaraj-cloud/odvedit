@@ -7,7 +7,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadTranslations } from './lib/translations-file.mjs';
 import { assetVersion, escapeAttr, fillTemplate, LOCALES, rootRelativeLinks, stripTags, translator } from './lib/template.mjs';
-import { renderSiteHeader } from './lib/site-header.mjs';
+import { renderSiteFooter, renderSiteHeader } from './lib/site-header.mjs';
 
 const root = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 const SITE = 'https://oliodivaleria.it';
@@ -168,6 +168,7 @@ function buildPage(lang, dict) {
         alternates,
         // Shared header, floating transparent over the hero slider
         siteHeader: renderSiteHeader(lang, dict, { staticLang: true, page: 'home', overlay: true }),
+        siteFooter: renderSiteFooter(lang, dict, { staticLang: true }),
         productCards,
         faqItems,
         version: VERSION,
@@ -184,7 +185,7 @@ function buildPage(lang, dict) {
 const TEMPLATE = readFileSync(root('src/home.html'), 'utf8').replace(/<!-- Template for the home page[\s\S]*?-->\n/, '');
 // Cache-busting for the CSS/JS the home links to (Hosting caches them for 5 minutes)
 const VERSION = assetVersion([
-    'css/home.css', 'css/site-header.css', 'js/home.js', 'js/site-header.js', 'js/translations.js',
+    'css/home.css', 'css/site-header.css', 'css/site-footer.css', 'js/home.js', 'js/site-header.js', 'js/translations.js',
     'js/translator.js', 'js/cart.js', 'js/quick-add.js', 'js/cookie-consent.js'
 ]);
 
