@@ -1,7 +1,7 @@
-// Placeholder filling shared by the home page and the site header builds.
-//   {{key}}        translation, raw HTML        {{attr:key}}  translation, escaped for attributes
-//   {{json:key}}   translation, JSON string      {{url:key}}   translation, URL-encoded
-//   {{lines:key}}  translation split on <br>, each line in its own mask (hero slogans)
+// Placeholder filling for every template in src/ (pages, layout, partials).
+//   {{key}}        text, raw HTML                {{attr:key}}  text, escaped for attributes
+//   {{json:key}}   text, JSON string             {{url:key}}   text, URL-encoded
+//   {{lines:key}}  text split on <br>, each line in its own mask (hero slogans)
 //   {{price:9.9}}  amount in the page's locale    {{from:9.9}}  "from 9,90 €" in the page's language
 //   {{=name}}      value computed by the build
 
@@ -45,9 +45,9 @@ export function fillTemplate(template, { lang, dict, vars = {} }) {
             case 'json:': return JSON.stringify(stripTags(t(name))).slice(1, -1).replace(/</g, '\\u003c');
             case 'url:': return encodeURIComponent(stripTags(t(name)));
             case 'price:': return money(Number(name));
-            case 'from:': return t('home.price.from').replace('{price}', money(Number(name)));
+            case 'from:': return t('price.from').replace('{price}', money(Number(name)));
             case 'lines:': return t(name).split(/\s*<br\s*\/?>\s*/i)
-                .map((line, i) => `<span class="h-line" style="--line: ${i}"><span class="h-line__inner">${line}</span></span>`).join('');
+                .map((line) => `<span class="h-line"><span class="h-line__inner">${line}</span></span>`).join('');
             default: return t(name);
         }
     });

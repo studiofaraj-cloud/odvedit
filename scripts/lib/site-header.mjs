@@ -27,20 +27,24 @@ const CURRENT_KEYS = ['home', 'about', 'chisiamo', 'azienda', 'qualita', 'galler
  * @param {string} lang page language (static language pages) or 'it' for client-translated pages
  * @param {object} dict translations for lang
  * @param {object} options
- *   staticLang: true on /, /en/, /de/, /fr/ (language buttons are links to the other homes)
+ *   staticLang: the page exists in this language at its own address, so the language buttons are links
+ *   alternates: { it: '/chisiamo.html', en: '/en/chisiamo.html', … } the same page in the other languages
+ *               (a language the page doesn't exist in falls back to that language's home)
  *   page: key of CURRENT, for aria-current
  *   overlay: header floats over the hero (home)
  *   variant: 'checkout' for the reduced checkout header
  */
-export function renderSiteHeader(lang, dict, { staticLang = false, page = null, overlay = false, variant = 'default' } = {}) {
+export function renderSiteHeader(lang, dict, { staticLang = false, alternates = {}, page = null, overlay = false, variant = 'default' } = {}) {
     const t = translator(lang, dict);
-    const homePath = staticLang ? HOME_PATHS[lang] : '/';
+    // Links are written for Italian; the build points them at the page language afterwards
+    const homePath = '/';
 
+    // The language links carry hreflang, which tells the build to leave their address alone
     const buttons = Object.keys(HOME_PATHS).map((code) => {
         const active = code === lang ? ' active' : '';
         const label = `${FLAGS[code]} <span>${LABELS[code]}</span>`;
         return staticLang
-            ? `                        <a class="lang-btn${active}" data-lang="${code}" href="${HOME_PATHS[code]}" hreflang="${code}" lang="${code}"${active ? ' aria-current="page"' : ''}>${label}</a>`
+            ? `                        <a class="lang-btn${active}" data-lang="${code}" href="${alternates[code] || HOME_PATHS[code]}" hreflang="${code}" lang="${code}"${active ? ' aria-current="page"' : ''}>${label}</a>`
             : `                        <button class="lang-btn${active}" type="button" data-lang="${code}" lang="${code}">${label}</button>`;
     });
     const langSwitcher = [
@@ -61,7 +65,7 @@ export function renderSiteHeader(lang, dict, { staticLang = false, page = null, 
 }
 
 /** The shared site footer (src/partials/site-footer.html) for one page. */
-export function renderSiteFooter(lang, dict, { staticLang = false } = {}) {
-    const vars = { homePath: staticLang ? HOME_PATHS[lang] : '/' };
+export function renderSiteFooter(lang, dict) {
+    const vars = { homePath: '/', year: String(new Date().getFullYear()) };
     return fillTemplate(readFileSync(root('src/partials/site-footer.html'), 'utf8'), { lang, dict, vars }).trim();
 }

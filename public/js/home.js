@@ -153,11 +153,4 @@
             // Malformed data-variants: no badges, quick add still works
         }
     });
-
-    // Saved user preferences (cookie-utils.js), as on the other pages
-    try {
-        if (typeof UserPreferences !== 'undefined') window.userPreferences = new UserPreferences();
-    } catch (error) {
-        console.error('Error initializing cookie systems:', error);
-    }
 })();

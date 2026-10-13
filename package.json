@@ -3,8 +3,14 @@
     "firebase-functions": "^7.2.5"
   },
   "scripts": {
-    "build:home": "node scripts/build-home.mjs",
-    "check:translations": "node scripts/check-translations.mjs",
-    "build:header": "node scripts/build-header.mjs"
+    "build": "node scripts/build-site.mjs",
+    "build:images": "node scripts/build-images.mjs",
+    "build:header": "node scripts/build-header.mjs",
+    "check": "node scripts/check-site.mjs",
+    "check:translations": "node scripts/check-translations.mjs"
+  },
+  "devDependencies": {
+    "html-validate": "^11.4.0",
+    "sharp": "^0.35.5"
   }
 }

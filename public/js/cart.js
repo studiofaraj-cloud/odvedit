@@ -11,6 +11,11 @@ migrateToEncryptedStorage(['oliodiValeriaCart']);
 // UI strings come from translations.js when it is loaded (window.translate), Italian otherwise
 const t = (key, fallback) => (typeof window.translate === 'function' ? window.translate(key, fallback) : fallback);
 
+// Prices in the page language ("15,99 €", "€15.99"); sizes are stored in Italian, shown translated
+const LOCALES = { it: 'it-IT', en: 'en-GB', de: 'de-DE', fr: 'fr-FR' };
+const money = (amount) => new Intl.NumberFormat(LOCALES[document.documentElement.lang] || 'it-IT', { style: 'currency', currency: 'EUR' }).format(amount);
+const sizeLabel = (size) => t(`size.${size}`, size);
+
 export class ShoppingCart {
     constructor() {
         this.items = []
@@ -291,39 +296,41 @@ export class ShoppingCart {
         }
 
         cartItemsContainer.innerHTML = this.items.map((item) => this.getCartItemHTML(item)).join("")
+        // A photo that no longer exists shows the logo instead
+        cartItemsContainer.querySelectorAll(".cart-item-image img").forEach((img) => {
+            img.addEventListener("error", () => { img.src = "/assets/odvlogo.png" }, { once: true })
+        })
     }
 
     getEmptyCartHTML() {
         return `
             <div class="empty-cart">
-                <i class="fas fa-shopping-cart"></i>
-                <p class="footer-title">${t("t_a4c3bdc7", "Il tuo carrello è vuoto")}</p>
-                <p>${t("t_50e4bd3d", "Aggiungi alcuni prodotti per iniziare")}</p>
+                <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                <p class="empty-cart__title">${t("cart.emptyTitle", "Il tuo carrello è vuoto")}</p>
+                <p>${t("cart.emptyText", "Scegli un olio dallo shop per iniziare.")}</p>
             </div>
         `
     }
 
     getCartItemHTML(item) {
+        const quantityLabel = this.escapeHtml(t("cart.quantity", "Quantità"))
         return `
-            <div class="cart-item" data-item-id="${item.id}">
+            <div class="cart-item" data-item-id="${this.escapeHtml(item.id)}">
                 <div class="cart-item-image">
-                    <img src="${item.image || 'assets/odvlogo.png'}" 
-                         alt="${this.escapeHtml(item.name)}" 
-                         style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;"
-                         onerror="this.src='assets/odvlogo.png'">
+                    <img src="${this.escapeHtml(item.image || '/assets/odvlogo.png')}" alt="${this.escapeHtml(item.name)}" width="80" height="80">
                 </div>
                 <div class="cart-item-details">
                     <div class="cart-item-name">${this.escapeHtml(item.name)}</div>
-                    <div class="cart-item-size">${this.escapeHtml(item.size)}</div>
-                    <div class="cart-item-price">€${item.price.toFixed(2)}</div>
+                    <div class="cart-item-size">${this.escapeHtml(sizeLabel(item.size))}</div>
+                    <div class="cart-item-price">${money(item.price)}</div>
                 </div>
                 <div class="quantity-controls">
-                    <button class="quantity-btn" data-action="decrease" data-item-id="${item.id}" aria-label="Diminuisci quantità">
-                        <i class="fas fa-minus"></i>
+                    <button class="quantity-btn" type="button" data-action="decrease" data-item-id="${this.escapeHtml(item.id)}" aria-label="${this.escapeHtml(t("cart.decrease", "Diminuisci la quantità"))}">
+                        <i class="fas fa-minus" aria-hidden="true"></i>
                     </button>
-                    <span class="quantity" aria-label="Quantità">${item.quantity}</span>
-                    <button class="quantity-btn" data-action="increase" data-item-id="${item.id}" aria-label="Aumenta quantità">
-                        <i class="fas fa-plus"></i>
+                    <span class="quantity" title="${quantityLabel}">${item.quantity}</span>
+                    <button class="quantity-btn" type="button" data-action="increase" data-item-id="${this.escapeHtml(item.id)}" aria-label="${this.escapeHtml(t("cart.increase", "Aumenta la quantità"))}">
+                        <i class="fas fa-plus" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -342,7 +349,7 @@ export class ShoppingCart {
         }
 
         const total = this.items.reduce((sum, item) => sum + item.price * item.quantity, 0)
-        totalPriceElement.textContent = total.toFixed(2)
+        totalPriceElement.textContent = money(total)
         cartTotal.style.display = "block"
     }
 
@@ -383,7 +390,7 @@ export class ShoppingCart {
         const originalContent = button.innerHTML
         const originalBackground = button.style.background
 
-        button.innerHTML = '<i class="fas fa-check"></i> ' + (button.classList.contains('product-page-add-to-cart') ? 'Aggiunto!' : 'Aggiunto!')
+        button.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> ' + t('cart.addedShort', 'Aggiunto!')
         button.style.background = "linear-gradient(135deg, #10b981, #059669)"
         button.disabled = true
 

@@ -1,0 +1,44 @@
+<!-- Quick add dialog (js/quick-add.js) and cart drawer (js/cart.js), on every page with the shop header -->
+<div class="quick-add-modal-overlay" id="quickAddOverlay">
+    <div class="quick-add-modal" role="dialog" aria-modal="true" aria-labelledby="qa-title">
+        <button class="quick-add-close" type="button" aria-label="{{attr:cart.closeDialog}}" data-i18n-aria-label="cart.closeDialog"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <div class="quick-add-content">
+            <img class="qa-image" id="qa-image" src="/assets/odvlogo.png" width="400" height="400" alt="" />
+            <div class="qa-details">
+                <p class="qa-title" id="qa-title">l'Olio di Valeria</p>
+                <p class="qa-brand">l'Olio di Valeria</p>
+                <p class="qa-sizes-title" data-i18n="cart.sizeTitle">{{cart.sizeTitle}}</p>
+                <div class="qa-sizes" id="qa-sizes"></div>
+                <div class="qa-qty-wrapper">
+                    <p class="qa-qty-title" data-i18n="cart.quantity">{{cart.quantity}}</p>
+                    <div class="qa-qty-selector">
+                        <button class="qa-qty-btn minus" type="button" aria-label="{{attr:cart.decrease}}" data-i18n-aria-label="cart.decrease"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                        <span class="qa-qty-val" id="qa-qty">1</span>
+                        <button class="qa-qty-btn plus" type="button" aria-label="{{attr:cart.increase}}" data-i18n-aria-label="cart.increase"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <p class="qa-price" id="qa-price"></p>
+                <button class="qa-submit" id="qa-submit" type="button"><i class="fas fa-cart-plus" aria-hidden="true"></i> <span data-i18n="cart.add">{{cart.add}}</span></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar" aria-labelledby="cart-title">
+    <div class="cart-header">
+        <h2 class="cart-title" id="cart-title" data-i18n="cart.title">{{cart.title}}</h2>
+        <button class="cart-close" id="cartClose" type="button" aria-label="{{attr:cart.close}}" data-i18n-aria-label="cart.close"><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <div class="empty-cart">
+            <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+            <p class="empty-cart__title" data-i18n="cart.emptyTitle">{{cart.emptyTitle}}</p>
+            <p data-i18n="cart.emptyText">{{cart.emptyText}}</p>
+        </div>
+    </div>
+    <div class="cart-total" id="cartTotal" hidden>
+        <p class="total-row"><span class="total-label" data-i18n="cart.total">{{cart.total}}</span> <span class="total-price" id="totalPrice">{{price:0}}</span></p>
+        <button class="checkout-btn" type="button"><i class="fas fa-credit-card" aria-hidden="true"></i> <span data-i18n="cart.checkout">{{cart.checkout}}</span></button>
+    </div>
+</aside>

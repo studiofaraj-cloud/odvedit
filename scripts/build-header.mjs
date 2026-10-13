@@ -8,7 +8,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { loadTranslations } from './lib/translations-file.mjs';
+import { loadSite } from './lib/pages.mjs';
 import { renderSiteFooter, renderSiteHeader } from './lib/site-header.mjs';
 import { assetVersion } from './lib/template.mjs';
 
@@ -23,7 +23,6 @@ const PAGES = {
     'contatti.html': 'contact',
     'faq.html': null,
     'shop.html': 'shop',
-    'checkout.html': 'checkout',
     ...Object.fromEntries([
         'confezione-regalo', 'grandolio', 'king-quadra', 'king-rotonda', 'latta', 'lattina',
         'marasca', 'olea', 'spallata', 'spray', 'testa-di-moro-f', 'testa-di-moro-m'
@@ -96,7 +95,7 @@ const SCRIPT_FIXES = [
     ["const header = document.querySelector('.header');", "const header = document.querySelector('.sh') || document.createElement('div');"]
 ];
 
-const translations = loadTranslations();
+const translations = (await loadSite()).dict;
 for (const [file, page] of Object.entries(PAGES)) {
     const path = root(`public/${file}`);
     let html = readFileSync(path, 'utf8');

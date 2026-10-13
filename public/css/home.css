@@ -467,10 +467,20 @@ html:has(body.home) {
 
 /* One mask per line; a little bottom room keeps descenders inside the clip */
 .h-line {
+    --line: 0;
     display: block;
     overflow: hidden;
     padding-bottom: 0.08em;
     margin-bottom: -0.08em;
+}
+
+/* Each line starts a beat after the one above */
+.h-line:nth-child(2) {
+    --line: 1;
+}
+
+.h-line:nth-child(3) {
+    --line: 2;
 }
 
 .h-line__inner {

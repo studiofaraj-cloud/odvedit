@@ -1,5 +1,9 @@
-    // UI strings come from translations.js when it is loaded (window.translate), Italian otherwise
+// UI strings come from translations.js when it is loaded (window.translate), Italian otherwise
 const qaT = (key, fallback) => (typeof window.translate === 'function' ? window.translate(key, fallback) : fallback);
+// Prices in the page language; sizes are stored in Italian ("1 Litro") and shown translated
+const QA_LOCALES = { it: 'it-IT', en: 'en-GB', de: 'de-DE', fr: 'fr-FR' };
+const qaMoney = (amount) => new Intl.NumberFormat(QA_LOCALES[document.documentElement.lang] || 'it-IT', { style: 'currency', currency: 'EUR' }).format(amount);
+const qaAddLabel = () => `<i class="fas fa-cart-plus" aria-hidden="true"></i> ${qaT('cart.add', 'Aggiungi al carrello')}`;
 
 document.addEventListener('DOMContentLoaded', () => {
         const triggers = document.querySelectorAll('.quick-add-trigger');
@@ -25,19 +29,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function updateModalPrice() {
             if (!selectedVariant) return;
-            const total = (selectedVariant.price * currentQuantity).toFixed(2);
-            modalPrice.innerHTML = `€${total}`;
+            modalPrice.textContent = qaMoney(selectedVariant.price * currentQuantity);
         }
-        
+
         function renderSizes(variants) {
             modalSizes.innerHTML = '';
             variants.forEach((v, index) => {
-                const btn = document.createElement('div');
+                const btn = document.createElement('button');
+                btn.type = 'button';
                 btn.className = `qa-size-option ${index === 0 ? 'selected' : ''}`;
-                btn.textContent = v.size;
+                btn.setAttribute('aria-pressed', String(index === 0));
+                btn.textContent = qaT(`size.${v.size}`, v.size);
                 btn.addEventListener('click', () => {
-                    document.querySelectorAll('.qa-size-option').forEach(el => el.classList.remove('selected'));
+                    document.querySelectorAll('.qa-size-option').forEach(el => {
+                        el.classList.remove('selected');
+                        el.setAttribute('aria-pressed', 'false');
+                    });
                     btn.classList.add('selected');
+                    btn.setAttribute('aria-pressed', 'true');
                     selectedVariant = v;
                     updateModalPrice();
                 });
@@ -70,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Allow animation to finish before reset
             setTimeout(() => {
                 if (btnSubmit) {
-                    btnSubmit.innerHTML = qaT('t_1f8f127a', '<i class="fas fa-cart-plus"></i> Aggiungi al carrello');
+                    btnSubmit.innerHTML = qaAddLabel();
                     btnSubmit.style.background = '';
                 }
             }, 300);
@@ -192,16 +201,12 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.target === overlay) closeModal();
         });
 
-        // Inject "Add to cart" tooltip into each trigger button.
-        // The translation value for t_1f8f127a includes an <i> icon (it's shared with the modal
-        // submit button), so we must use innerHTML, not textContent. data-i18n keeps the tooltip
-        // in sync on language change (applyTranslations re-queries the entire DOM).
+        // "Add to cart" tooltip on each trigger button
         triggers.forEach(trigger => {
             const tooltip = document.createElement('span');
             tooltip.className = 'quick-add-tooltip';
-            tooltip.setAttribute('data-i18n', 't_1f8f127a');
-            const html = (window.translate ? window.translate('t_1f8f127a', '<i class="fas fa-cart-plus"></i> Aggiungi al Carrello') : '<i class="fas fa-cart-plus"></i> Aggiungi al Carrello');
-            tooltip.innerHTML = html;
+            tooltip.setAttribute('aria-hidden', 'true');
+            tooltip.innerHTML = qaAddLabel();
             trigger.appendChild(tooltip);
         });
     });

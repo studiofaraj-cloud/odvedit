@@ -1,55 +1,4 @@
-<!DOCTYPE html>
-<!-- Template for the home page in every language. Do not edit public/index.html or public/{en,de,fr}/index.html:
-     edit this file and the "home.*" strings in public/js/translations.js, then run `npm run build:home`. -->
-<html lang="{{=lang}}" data-static-lang="{{=lang}}">
-
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{home.meta.title}}</title>
-    <meta name="description" content="{{attr:home.meta.description}}" />
-    <link rel="canonical" href="{{=canonical}}" />
-{{=alternates}}
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="l'Olio di Valeria" />
-    <meta property="og:locale" content="{{=ogLocale}}" />
-    <meta property="og:url" content="{{=canonical}}" />
-    <meta property="og:title" content="{{attr:home.meta.title}}" />
-    <meta property="og:description" content="{{attr:home.meta.description}}" />
-    <meta property="og:image" content="https://oliodivaleria.it/assets/odv-bott.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#000000" />
-
-    <link rel="icon" href="/assets/favicon.ico" type="image/x-icon" />
-    <link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
-    <link rel="manifest" href="/assets/site.webmanifest" />
-
-    <link rel="preload" as="image" type="image/webp" href="/assets/home/slide-1-1024.webp"
-        imagesrcset="/assets/home/slide-1-640.webp 640w, /assets/home/slide-1-1024.webp 1024w" imagesizes="100vw" />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-        onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" /></noscript>
-
-    <link rel="stylesheet" href="/css/cart.css" />
-    <link rel="stylesheet" href="/css/quick-add.css" />
-    <link rel="stylesheet" href="/css/footer.css" />
-    <link rel="stylesheet" href="/css/home.css?v={{=version}}" />
-    <link rel="stylesheet" href="/css/site-header.css?v={{=version}}" />
-    <link rel="stylesheet" href="/css/site-footer.css?v={{=version}}" />
-
-    <script defer src="/js/translations.js?v={{=version}}"></script>
-    <script defer src="/js/translator.js?v={{=version}}"></script>
-    <script defer src="/js/site-header.js?v={{=version}}"></script>
-
-    <script type="application/ld+json">{{=jsonld}}</script>
-</head>
-
-<body class="home">
-{{=siteHeader}}
-
-    <main id="main">
+<!-- Home page body (/, /en/, /de/, /fr/): text in text.mjs, data and structured data in page.mjs -->
         <!-- Hero slider (js/home.js). The H1 is the badge and never changes; the slogans of all four
              slides are in the HTML, only the active one is visible. -->
         <section class="h-hero" data-slider aria-roledescription="carousel" aria-label="{{attr:home.hero.carousel}}">
@@ -63,19 +12,19 @@
                 <div class="h-hero__slide">
                     <picture>
                         <source type="image/webp" data-srcset="/assets/home/slide-2-640.webp 640w, /assets/home/slide-2-1024.webp 1024w" sizes="100vw" />
-                        <img data-src="/assets/wp22.webp" width="1024" height="576" alt="" decoding="async" />
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/wp22.webp" width="1024" height="576" alt="" decoding="async" />
                     </picture>
                 </div>
                 <div class="h-hero__slide">
                     <picture>
                         <source type="image/webp" data-srcset="/assets/home/slide-3-960.webp 960w, /assets/home/slide-3-1600.webp 1600w" sizes="100vw" />
-                        <img data-src="/assets/dalalto.webp" width="1600" height="1066" alt="" decoding="async" />
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/dalalto.webp" width="1600" height="1066" alt="" decoding="async" />
                     </picture>
                 </div>
                 <div class="h-hero__slide">
                     <picture>
                         <source type="image/webp" data-srcset="/assets/home/slide-4-640.webp 640w, /assets/home/slide-4-1113.webp 1113w" sizes="100vw" />
-                        <img data-src="/assets/wp4.webp" width="1113" height="626" alt="" decoding="async" />
+                        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/wp4.webp" width="1113" height="626" alt="" decoding="async" />
                     </picture>
                 </div>
             </div>
@@ -285,7 +234,7 @@
                         </address>
                         <address>
                             <strong>{{home.visit.phone}}</strong>
-                            <a href="tel:+393273098513">+39 327 309 8513</a><br /><a href="tel:+393395305990">+39 339 530 5990</a>
+                            <a href="tel:+393273098513">+39&nbsp;327&nbsp;309&nbsp;8513</a><br /><a href="tel:+393395305990">+39&nbsp;339&nbsp;530&nbsp;5990</a>
                         </address>
                         <address>
                             <strong>Email</strong>
@@ -300,64 +249,3 @@
                 </div>
             </div>
         </section>
-    </main>
-
-{{=siteFooter}}
-
-    <!-- Quick add modal (js/quick-add.js) -->
-    <div class="quick-add-modal-overlay" id="quickAddOverlay">
-        <div class="quick-add-modal" role="dialog" aria-modal="true" aria-labelledby="qa-title">
-            <button class="quick-add-close" type="button" aria-label="{{attr:header.closeMenu}}"><i class="fas fa-times" aria-hidden="true"></i></button>
-            <div class="quick-add-content">
-                <img class="qa-image" id="qa-image" alt="" />
-                <div class="qa-details">
-                    <h3 class="qa-title" id="qa-title"></h3>
-                    <p class="qa-brand">L'OLIO DI VALERIA</p>
-                    <div class="qa-sizes-title">{{t_bf1fd692}}</div>
-                    <div class="qa-sizes" id="qa-sizes"></div>
-                    <div class="qa-qty-wrapper">
-                        <div class="qa-qty-title">{{t_86b059d7}}</div>
-                        <div class="qa-qty-selector">
-                            <button class="qa-qty-btn minus" type="button" aria-label="−"><i class="fas fa-minus" aria-hidden="true"></i></button>
-                            <span class="qa-qty-val" id="qa-qty">1</span>
-                            <button class="qa-qty-btn plus" type="button" aria-label="+"><i class="fas fa-plus" aria-hidden="true"></i></button>
-                        </div>
-                    </div>
-                    <div class="qa-price" id="qa-price"></div>
-                    <button class="qa-submit" id="qa-submit" type="button">{{t_1f8f127a}}</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Cart sidebar (js/cart.js) -->
-    <div class="cart-overlay" id="cartOverlay"></div>
-    <div class="cart-sidebar" id="cartSidebar" aria-label="{{attr:header.cart}}">
-        <div class="cart-header">
-            <h3 class="cart-title">{{t_f413f074}}</h3>
-            <button class="cart-close" id="cartClose" type="button" aria-label="{{attr:header.closeMenu}}"><i class="fas fa-times" aria-hidden="true"></i></button>
-        </div>
-        <div class="cart-items" id="cartItems">
-            <div class="empty-cart">
-                <i class="fas fa-shopping-cart" aria-hidden="true"></i>
-                <p>{{t_a4c3bdc7}}</p>
-                <p>{{t_50e4bd3d}}</p>
-            </div>
-        </div>
-        <div class="cart-total" id="cartTotal" style="display: none;">
-            <div class="total-row">{{t_262b3279}}</div>
-            <button class="checkout-btn" type="button">{{t_9639a132}}</button>
-        </div>
-    </div>
-
-    <script type="module">
-        import { ShoppingCart } from '/js/cart.js?v={{=version}}';
-        window.shoppingCart = new ShoppingCart();
-    </script>
-    <script src="/js/quick-add.js?v={{=version}}"></script>
-    <script src="/js/cookie-utils.js"></script>
-    <script src="/js/cookie-consent.js?v={{=version}}"></script>
-    <script defer src="/js/home.js?v={{=version}}"></script>
-</body>
-
-</html>

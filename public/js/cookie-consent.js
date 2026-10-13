@@ -498,5 +498,8 @@ class CookieConsent {
     }
 }
 
-// Initialize cookie consent system
-window.cookieConsent = new CookieConsent();
+// Started once the page is parsed, so the deferred js/translator.js has set up window.translate
+// and the banner appears in the page language
+const startCookieConsent = () => { window.cookieConsent = new CookieConsent(); };
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startCookieConsent);
+else startCookieConsent();
