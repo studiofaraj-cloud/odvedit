@@ -992,59 +992,174 @@ html:has(body.home) {
     to { opacity: 1; }
 }
 
-/* ---------- Certifications ---------- */
+/* ---------- Certifications ----------
+   The four official marks in their own colours, on one shared baseline and divided
+   by hairlines: heading beside them on wide screens, above them on tablets,
+   a 2 x 2 grid on phones. Every mark links to its explanation on qualita.html. */
 
 .h-certs {
-    padding-block: 32px;
+    padding-block: clamp(28px, 4vw, 44px);
     border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+}
+
+.h-certs__inner {
+    display: grid;
+    gap: 20px;
+    align-items: center;
+}
+
+.h-certs__title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--label-black);
+    text-align: center;
+    text-wrap: balance;
 }
 
 .h-certs__list {
     list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 24px 40px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.h-certs__list li {
+/* Phone: hairline cross between the four cells */
+.h-certs__list li:nth-child(odd) {
+    border-right: 1px solid var(--rule);
+}
+
+.h-certs__list li:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--rule);
+}
+
+.h-cert {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 12px;
-    min-width: 0;
-    max-width: 100%;
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1.3;
-}
-
-.h-certs__list li > span:last-child {
-    max-width: 13em;
+    height: 100%;
+    padding: 18px 10px;
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
     overflow-wrap: anywhere;
     hyphens: auto;
 }
 
-.h-certs__list img {
-    height: 44px;
+/* Same slot for every mark, so they share a baseline whatever their shape */
+.h-cert__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    margin-bottom: 12px;
+}
+
+.h-cert__logo img {
     width: auto;
-    flex-shrink: 0;
+    max-width: 100%;
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.h-certs__mark {
-    width: 44px;
+/* Optical sizes: solid square and round marks read larger than wordmarks */
+.h-cert__logo .is-square {
+    height: 48px;
+}
+
+.h-cert__logo .is-round {
+    height: 54px;
+}
+
+.h-cert__logo .is-wide {
     height: 44px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--label-gold);
-    border-radius: 50%;
-    color: var(--gold-ink);
 }
 
-.h-certs__more {
-    margin-top: 20px;
-    text-align: center;
+.h-cert__name {
     font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--label-black);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 150ms ease;
+}
+
+.h-cert__note {
+    margin-top: 2px;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--muted);
+}
+
+.h-cert:hover .h-cert__name,
+.h-cert:focus-visible .h-cert__name {
+    text-decoration-color: var(--label-gold);
+}
+
+.h-cert:hover .h-cert__logo img {
+    transform: scale(1.05);
+}
+
+.h-cert:focus-visible {
+    outline-offset: -2px;
+}
+
+/* Tablet: heading above, the four marks on one row */
+@media (min-width: 720px) {
+    .h-certs__list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .h-certs__list li:nth-child(odd),
+    .h-certs__list li:nth-child(-n + 2) {
+        border-right: 0;
+        border-bottom: 0;
+    }
+
+    .h-certs__list li + li {
+        border-left: 1px solid var(--rule);
+    }
+
+    .h-cert {
+        padding-block: 8px;
+    }
+}
+
+/* Desktop: heading beside the marks */
+@media (min-width: 1040px) {
+    .h-certs__inner {
+        grid-template-columns: 11rem minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .h-certs__title {
+        font-size: 1.25rem;
+        text-align: left;
+    }
+
+    .h-cert__logo {
+        height: 64px;
+    }
+
+    .h-cert__logo .is-square {
+        height: 56px;
+    }
+
+    .h-cert__logo .is-round {
+        height: 62px;
+    }
+
+    .h-cert__logo .is-wide {
+        height: 50px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .h-cert:hover .h-cert__logo img {
+        transform: none;
+    }
 }
 
 /* ---------- Bestsellers: bottles on a shelf ---------- */

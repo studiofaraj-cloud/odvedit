@@ -198,17 +198,40 @@
             <div class="h-hero__progress" aria-hidden="true"><span></span></div>
         </section>
 
-        <!-- Certifications -->
-        <section class="h-certs" aria-label="{{attr:home.certs.title}}">
-            <div class="h-wrap">
+        <!-- Certifications: the four official marks, as on qualita.html -->
+        <section class="h-certs" aria-labelledby="certs-title">
+            <div class="h-wrap h-certs__inner">
+                <h2 class="h-certs__title" id="certs-title">{{home.certs.title}}</h2>
                 <ul class="h-certs__list">
-                    <li><img src="/assets/home/cert-bio-ue.webp" width="112" height="112" alt="" loading="lazy" /><span>{{home.certs.bio}}</span></li>
-                    <li><img src="/assets/home/cert-slow-food.webp" width="202" height="112" alt="" loading="lazy" /><span>Slow Food</span></li>
-                    <li><img src="/assets/home/cert-drq-sicani.webp" width="224" height="112" alt="" loading="lazy" /><span>{{home.certs.drq}}</span></li>
-                    <li><span class="h-certs__mark" aria-hidden="true"><i class="fas fa-seedling"></i></span><span>{{home.certs.vegan}}</span></li>
-                    <li><span class="h-certs__mark" aria-hidden="true"><i class="fas fa-route"></i></span><span>{{home.certs.csqa}}</span></li>
+                    <li>
+                        <a class="h-cert" href="/qualita.html#certifications">
+                            <span class="h-cert__logo"><img class="is-square" src="/assets/home/cert-bio-ue.webp" width="112" height="112" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="h-cert__name">{{home.certs.bio}}</span>
+                            <span class="h-cert__note">{{home.certs.bioNote}}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="h-cert" href="/qualita.html#certifications">
+                            <span class="h-cert__logo"><img class="is-round" src="/assets/home/cert-v-label.webp" width="112" height="112" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="h-cert__name">{{home.certs.vegan}}</span>
+                            <span class="h-cert__note">V-Label</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="h-cert" href="/qualita.html#certifications">
+                            <span class="h-cert__logo"><img class="is-wide" src="/assets/home/cert-slow-food.webp" width="219" height="104" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="h-cert__name">Slow Food</span>
+                            <span class="h-cert__note">{{home.certs.slowfoodNote}}</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="h-cert" href="/qualita.html#certifications">
+                            <span class="h-cert__logo"><img class="is-wide" src="/assets/home/cert-drq-sicani.webp" width="324" height="104" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="h-cert__name">Distretto Sicani</span>
+                            <span class="h-cert__note">{{home.certs.drqNote}}</span>
+                        </a>
+                    </li>
                 </ul>
-                <p class="h-certs__more"><a class="h-link" href="/qualita.html">{{home.certs.link}}</a></p>
             </div>
         </section>
 
