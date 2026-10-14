@@ -64,7 +64,7 @@ html.sh-locked {
     top: -64px;
     z-index: 2100;
     padding: 10px 16px;
-    border-radius: 8px;
+    border-radius: var(--r-xs, 10px);
     background: var(--sh-gold);
     color: var(--sh-black);
     font-weight: 700;
@@ -79,7 +79,7 @@ html.sh-locked {
 .sh-drawer :focus-visible {
     outline: 2px solid var(--sh-gold);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: var(--r-xs, 10px);
 }
 
 /* ---------- Bar ---------- */
@@ -224,7 +224,7 @@ html.sh-locked {
     min-width: 236px;
     padding: 8px;
     border: 1px solid var(--sh-line);
-    border-radius: 12px;
+    border-radius: var(--r-sm, 16px);
     background: var(--sh-black);
     box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
     opacity: 0;
@@ -250,7 +250,7 @@ html.sh-locked {
 .sh-shell .sh__submenu a {
     display: block;
     padding: 11px 14px;
-    border-radius: 8px;
+    border-radius: var(--r-xs, 10px);
     color: var(--sh-text);
     font: 500 0.9rem/1.3 var(--sh-font);
     text-decoration: none;
@@ -307,7 +307,7 @@ html.sh-locked {
 .sh-shell .sh__lang .flag-svg {
     width: 20px;
     height: 15px;
-    border-radius: 2px;
+    border-radius: 3px;
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
     flex: none;
 }
@@ -333,7 +333,7 @@ html.sh-locked {
     min-width: 176px;
     padding: 6px;
     border: 1px solid var(--sh-line);
-    border-radius: 12px;
+    border-radius: var(--r-sm, 16px);
     background: var(--sh-black);
     box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
     opacity: 0;
@@ -358,7 +358,7 @@ html.sh-locked {
     min-height: 40px;
     padding: 9px 12px;
     border: 0;
-    border-radius: 8px;
+    border-radius: var(--r-xs, 10px);
     background: none;
     color: var(--sh-text);
     font: 500 0.875rem/1.2 var(--sh-font);
@@ -427,7 +427,7 @@ html.sh-locked {
     height: 20px;
     padding: 0 5px;
     border: 2px solid var(--sh-black);
-    border-radius: 10px;
+    border-radius: var(--r-pill, 999px);
     background: #fff;
     color: var(--sh-black);
     font: 700 0.6875rem/1 var(--sh-font);
@@ -562,6 +562,7 @@ html.sh-locked {
     overflow-y: auto;
     overscroll-behavior: contain;
     border-left: 1px solid var(--sh-line);
+    border-radius: var(--r-lg, 32px) 0 0 var(--r-lg, 32px);
     background: var(--sh-black);
     color: var(--sh-text);
     transform: translateX(100%);
@@ -681,7 +682,7 @@ html.sh-locked {
     justify-content: center;
     gap: 10px;
     min-height: 52px;
-    border-radius: 12px;
+    border-radius: var(--r-pill, 999px);
     background: linear-gradient(135deg, var(--sh-gold), var(--sh-gold-warm));
     color: var(--sh-black);
     font: 700 0.95rem/1 var(--sh-font);

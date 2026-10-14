@@ -22,6 +22,14 @@
     --rule: #d9dccf;
     --sans: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     --section: clamp(64px, 9vw, 112px);
+    /* Corners: no hard angles anywhere, one scale for every component */
+    --r-xs: 10px;                               /* small controls, thumbnails */
+    --r-sm: 16px;                               /* inputs, menus, toasts, notes */
+    --r-md: 24px;                               /* cards, product photos, dialogs */
+    --r-lg: clamp(28px, 3vw, 36px);             /* page heroes, colour panels, drawers */
+    --r-pill: 999px;                            /* buttons, badges, chips */
+    --r-leaf: clamp(36px, 5vw, 56px) 14px;      /* featured photos: the olive-leaf shape */
+    --r-leaf-mirror: 14px clamp(36px, 5vw, 56px);
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
     caret-color: var(--gold-ink);
@@ -88,6 +96,11 @@ main :where(a:not([class])):hover {
 :where(:focus-visible) {
     outline: 2px solid var(--gold-ink);
     outline-offset: 3px;
+}
+
+/* Elements without corners of their own still get a rounded focus ring */
+:where(main a:not([class]), summary):focus-visible {
+    border-radius: var(--r-xs);
 }
 
 [id] {
@@ -179,6 +192,13 @@ button {
     padding-block: var(--section);
 }
 
+/* Coloured sections are rounded panels set slightly in from the screen edges */
+.ui-section--leaf,
+.ui-section--dark {
+    margin-inline: clamp(8px, 1.5vw, 20px);
+    border-radius: var(--r-lg);
+}
+
 .ui-section--leaf {
     background: var(--leaf);
 }
@@ -186,6 +206,11 @@ button {
 .ui-section--dark {
     background: var(--black);
     color: rgba(255, 255, 255, 0.82);
+}
+
+/* Two panels in a row keep a little air between them */
+:is(.ui-section--leaf, .ui-section--dark) + :is(.ui-section--leaf, .ui-section--dark) {
+    margin-top: clamp(8px, 1.5vw, 20px);
 }
 
 .ui-section--dark :is(.ui-title, .ui-subtitle, h2, h3) {
@@ -224,9 +249,9 @@ button {
     justify-content: center;
     gap: 10px;
     min-height: 48px;
-    padding: 12px 24px;
+    padding: 12px 26px;
     border: 2px solid transparent;
-    border-radius: 12px;
+    border-radius: var(--r-pill);
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.2;
@@ -247,7 +272,7 @@ button {
 
 .ui-btn--lg {
     min-height: 52px;
-    padding: 14px 28px;
+    padding: 14px 30px;
 }
 
 .ui-btn--block {
@@ -304,6 +329,7 @@ button {
     min-height: clamp(300px, 44vh, 480px);
     padding-block: clamp(40px, 6vw, 72px);
     overflow: hidden;
+    border-radius: 0 0 var(--r-lg) var(--r-lg);
     background: var(--black);
     color: #fff;
 }
@@ -365,7 +391,7 @@ button {
     display: inline-block;
     margin-bottom: 18px;
     padding: 8px 18px;
-    border-radius: 50px;
+    border-radius: var(--r-pill);
     background: var(--gold);
     color: var(--black);
     font-size: 0.8125rem;
@@ -542,6 +568,7 @@ a.ui-cert:hover .ui-cert__logo img {
     position: relative;
     overflow: hidden;
     margin-bottom: 16px;
+    border-radius: var(--r-md);
     background: var(--black);   /* product shots are on a black studio background */
 }
 
@@ -562,11 +589,11 @@ a.ui-cert:hover .ui-cert__logo img {
 
 .ui-bottle__badge {
     position: absolute;
-    top: 12px;
-    left: 12px;
+    top: 14px;
+    left: 14px;
     z-index: 2;
     padding: 4px 12px;
-    border-radius: 50px;
+    border-radius: var(--r-pill);
     background: var(--gold);
     color: var(--black);
     font-size: 0.75rem;
@@ -579,13 +606,13 @@ a.ui-cert:hover .ui-cert__logo img {
 /* The sizes, on the photo */
 .ui-bottle__sizes {
     position: absolute;
-    bottom: 12px;
-    left: 12px;
+    bottom: 14px;
+    left: 14px;
     z-index: 1;
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
-    max-width: calc(100% - 72px);
+    max-width: calc(100% - 76px);
     list-style: none;
     pointer-events: none;
 }
@@ -593,7 +620,7 @@ a.ui-cert:hover .ui-cert__logo img {
 .ui-bottle__sizes li {
     padding: 3px 9px;
     border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 20px;
+    border-radius: var(--r-pill);
     background: rgba(15, 15, 15, 0.78);
     color: #fff;
     font-size: 0.6875rem;
@@ -684,6 +711,17 @@ a.ui-cert:hover .ui-cert__logo img {
     margin: 0;
 }
 
+/* Featured photos take the olive-leaf shape: two opposite corners deeply rounded */
+.ui-split__media,
+.ui-split__media img {
+    border-radius: var(--r-leaf);
+}
+
+.ui-split--reverse .ui-split__media,
+.ui-split--reverse .ui-split__media img {
+    border-radius: var(--r-leaf-mirror);
+}
+
 .ui-split__media img {
     width: 100%;
     aspect-ratio: 1;
@@ -719,6 +757,11 @@ a.ui-cert:hover .ui-cert__logo img {
     margin-block: 28px 18px;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    border-radius: var(--r-leaf);
+}
+
+.ui-figure img {
+    border-radius: var(--r-md);
 }
 
 .ui-steps {
@@ -767,13 +810,20 @@ a.ui-cert:hover .ui-cert__logo img {
     gap: 32px clamp(24px, 3vw, 40px);
 }
 
+/* A soft panel; on a leaf panel it turns white, on a dark one a faint glass */
 .ui-card {
-    padding-top: 20px;
-    border-top: 2px solid var(--black);
+    padding: clamp(22px, 2.5vw, 30px);
+    border-radius: var(--r-md);
+    background: var(--leaf);
+}
+
+.ui-section--leaf .ui-card {
+    background: var(--paper);
 }
 
 .ui-section--dark .ui-card {
-    border-top-color: var(--gold);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
 }
 
 .ui-card__icon {
@@ -894,6 +944,7 @@ a.ui-cert:hover .ui-cert__logo img {
 .ui-note {
     padding: 20px 24px;
     border-left: 4px solid var(--gold);
+    border-radius: var(--r-sm);
     background: var(--leaf);
 }
 

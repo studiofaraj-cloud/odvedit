@@ -152,19 +152,26 @@ class CookieConsent {
             <style>
                 #cookieConsentBanner {
                     position: fixed;
-                    bottom: 0;
-                    left: 0;
-                    right: 0;
+                    bottom: 12px;
+                    left: 12px;
+                    right: 12px;
                     z-index: 10000;
-                    background: linear-gradient(135deg, #000, #374151);
+                    max-width: 1180px;
+                    max-height: calc(100dvh - 24px);
+                    overflow-y: auto;
+                    margin: 0 auto;
+                    border: 1px solid rgba(234, 179, 8, 0.35);
+                    border-radius: 24px;
+                    background: #000;
                     color: #fff;
-                    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
-                    backdrop-filter: blur(10px);
+                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
                 }
                 .cookie-banner {
-                    max-width: 1200px;
-                    margin: 0 auto;
-                    padding: 20px;
+                    padding: 20px 24px;
+                }
+                #cookieConsentBanner input[type="checkbox"] {
+                    accent-color: #eab308;
                 }
                 .cookie-content {
                     display: flex;
@@ -191,22 +198,27 @@ class CookieConsent {
                     flex-wrap: wrap;
                 }
                 .cookie-btn {
-                    padding: 10px 20px;
+                    min-height: 44px;
+                    padding: 10px 22px;
                     border: none;
-                    border-radius: 8px;
-                    font-weight: 600;
+                    border-radius: 999px;
+                    font-family: inherit;
                     font-size: 0.9rem;
+                    font-weight: 700;
+                    line-height: 1.2;
                     cursor: pointer;
-                    transition: all 0.3s ease;
+                    transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+                }
+                .cookie-btn:focus-visible {
+                    outline: 2px solid #eab308;
+                    outline-offset: 3px;
                 }
                 .cookie-accept {
                     background: linear-gradient(135deg, #eab308, #f59e0b);
                     color: #000;
-                    box-shadow: 0 4px 15px rgba(234, 179, 8, 0.3);
                 }
                 .cookie-accept:hover {
                     background: linear-gradient(135deg, #f59e0b, #f97316);
-                    transform: translateY(-2px);
                 }
                 .cookie-customize {
                     background: transparent;
@@ -218,12 +230,12 @@ class CookieConsent {
                 }
                 .cookie-decline {
                     background: transparent;
-                    color: #9ca3af;
-                    border: 2px solid #4b5563;
+                    color: rgba(255, 255, 255, 0.8);
+                    border: 2px solid rgba(255, 255, 255, 0.3);
                 }
                 .cookie-decline:hover {
-                    background: rgba(75, 85, 99, 0.1);
-                    color: #d1d5db;
+                    border-color: rgba(255, 255, 255, 0.6);
+                    color: #fff;
                 }
                 .cookie-preferences {
                     margin-top: 20px;
@@ -280,12 +292,12 @@ class CookieConsent {
                 }
                 .cookie-cancel {
                     background: transparent;
-                    color: #6b7280;
-                    border: 2px solid #4b5563;
+                    color: rgba(255, 255, 255, 0.8);
+                    border: 2px solid rgba(255, 255, 255, 0.3);
                 }
                 .cookie-cancel:hover {
-                    background: rgba(75, 85, 99, 0.1);
-                    color: #9ca3af;
+                    border-color: rgba(255, 255, 255, 0.6);
+                    color: #fff;
                 }
                 @media (max-width: 768px) {
                     .cookie-content {

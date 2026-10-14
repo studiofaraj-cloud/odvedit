@@ -28,7 +28,9 @@ const EFFECTS = {
         { duration: 0.65, ease: EASE_OUT, delay: stagger(0.08) }),
 
     photo: (el) => {
-        animate(el, { clipPath: ['inset(14% 0% 0% 0%)', 'inset(0% 0% 0% 0%)'], opacity: [0, 1] }, { duration: 0.9, ease: EASE_OUT });
+        // The uncovering edge keeps the photo's own rounded corners (no square corner, even mid-way)
+        const round = getComputedStyle(el).borderRadius || '0px';
+        animate(el, { clipPath: [`inset(14% 0% 0% 0% round ${round})`, `inset(0% 0% 0% 0% round ${round})`], opacity: [0, 1] }, { duration: 0.9, ease: EASE_OUT });
         const img = el.querySelector('img');
         if (img) animate(img, { transform: ['scale(1.08)', 'scale(1)'] }, { duration: 1.4, ease: EASE_OUT });
     }

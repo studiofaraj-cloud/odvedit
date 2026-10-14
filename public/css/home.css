@@ -27,6 +27,7 @@
     min-height: max(600px, 100svh);
     padding-block: calc(var(--sh-bar-h, 76px) + 40px) 104px;
     overflow: hidden;
+    border-radius: 0 0 var(--r-lg) var(--r-lg);
     background: var(--black);
     color: #fff;
     touch-action: pan-y pinch-zoom;
@@ -92,7 +93,7 @@
     display: inline-block;
     margin-bottom: 24px;
     padding: 10px 22px;
-    border-radius: 50px;
+    border-radius: var(--r-pill);
     background: var(--gold);
     color: var(--black);
     font-family: var(--sans);

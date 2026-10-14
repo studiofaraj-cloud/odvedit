@@ -49,6 +49,14 @@
     box-shadow: -12px 0 40px rgba(0, 0, 0, 0.18);
 }
 
+/* Wider than the drawer: its free side is rounded */
+@media (min-width: 421px) {
+    .cart-sidebar {
+        overflow: hidden;
+        border-radius: var(--r-lg, 32px) 0 0 var(--r-lg, 32px);
+    }
+}
+
 .cart-header {
     display: flex;
     align-items: center;
@@ -107,7 +115,7 @@
     width: 64px;
     height: 64px;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: var(--r-xs, 10px);
     background: var(--black, #000);
 }
 
@@ -154,7 +162,7 @@
     height: 32px;
     padding: 0;
     border: 1px solid var(--rule, #d9dccf);
-    border-radius: 8px;
+    border-radius: var(--r-pill, 999px);
     background: #fff;
     color: var(--black, #000);
     font-size: 0.75rem;
@@ -216,7 +224,7 @@
     min-height: 52px;
     padding: 14px 20px;
     border: 0;
-    border-radius: 12px;
+    border-radius: var(--r-pill, 999px);
     background: linear-gradient(135deg, var(--gold, #eab308), var(--gold-warm, #f59e0b));
     color: var(--black, #000);
     font-size: 1rem;
@@ -308,7 +316,7 @@
     align-items: center;
     gap: 6px;
     padding: 6px 12px;
-    border-radius: 20px;
+    border-radius: var(--r-pill, 999px);
     background: rgba(10, 10, 10, 0.88);
     color: #fff;
     font-size: 0.75rem;
@@ -379,7 +387,7 @@
     width: min(420px, 100%);
     max-height: calc(100dvh - 32px);
     overflow-y: auto;
-    border-radius: 16px;
+    border-radius: var(--r-md, 24px);
     background: #fff;
     font-family: var(--sans, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif);
     transform: translateY(16px) scale(0.97);
@@ -461,7 +469,7 @@
     min-height: 44px;
     padding: 8px 16px;
     border: 2px solid var(--rule, #d9dccf);
-    border-radius: 10px;
+    border-radius: var(--r-pill, 999px);
     background: #fff;
     color: var(--text, #262626);
     font-size: 0.9375rem;
@@ -498,7 +506,7 @@
     align-items: center;
     overflow: hidden;
     border: 1px solid var(--rule, #d9dccf);
-    border-radius: 10px;
+    border-radius: var(--r-pill, 999px);
 }
 
 .qa-qty-btn {
@@ -556,7 +564,7 @@
     max-width: min(380px, calc(100vw - 32px));
     padding: 14px 18px;
     border-left: 4px solid var(--gold, #eab308);
-    border-radius: 10px;
+    border-radius: var(--r-sm, 16px);
     background: #111;
     color: #fff;
     font-family: var(--sans, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif);
@@ -595,7 +603,7 @@
     position: fixed;
     z-index: 9999;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: var(--r-xs, 10px);
     pointer-events: none;
     transition: transform 800ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), opacity 800ms ease;
 }
