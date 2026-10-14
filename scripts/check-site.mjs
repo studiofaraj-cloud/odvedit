@@ -40,7 +40,8 @@ for (const page of pages) {
         files.push({ page, lang, path, file: join(PUBLIC, path.endsWith('/') ? `${path}index.html` : path) });
     }
 }
-files.push({ page: { slug: 'checkout.html', client: true, handWritten: true }, lang: 'it', path: '/checkout.html', file: join(PUBLIC, 'checkout.html') });
+// The checkout keeps its hand-written markup (its header, import map and ?v= come from the build)
+files.push({ page: { slug: 'checkout.html', client: true }, lang: 'it', path: '/checkout.html', file: join(PUBLIC, 'checkout.html') });
 
 // Pages still hand-written: listed so nothing is forgotten, not checked
 const ADMIN = /^(dashboard|login)/;
@@ -53,8 +54,7 @@ const where = (f) => relative(PUBLIC, f.file).split(sep).join('/');
 // ---------- 1. HTML validity ----------
 
 const validator = new HtmlValidate(new FileSystemConfigLoader());
-// The checkout's markup is validated once its restyle (css/checkout.css) has taken its inline styles out
-for (const f of files.filter(f => !f.page.handWritten)) {
+for (const f of files) {
     const report = await validator.validateString(html.get(f.file), f.file);
     for (const result of report.results) {
         for (const m of result.messages) error(`${where(f)}:${m.line}`, `${m.message} [${m.ruleId}]`);
@@ -113,7 +113,6 @@ const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/
 for (const f of files) {
     const source = html.get(f.file);
     const at = where(f);
-    if (f.page.handWritten) continue;
     if (/<style[\s>]/.test(source)) error(at, '<style> block (styles belong in css/)');
     if (/<meta name="keywords"/.test(source)) error(at, 'meta keywords');
 

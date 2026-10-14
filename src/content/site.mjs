@@ -865,10 +865,10 @@ export default {
         fr: 'Panier',
     },
     chk_shipping_payment: {
-        it: 'Spedizione & Pagamento',
-        en: 'Shipping & Payment',
-        de: 'Versand & Zahlung',
-        fr: 'Livraison & Paiement',
+        it: 'Spedizione e pagamento',
+        en: 'Shipping and payment',
+        de: 'Versand und Zahlung',
+        fr: 'Livraison et paiement',
     },
     chk_confirm: {
         it: 'Conferma',
@@ -1051,10 +1051,10 @@ export default {
         fr: '<strong>Important :</strong> Indiquez le numéro de commande dans le motif du virement. Votre commande sera traitée dès réception du paiement (1 à 3 jours ouvrables).',
     },
     chk_terms: {
-        it: 'Accetto i <a href="termini-e-condizioniodv.html" target="_blank" style="color: #eab308; text-decoration: none; font-weight: 600;">Termini e Condizioni</a> e la <a href="cookie-e-privacy-policy.html" target="_blank" style="color: #eab308; text-decoration: none; font-weight: 600;">Privacy Policy</a> *',
-        en: 'I accept the <a href="termini-e-condizioniodv.html" target="_blank" style="color: #eab308; text-decoration: none; font-weight: 600;">Terms and Conditions</a> and the <a href="cookie-e-privacy-policy.html" target="_blank" style="color: #eab308; text-decoration: none; font-weight: 600;">Privacy Policy</a> *',
-        de: 'Ich akzeptiere die <a href="termini-e-condizioniodv.html" target="_blank" style="color: #eab308; text-decoration: none; font-weight: 600;">Allgemeinen Geschäftsbedingungen</a> und die <a href="cookie-e-privacy-policy.html" target="_blank" style="color: #eab308; text-decoration: none; font-weight: 600;">Datenschutzrichtlinie</a> *',
-        fr: 'J\'accepte les <a href="termini-e-condizioniodv.html" target="_blank" style="color: #eab308; text-decoration: none; font-weight: 600;">Termes et Conditions</a> et la <a href="cookie-e-privacy-policy.html" target="_blank" style="color: #eab308; text-decoration: none; font-weight: 600;">Politique de Confidentialité</a> *',
+        it: 'Accetto i <a href="/termini-e-condizioniodv.html" target="_blank">Termini e Condizioni</a> e la <a href="/cookie-e-privacy-policy.html" target="_blank">Privacy Policy</a> *',
+        en: 'I accept the <a href="/termini-e-condizioniodv.html" target="_blank">Terms and Conditions</a> and the <a href="/cookie-e-privacy-policy.html" target="_blank">Privacy Policy</a> *',
+        de: 'Ich akzeptiere die <a href="/termini-e-condizioniodv.html" target="_blank">Allgemeinen Geschäftsbedingungen</a> und die <a href="/cookie-e-privacy-policy.html" target="_blank">Datenschutzrichtlinie</a> *',
+        fr: 'J\'accepte les <a href="/termini-e-condizioniodv.html" target="_blank">Termes et Conditions</a> et la <a href="/cookie-e-privacy-policy.html" target="_blank">Politique de Confidentialité</a> *',
     },
     chk_marketing: {
         it: 'Desidero ricevere comunicazioni promozionali e newsletter.',

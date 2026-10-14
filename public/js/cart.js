@@ -13,9 +13,9 @@ const t = (key, fallback) => (typeof window.translate === 'function' ? window.tr
 
 // Prices in the page language ("15,99 €", "€15.99"); sizes are stored in Italian, shown translated
 const LOCALES = { it: 'it-IT', en: 'en-GB', de: 'de-DE', fr: 'fr-FR' };
-const money = (amount) => new Intl.NumberFormat(LOCALES[document.documentElement.lang] || 'it-IT', { style: 'currency', currency: 'EUR' }).format(amount);
-const sizeLabel = (size) => t(`size.${size}`, size);
-const nameLabel = (name) => t(`cartName.${name}`, name);
+export const money = (amount) => new Intl.NumberFormat(LOCALES[document.documentElement.lang] || 'it-IT', { style: 'currency', currency: 'EUR' }).format(amount);
+export const sizeLabel = (size) => t(`size.${size}`, size);
+export const nameLabel = (name) => t(`cartName.${name}`, name);
 
 export class ShoppingCart {
     constructor() {

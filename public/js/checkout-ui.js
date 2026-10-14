@@ -3,6 +3,7 @@
 
 import { isCheckoutReady } from './checkout.js';
 import { secureStorage } from './encryption-utils.js';
+import { money, nameLabel, sizeLabel } from './cart.js';
 import { escapeHtml, sanitizeInput, addCSRFTokenToForm } from './security-utils.js';
 import paymentService from './payment-service.js';
 import { getConnectionState, checkFirebaseHealth } from './firebase-config.js';
@@ -138,25 +139,25 @@ export class CheckoutUI {
     hideManualCardInputs() {
         const manualInputs = document.getElementById('manual-card-inputs');
         if (manualInputs) {
-            manualInputs.style.display = 'none';
+            manualInputs.hidden = true;
         }
 
         const cardElementWrapper = document.getElementById('card-element-wrapper');
         if (cardElementWrapper) {
-            cardElementWrapper.style.display = 'block';
+            cardElementWrapper.hidden = false;
         }
     }
 
     showFallbackCardInputs() {
         const manualInputs = document.getElementById('manual-card-inputs');
         if (manualInputs) {
-            manualInputs.style.display = 'block';
+            manualInputs.hidden = false;
             this.setupCardFormatting();
         }
 
         const cardElementWrapper = document.getElementById('card-element-wrapper');
         if (cardElementWrapper) {
-            cardElementWrapper.style.display = 'none';
+            cardElementWrapper.hidden = true;
         }
     }
 
@@ -275,10 +276,10 @@ export class CheckoutUI {
 
         if (this.cart.length === 0) {
             orderItemsContainer.innerHTML = `
-                <div style="text-align: center; padding: 40px; color: #6b7280;">
-                    <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 16px;"></i>
+                <div class="order-empty">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
                     <p>${t('chk_cart_empty', 'Il carrello è vuoto')}</p>
-                    <a href="shop.html" style="color: #eab308; text-decoration: none;">${t('chk_go_shop', 'Vai al Shop')}</a>
+                    <a href="/shop.html">${t('chk_go_shop', 'Vai al Shop')}</a>
                 </div>
             `;
             return;
@@ -287,18 +288,16 @@ export class CheckoutUI {
         orderItemsContainer.innerHTML = this.cart.map(item => `
             <div class="order-item">
                 <div class="item-image">
-                    <img src="${escapeHtml(item.image || '/api/placeholder/60/80')}" 
-                         alt="${escapeHtml(item.name)}" 
-                         style="width: 40px; height: 60px; object-fit: cover; border-radius: 4px;"
+                    <img src="${escapeHtml(item.image || '/assets/odv-bott.jpg')}" alt=""
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
-                    <i class="fas fa-wine-bottle" style="color: #eab308; font-size: 24px; display: none;"></i>
+                    <i class="fas fa-wine-bottle" aria-hidden="true"></i>
                 </div>
                 <div class="item-details">
-                    <div class="item-name">${escapeHtml(item.name)}</div>
-                    <div class="item-size">${escapeHtml(item.size)}</div>
+                    <div class="item-name">${escapeHtml(nameLabel(item.name))}</div>
+                    <div class="item-size">${escapeHtml(sizeLabel(item.size))}</div>
                     <div class="item-quantity">${t('chk_qty', 'Quantità')}: ${escapeHtml(item.quantity.toString())}</div>
                 </div>
-                <div class="item-price">€${escapeHtml((item.price * item.quantity).toFixed(2))}</div>
+                <div class="item-price">${money(item.price * item.quantity)}</div>
             </div>
         `).join('');
 
@@ -311,10 +310,10 @@ export class CheckoutUI {
         const total = subtotal + shipping;
 
         const t = (key, fallback) => (typeof window.translate === 'function') ? window.translate(key, fallback) : fallback;
-        document.getElementById('subtotal').textContent = `€${subtotal.toFixed(2)}`;
-        document.getElementById('shipping').textContent = shipping === 0 ? t('chk_shipping_free', 'Gratuita') : `€${shipping.toFixed(2)}`;
+        document.getElementById('subtotal').textContent = money(subtotal);
+        document.getElementById('shipping').textContent = shipping === 0 ? t('chk_shipping_free', 'Gratuita') : money(shipping);
         document.getElementById('tax').textContent = t('chk_tax_included', 'Inclusa');
-        document.getElementById('finalTotal').textContent = `€${total.toFixed(2)}`;
+        document.getElementById('finalTotal').textContent = money(total);
     }
 
     bindEvents() {
@@ -333,8 +332,9 @@ export class CheckoutUI {
             customCountryInput.addEventListener('change', () => this.applyTypedCountry());
         }
 
-        document.querySelectorAll('.payment-method').forEach(method => {
-            method.addEventListener('click', this.handlePaymentMethodChange.bind(this));
+        // Each option is a label around a native radio: mouse, touch and arrow keys all end in "change"
+        document.querySelectorAll('.payment-method input[type="radio"]').forEach(input => {
+            input.addEventListener('change', () => this.handlePaymentMethodChange({ currentTarget: input.closest('.payment-method') }));
         });
 
         const checkoutForm = document.getElementById('checkout-form');
@@ -387,17 +387,17 @@ export class CheckoutUI {
 
         // Show/hide appropriate payment form sections
         if (method === 'card') {
-            cardForm.style.display = 'block';
-            bankTransferInfo.style.display = 'none';
+            cardForm.hidden = false;
+            bankTransferInfo.hidden = true;
             // Hide card input fields for Stripe Checkout
             this.toggleCardFieldsForPaymentMethod(method);
         } else if (method === 'bank') {
-            cardForm.style.display = 'none';
-            bankTransferInfo.style.display = 'block';
+            cardForm.hidden = true;
+            bankTransferInfo.hidden = false;
         } else {
             // For PayPal, Apple Pay, Google Pay - hide all form sections
-            cardForm.style.display = 'none';
-            bankTransferInfo.style.display = 'none';
+            cardForm.hidden = true;
+            bankTransferInfo.hidden = true;
 
             // Show placeholder message for unimplemented methods
             if (method === 'paypal' || method === 'apple' || method === 'google') {
@@ -426,14 +426,14 @@ export class CheckoutUI {
         
         if (paymentMethod === 'card' || paymentMethod === 'debit') {
             // Hide card inputs, show Stripe Checkout info
-            if (cardElementWrapper) cardElementWrapper.style.display = 'none';
-            if (manualCardInputs) manualCardInputs.style.display = 'none';
-            if (cardInfoMessage) cardInfoMessage.style.display = 'block';
+            if (cardElementWrapper) cardElementWrapper.hidden = true;
+            if (manualCardInputs) manualCardInputs.hidden = true;
+            if (cardInfoMessage) cardInfoMessage.hidden = false;
         } else {
             // Show card inputs for other methods (if needed)
-            if (cardElementWrapper) cardElementWrapper.style.display = 'block';
-            if (manualCardInputs) manualCardInputs.style.display = 'block';
-            if (cardInfoMessage) cardInfoMessage.style.display = 'none';
+            if (cardElementWrapper) cardElementWrapper.hidden = false;
+            if (manualCardInputs) manualCardInputs.hidden = false;
+            if (cardInfoMessage) cardInfoMessage.hidden = true;
         }
     }
 
@@ -483,10 +483,10 @@ export class CheckoutUI {
         const customCountryInput = document.getElementById('customCountry');
         
         if (countryValue === 'OTHER') {
-            customCountryGroup.style.display = 'block';
+            customCountryGroup.hidden = false;
             customCountryInput.setAttribute('required', 'required');
         } else {
-            customCountryGroup.style.display = 'none';
+            customCountryGroup.hidden = true;
             customCountryInput.removeAttribute('required');
             customCountryInput.value = '';
         }
@@ -862,13 +862,12 @@ export class CheckoutUI {
         const form = document.getElementById('checkout-form');
         const loadingOverlay = document.createElement('div');
         loadingOverlay.id = 'checkoutLoadingOverlay';
+        loadingOverlay.className = 'checkout-loading';
         loadingOverlay.innerHTML = `
-            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255, 255, 255, 0.9); display: flex; align-items: center; justify-content: center; z-index: 100; border-radius: 20px; backdrop-filter: blur(2px);">
-                <div style="text-align: center;">
-                    <div class="loading-spinner" style="width: 40px; height: 40px; border: 4px solid #e5e7eb; border-top: 4px solid #eab308; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 16px;"></div>
-                    <div style="color: #6b7280; font-weight: 600;">${t('chk_loading_msg', 'Elaborazione ordine in corso...')}</div>
-                    <div style="color: #9ca3af; font-size: 14px; margin-top: 8px;">${t('chk_no_refresh', 'Non aggiornare la pagina')}</div>
-                </div>
+            <div>
+                <div class="loading-spinner"></div>
+                <strong>${t('chk_loading_msg', 'Elaborazione ordine in corso...')}</strong>
+                <small>${t('chk_no_refresh', 'Non aggiornare la pagina')}</small>
             </div>
         `;
         form.style.position = 'relative';
@@ -904,7 +903,6 @@ export class CheckoutUI {
         let errorTitle = t('chk_err_title', 'Errore Elaborazione Ordine');
         let errorMessage = error.message || 'Si è verificato un errore imprevisto. Riprova.';
         let errorIcon = 'fas fa-exclamation-triangle';
-        let errorColor = '#ef4444';
         let errorDetails = '';
         let showRetry = false;
         let contactSupport = true;
@@ -952,25 +950,21 @@ export class CheckoutUI {
         const errorDiv = document.createElement('div');
         errorDiv.className = 'order-error';
         errorDiv.innerHTML = `
-            <div style="background: linear-gradient(135deg, #fef2f2, #fee2e2); border: 2px solid #fecaca; border-left: 6px solid ${errorColor}; border-radius: 12px; padding: 20px; margin: 20px 0; color: #991b1b; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15); animation: slideInFromLeft 0.5s ease-out;">
-                <div style="display: flex; align-items: flex-start; gap: 16px;">
-                    <i class="${errorIcon}" style="font-size: 24px; color: ${errorColor}; margin-top: 4px; flex-shrink: 0;"></i>
-                    <div style="flex: 1;">
-                        <div style="font-weight: 700; font-size: 16px; margin-bottom: 8px; color: #7c2d12;">${errorTitle}</div>
-                        <p style="margin: 0 0 8px 0; line-height: 1.5; color: #7c2d12; font-weight: 600;">${errorMessage}</p>
-                        ${errorDetails ? `<p style="margin: 0 0 12px 0; line-height: 1.5; color: #92400e; font-size: 14px;">${errorDetails}</p>` : ''}
-                        ${showRetry ? `<button id="retryOrderBtn" style="background: #eab308; color: #000; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 8px; font-size: 14px; transition: all 0.3s ease;"><i class="fas fa-redo"></i> ${t('chk_retry_btn', 'Riprova Ora')}</button>` : ''}
-                        ${debugInfo ? `<details style="margin-top: 12px; background: #fff7ed; border: 1px dashed #f59e0b; padding: 10px; border-radius: 8px; color: #92400e;">
-                            <summary style="cursor: pointer; font-weight: 600;">Debug info</summary>
-                            <div style="margin-top: 8px; font-size: 12px; line-height: 1.4;">
-                                <div><strong>name:</strong> ${debugInfo.name}</div>
-                                <div><strong>code:</strong> ${debugInfo.code}</div>
-                                <div><strong>message:</strong> ${debugInfo.message}</div>
-                                <div><strong>stack:</strong> <pre style="white-space: pre-wrap; margin: 6px 0 0;">${debugInfo.stack}</pre></div>
-                            </div>
-                        </details>` : ''}
-                        ${contactSupport ? `<div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #fecaca; font-size: 14px; color: #92400e;"><p style="margin: 0 0 8px 0; font-weight: 600;"><i class="fas fa-life-ring"></i> ${t('chk_support_title', 'Hai bisogno di assistenza?')}</p><p style="margin: 0;">📧 Email: <a href="mailto:info@oliodivaleria.it" style="color: #b45309; text-decoration: underline; font-weight: 600;">info@oliodivaleria.it</a></p></div>` : ''}
-                    </div>
+            <div class="order-error__box" role="alert">
+                <i class="${errorIcon}" aria-hidden="true"></i>
+                <div>
+                    <p class="order-error__title">${errorTitle}</p>
+                    <p>${escapeHtml(errorMessage)}</p>
+                    ${errorDetails ? `<p class="order-error__details">${errorDetails}</p>` : ''}
+                    ${showRetry ? `<button id="retryOrderBtn" class="order-error__retry" type="button"><i class="fas fa-redo"></i> ${t('chk_retry_btn', 'Riprova Ora')}</button>` : ''}
+                    ${debugInfo ? `<details class="order-error__debug">
+                        <summary>Debug info</summary>
+                        <div><strong>name:</strong> ${escapeHtml(debugInfo.name)}</div>
+                        <div><strong>code:</strong> ${escapeHtml(String(debugInfo.code))}</div>
+                        <div><strong>message:</strong> ${escapeHtml(debugInfo.message)}</div>
+                        <div><strong>stack:</strong> <pre>${escapeHtml(debugInfo.stack)}</pre></div>
+                    </details>` : ''}
+                    ${contactSupport ? `<div class="order-error__support"><p><i class="fas fa-life-ring" aria-hidden="true"></i> ${t('chk_support_title', 'Hai bisogno di assistenza?')}</p><p>📧 Email: <a href="mailto:info@oliodivaleria.it">info@oliodivaleria.it</a></p></div>` : ''}
                 </div>
             </div>
         `;
@@ -1003,7 +997,7 @@ export class CheckoutUI {
         errorDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
         
         setTimeout(() => {
-            errorDiv.style.animation = 'fadeOut 0.5s ease-out';
+            errorDiv.classList.add('is-leaving');
             setTimeout(() => errorDiv.remove(), 500);
         }, 20000);
     }

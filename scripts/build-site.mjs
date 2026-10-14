@@ -205,16 +205,21 @@ function renderPage(page, lang) {
 
 // ---------- Checkout (hand-written page, generated header) ----------
 
-function refreshCheckoutHeader() {
+// The checkout keeps its own markup; the build gives it the current header, the import map and the
+// current ?v= of every local stylesheet and script it loads
+function refreshCheckout() {
     const path = root('public/checkout.html');
-    let html = readFileSync(path, 'utf8');
+    let html = readFileSync(path, 'utf8').replace(/^﻿/, '');
     const eol = html.includes('\r\n') ? '\r\n' : '\n';
     const header = renderSiteHeader('it', DICT.it, { variant: 'checkout' }).replace(/\n/g, eol);
     const marked = /<!-- site-header:start[\s\S]*?<!-- site-header:end -->/;
+    const map = /    <script type="importmap">[^<]*<\/script>/;
     if (!marked.test(html)) throw new Error('checkout.html: no site-header markers');
+    if (!map.test(html)) throw new Error('checkout.html: no import map');
     html = html.replace(marked, () => header)
-        .replace(/(href="\/css\/site-header\.css)\?v=[^"]*"/, `href="${asset('css/site-header.css')}"`)
-        .replace(/(src="\/js\/site-header\.js)\?v=[^"]*"/, `src="${asset('js/site-header.js')}"`);
+        .replace(map, () => IMPORT_MAP)
+        .replace(/(href|src)="\/((?:css|js)\/[\w.-]+\.(?:css|js))(?:\?v=[^"]*)?"/g, (match, attr, file) => `${attr}="${asset(file)}"`)
+        .replace(/from '\/js\/checkout-ui\.js(?:\?v=[^']*)?'/, `from '${asset('js/checkout-ui.js')}'`);
     writeFileSync(path, html);
 }
 
@@ -231,5 +236,5 @@ for (const page of PAGES) {
         count++;
     }
 }
-refreshCheckoutHeader();
-console.log(`${count} pages written, checkout header refreshed`);
+refreshCheckout();
+console.log(`${count} pages written, checkout refreshed`);
