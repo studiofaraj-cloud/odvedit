@@ -14,6 +14,7 @@ import { assetVersion } from './lib/template.mjs';
 
 const root = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 
+// Only the pages not rebuilt from src/pages yet: scripts/build-site.mjs writes the others, header included
 const PAGES = {
     'chisiamo.html': 'chisiamo',
     'aziendaagr.html': 'azienda',
@@ -22,11 +23,7 @@ const PAGES = {
     'dovesiamo.html': 'where',
     'contatti.html': 'contact',
     'faq.html': null,
-    'shop.html': 'shop',
-    ...Object.fromEntries([
-        'confezione-regalo', 'grandolio', 'king-quadra', 'king-rotonda', 'latta', 'lattina',
-        'marasca', 'olea', 'spallata', 'spray', 'testa-di-moro-f', 'testa-di-moro-m'
-    ].map(name => [`prodotto-${name}.html`, 'product']))
+    'prodotto-confezione-regalo.html': 'product'
 };
 
 const VERSION = assetVersion(['css/site-header.css', 'css/site-footer.css', 'js/site-header.js']);

@@ -307,5 +307,49 @@
         "height": 300
       }
     ]
+  },
+  "photos/bottles-row": {
+    "source": "/assets/bottle-2.jpg",
+    "width": 1600,
+    "height": 1200,
+    "files": [
+      {
+        "src": "/assets/img/photos/bottles-row-640.webp",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "src": "/assets/img/photos/bottles-row-1024.webp",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "src": "/assets/img/photos/bottles-row-1600.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  "photos/teste-di-moro": {
+    "source": "/assets/bottle-1.jpg",
+    "width": 1600,
+    "height": 1066,
+    "files": [
+      {
+        "src": "/assets/img/photos/teste-di-moro-560.webp",
+        "width": 560,
+        "height": 373
+      },
+      {
+        "src": "/assets/img/photos/teste-di-moro-960.webp",
+        "width": 960,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/photos/teste-di-moro-1400.webp",
+        "width": 1400,
+        "height": 933
+      }
+    ]
   }
 }

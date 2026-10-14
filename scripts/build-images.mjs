@@ -13,14 +13,18 @@ import { PRODUCTS } from '../src/content/products.mjs';
 const root = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 const MANIFEST = 'src/content/images.json';
 
-// name -> [original in public/, widths]
+// name -> [original in public/, widths, WebP quality (default 80; photos under a dark hero overlay need less)]
 const IMAGES = {
     // Product photos: cards (360/720) and the product page (480/960)
-    ...Object.fromEntries(PRODUCTS.map(p => [`products/${p.slug}`, [p.image.slice(1), [360, 480, 720, 960]]]))
+    ...Object.fromEntries(PRODUCTS.map(p => [`products/${p.slug}`, [p.image.slice(1), [360, 480, 720, 960]]])),
+
+    // Page heroes (full width) and featured photos
+    'photos/bottles-row': ['assets/bottle-2.jpg', [640, 1024, 1600], 70],
+    'photos/teste-di-moro': ['assets/bottle-1.jpg', [560, 960, 1400]]
 };
 
 const manifest = {};
-for (const [name, [source, widths]] of Object.entries(IMAGES)) {
+for (const [name, [source, widths, quality = 80]] of Object.entries(IMAGES)) {
     const input = root(`public/${source}`);
     const meta = await sharp(input).metadata();
     const sizes = [...new Set(widths.map(w => Math.min(w, meta.width)))].sort((a, b) => a - b);
@@ -31,7 +35,7 @@ for (const [name, [source, widths]] of Object.entries(IMAGES)) {
         const height = Math.round(width * meta.height / meta.width);
         if (!existsSync(output) || statSync(output).mtimeMs < statSync(input).mtimeMs) {
             mkdirSync(dirname(output), { recursive: true });
-            await sharp(input).resize({ width }).webp({ quality: 80 }).toFile(output);
+            await sharp(input).resize({ width }).webp({ quality }).toFile(output);
         }
         manifest[name].files.push({ src: `/${file}`, width, height });
     }

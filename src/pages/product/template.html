@@ -1,0 +1,94 @@
+<!-- Product page body, one page per product of src/content/products.mjs (text in text.mjs, data in page.mjs).
+     The class names product-hero-image, product-page-sizes, size-option, product-page-price and
+     product-page-add-to-cart are the hooks js/cart.js and js/product.js look for. -->
+        <nav class="ui-wrap ui-crumbs ui-crumbs--light" aria-label="{{attr:nav.breadcrumb}}">
+            <ol>
+                <li><a href="/">{{nav.home}}</a></li>
+                <li><a href="/shop.html">{{nav.shop}}</a></li>
+                <li aria-current="page">{{=name}}</li>
+            </ol>
+        </nav>
+
+        <section class="ui-wrap pp-hero" aria-labelledby="product-title">
+            <div class="pp-hero__photo product-hero-image">
+                {{=photo}}
+{{=badge}}
+            </div>
+
+            <div class="pp-hero__info">
+                <p class="pp-hero__tagline">{{=tagline}}</p>
+                <h1 class="pp-hero__name" id="product-title">{{=name}}</h1>
+                <p class="pp-hero__intro">{{=intro}}</p>
+
+                <ul class="ui-chips">
+                    <li><i class="fas fa-leaf" aria-hidden="true"></i> {{productPage.badges.organic}}</li>
+                    <li><i class="fas fa-seedling" aria-hidden="true"></i> {{productPage.badges.vegan}}</li>
+                    <li><i class="fas fa-hand-holding-heart" aria-hidden="true"></i> {{productPage.badges.handPicked}}</li>
+                    <li><i class="fas fa-award" aria-hidden="true"></i> {{productPage.badges.since}}</li>
+                </ul>
+
+                <fieldset class="pp-sizes product-page-sizes">
+                    <legend>{{productPage.sizes}}</legend>
+{{=sizeOptions}}
+                </fieldset>
+
+                <p class="pp-price product-page-price" aria-live="polite">
+                    <span class="current-price">{{=price}}</span>
+                    <s class="old-price"{{=wasHidden}}><span class="ui-sr">{{price.was}} </span><span class="old-price__value">{{=was}}</span></s>
+                    <span class="pp-price__vat">{{productPage.vat}}</span>
+                </p>
+
+                <button class="ui-btn ui-btn--gold ui-btn--lg pp-add product-page-add-to-cart" type="button" data-product="{{=cartName}}">
+                    <i class="fas fa-cart-plus" aria-hidden="true"></i> {{productPage.add}}
+                </button>
+
+                <p class="pp-hero__ship"><i class="fas fa-truck" aria-hidden="true"></i> {{=shipItaly}}</p>
+            </div>
+        </section>
+
+        <section class="ui-section" aria-labelledby="details-title">
+            <div class="ui-wrap pp-more">
+                <div data-animate="rise">
+                    <h2 class="ui-subtitle" id="details-title">{{productPage.details.title}}</h2>
+                    <dl class="pp-specs">
+                        <div><dt>{{productPage.details.oil}}</dt><dd>{{productPage.details.oilValue}}</dd></div>
+                        <div><dt>{{productPage.details.sizes}}</dt><dd>{{=sizeList}}</dd></div>
+                        <div><dt>{{productPage.details.pack}}</dt><dd>{{=pack}}</dd></div>
+                        <div><dt>{{productPage.details.origin}}</dt><dd>{{productPage.details.originValue}}</dd></div>
+                        <div><dt>{{productPage.details.certs}}</dt><dd>{{productPage.details.certsValue}}</dd></div>
+                        <div><dt>{{productPage.details.maker}}</dt><dd>{{productPage.details.makerValue}}</dd></div>
+                    </dl>
+                </div>
+                <aside class="ui-card pp-ship" data-animate="rise" aria-labelledby="ship-title">
+                    <h2 class="ui-subtitle" id="ship-title"><i class="fas fa-truck ui-card__icon" aria-hidden="true"></i>{{productPage.shipping.title}}</h2>
+                    <ul>
+                        <li>{{=shipItaly}}</li>
+                        <li>{{=shipEurope}}</li>
+                        <li>{{=shipWorld}}</li>
+                    </ul>
+                    <p class="ui-small">{{productPage.shipping.perOrder}} {{productPage.shipping.payment}}</p>
+                    <p><a class="ui-link" href="/#spedizioni">{{productPage.shipping.more}}</a></p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--leaf" aria-labelledby="faq-title">
+            <div class="ui-wrap ui-faq">
+                <h2 class="ui-title" id="faq-title" data-animate="rise">{{productPage.faqTitle}}</h2>
+                <div class="ui-faq__list" data-animate="stagger">
+{{=faqItems}}
+                </div>
+            </div>
+        </section>
+
+        <section class="ui-section" aria-labelledby="related-title">
+            <div class="ui-wrap">
+                <div class="ui-head" data-animate="rise">
+                    <h2 class="ui-title" id="related-title">{{productPage.related}}</h2>
+                </div>
+                <ul class="ui-shelf" data-animate="stagger">
+{{=related}}
+                </ul>
+                <p class="ui-after"><a class="ui-btn ui-btn--dark" href="/shop.html">{{productPage.all}}</a></p>
+            </div>
+        </section>

@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Shop page (src/pages/shop): category jump links, the ceramics section
+   beside its photo, the gift box panel. Cards and sections are in
+   css/site.css.
+   ========================================================================== */
+
+.shop-jump {
+    padding-top: clamp(28px, 4vw, 40px);
+}
+
+.shop-jump small {
+    min-width: 22px;
+    padding: 1px 7px;
+    border-radius: var(--r-pill);
+    background: var(--leaf);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--gold-ink);
+}
+
+/* Section headings land below the sticky header when a jump link is used */
+.shop-group {
+    scroll-margin-top: calc(var(--sh-bar-h, 76px) + 8px);
+}
+
+/* Ceramics: the two Teste di Moro beside their photo */
+.shop-ceramics {
+    display: grid;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+}
+
+.shop-ceramics__photo img {
+    aspect-ratio: 4 / 5;
+}
+
+.shop-ceramics__shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Gift box: a small studio photo, kept at its own size */
+.shop-giftbox__photo {
+    justify-self: center;
+    max-width: 300px;
+    overflow: hidden;
+}
+
+.shop-giftbox__photo img {
+    aspect-ratio: 1;
+}
+
+.shop-giftbox .ui-split__text p {
+    font-size: 1.125rem;
+}
+
+@media (min-width: 960px) {
+    .shop-ceramics {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    /* Two cards beside the photo, not four */
+    .shop-ceramics__shelf {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .shop-giftbox {
+        grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    }
+}

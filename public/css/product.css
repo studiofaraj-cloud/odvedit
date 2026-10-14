@@ -1,0 +1,290 @@
+/* ==========================================================================
+   Product pages (src/pages/product): the product beside its photo, sizes
+   and price, then details, shipping, FAQ and suggestions. Shared parts
+   (cards, FAQ, buttons) are in css/site.css.
+   ========================================================================== */
+
+.pp-hero {
+    display: grid;
+    gap: clamp(28px, 5vw, 72px);
+    align-items: start;
+    padding-block: 12px clamp(48px, 7vw, 88px);
+}
+
+/* Product shots are on a black studio background */
+.pp-hero__photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-leaf);
+    background: var(--black);
+}
+
+.pp-hero__photo img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    animation: ui-settle 1200ms var(--ease-out) both;
+}
+
+.pp-hero__info > * {
+    animation: ui-rise 700ms var(--ease-out) both;
+}
+
+.pp-hero__info > :nth-child(2) { animation-delay: 60ms; }
+.pp-hero__info > :nth-child(3) { animation-delay: 120ms; }
+.pp-hero__info > :nth-child(4) { animation-delay: 180ms; }
+.pp-hero__info > :nth-child(n + 5) { animation-delay: 240ms; }
+
+.pp-hero__tagline {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+}
+
+.pp-hero__name {
+    margin-top: 6px;
+    font-size: clamp(2.25rem, 4vw + 0.5rem, 3.25rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+    color: var(--black);
+    overflow-wrap: anywhere;
+}
+
+.pp-hero__intro {
+    margin-top: 16px;
+    max-width: 34em;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.pp-hero__info .ui-chips {
+    margin-top: 22px;
+}
+
+/* ---------- Sizes: radio buttons drawn as pills ---------- */
+
+.pp-sizes {
+    margin-top: 28px;
+    border: 0;
+}
+
+.pp-sizes legend {
+    margin-bottom: 10px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.pp-sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pp-size {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 108px;
+    min-height: 56px;
+    padding: 8px 20px;
+    border: 2px solid var(--rule);
+    border-radius: var(--r-pill);
+    background: var(--paper);
+    cursor: pointer;
+    transition: border-color 150ms ease, background 150ms ease;
+}
+
+.pp-size input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.pp-size:hover {
+    border-color: var(--black);
+}
+
+.pp-size.selected {
+    border-color: var(--gold);
+    background: #fefce8;
+}
+
+.pp-size:has(input:focus-visible) {
+    outline: 2px solid var(--gold-ink);
+    outline-offset: 3px;
+}
+
+.pp-size__label {
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--black);
+}
+
+.pp-size__price {
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+
+/* ---------- Price and add to cart ---------- */
+
+.pp-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    margin-top: 24px;
+}
+
+.pp-price .current-price {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--black);
+}
+
+.pp-price .old-price {
+    font-size: 1.125rem;
+    color: var(--muted);
+}
+
+.pp-price__vat {
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+.pp-price.is-updated .current-price {
+    animation: pp-price 450ms var(--ease-out);
+}
+
+@keyframes pp-price {
+    from { opacity: 0.35; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+
+.pp-add {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.pp-add.is-added {
+    background: #16a34a;
+    color: #fff;
+}
+
+.pp-hero__ship {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    font-size: 0.9375rem;
+    color: var(--muted);
+}
+
+.pp-hero__ship i {
+    color: var(--gold-ink);
+}
+
+/* ---------- Details and shipping ---------- */
+
+.pp-more {
+    display: grid;
+    gap: 32px clamp(32px, 5vw, 64px);
+    align-items: start;
+}
+
+.pp-specs > div {
+    display: grid;
+    gap: 2px 24px;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--rule);
+}
+
+.pp-specs > div:first-child {
+    border-top: 1px solid var(--rule);
+}
+
+.pp-specs dt {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.pp-specs dd {
+    margin: 0;
+    color: var(--black);
+}
+
+.pp-ship ul {
+    margin-block: 4px 16px;
+    list-style: none;
+}
+
+.pp-ship li {
+    position: relative;
+    padding: 8px 0 8px 22px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--black);
+}
+
+.pp-ship li::before {
+    content: '';
+    position: absolute;
+    top: 17px;
+    left: 2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
+.pp-ship .ui-small {
+    margin-bottom: 14px;
+}
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 560px) {
+    .pp-specs > div {
+        grid-template-columns: 11rem minmax(0, 1fr);
+    }
+
+    .pp-add {
+        width: auto;
+        min-width: 300px;
+    }
+}
+
+@media (min-width: 960px) {
+    .pp-hero {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    }
+
+    .pp-hero__info {
+        position: sticky;
+        top: calc(var(--sh-bar-h, 76px) + 32px);
+        padding-top: 12px;
+    }
+
+    .pp-more {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pp-hero__photo img,
+    .pp-hero__info > *,
+    .pp-price.is-updated .current-price {
+        animation: none;
+    }
+}

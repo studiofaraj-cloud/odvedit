@@ -19,6 +19,28 @@ export default {
         },
     },
 
+    // Breadcrumbs
+    nav: {
+        breadcrumb: {
+            it: 'Percorso',
+            en: 'Breadcrumb',
+            de: 'Navigationspfad',
+            fr: 'Fil d\'Ariane',
+        },
+        home: {
+            it: 'Home',
+            en: 'Home',
+            de: 'Startseite',
+            fr: 'Accueil',
+        },
+        shop: {
+            it: 'Shop',
+            en: 'Shop',
+            de: 'Shop',
+            fr: 'Boutique',
+        },
+    },
+
     // Product cards (scripts/lib/product-card.mjs)
     product: {
         alt: {

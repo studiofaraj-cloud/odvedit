@@ -435,6 +435,28 @@ button {
     color: rgba(255, 255, 255, 0.72);
 }
 
+/* On a white page (product pages) */
+.ui-crumbs--light ol {
+    margin-block: 20px 12px;
+    color: var(--muted);
+}
+
+.ui-crumbs--light a {
+    color: var(--black);
+}
+
+.ui-crumbs--light a:hover {
+    color: var(--gold-ink);
+}
+
+.ui-crumbs--light li + li::before {
+    color: var(--gold-ink);
+}
+
+.ui-crumbs--light [aria-current] {
+    color: var(--muted);
+}
+
 /* ---------- Certifications ----------
    The four official marks in their own colours, on one shared baseline and divided
    by hairlines: heading beside them on wide screens, above them on tablets,
@@ -937,6 +959,70 @@ a.ui-cert:hover .ui-cert__logo img {
 
 .ui-timeline p {
     color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- Chips: short facts (or links) as pills ---------- */
+
+.ui-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+.ui-chips li,
+.ui-chips a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: var(--r-pill);
+    background: var(--leaf);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--black);
+}
+
+.ui-chips a {
+    min-height: 44px;
+    padding-inline: 18px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    text-decoration: none;
+    transition: border-color 150ms ease, background 150ms ease;
+}
+
+.ui-chips li:has(a) {
+    padding: 0;
+    background: none;
+}
+
+.ui-chips a:hover {
+    border-color: var(--black);
+}
+
+.ui-chips i {
+    color: var(--gold-ink);
+}
+
+.ui-chips small {
+    font-weight: 400;
+    color: var(--muted);
+}
+
+/* On a dark hero */
+.ui-page-hero .ui-chips {
+    margin-top: 24px;
+    animation: ui-rise 800ms var(--ease-out) 380ms both;
+}
+
+.ui-page-hero .ui-chips li {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.ui-page-hero .ui-chips i {
+    color: var(--gold);
 }
 
 /* ---------- Note: a highlighted remark ---------- */
