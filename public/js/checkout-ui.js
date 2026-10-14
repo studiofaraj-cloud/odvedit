@@ -372,12 +372,10 @@ export class CheckoutUI {
 
         const cardForm = document.getElementById('cardPaymentForm');
         const bankTransferInfo = document.getElementById('bankTransferInfo');
-        const sepaForm = document.getElementById('sepaPaymentForm');
         const method = e.currentTarget.dataset.method;
-        
+
         const cardFields = ['cardNumber', 'expiryDate', 'cvv', 'cardName', 'cardNameManual'];
-        const sepaFields = ['sepaIban', 'sepaAccountHolder'];
-        
+
         // Update required attributes for card fields (not required for Stripe Checkout)
         cardFields.forEach(fieldId => {
             const field = document.getElementById(fieldId);
@@ -386,40 +384,21 @@ export class CheckoutUI {
                 field.removeAttribute('required');
             }
         });
-        
-        // Update required attributes for SEPA fields
-        sepaFields.forEach(fieldId => {
-            const field = document.getElementById(fieldId);
-            if (field) {
-                if (method === 'sepa') {
-                    field.setAttribute('required', 'required');
-                } else {
-                    field.removeAttribute('required');
-                }
-            }
-        });
-        
+
         // Show/hide appropriate payment form sections
         if (method === 'card') {
             cardForm.style.display = 'block';
             bankTransferInfo.style.display = 'none';
-            if (sepaForm) sepaForm.style.display = 'none';
             // Hide card input fields for Stripe Checkout
             this.toggleCardFieldsForPaymentMethod(method);
         } else if (method === 'bank') {
             cardForm.style.display = 'none';
             bankTransferInfo.style.display = 'block';
-            if (sepaForm) sepaForm.style.display = 'none';
-        } else if (method === 'sepa') {
-            cardForm.style.display = 'none';
-            bankTransferInfo.style.display = 'none';
-            if (sepaForm) sepaForm.style.display = 'block';
         } else {
             // For PayPal, Apple Pay, Google Pay - hide all form sections
             cardForm.style.display = 'none';
             bankTransferInfo.style.display = 'none';
-            if (sepaForm) sepaForm.style.display = 'none';
-            
+
             // Show placeholder message for unimplemented methods
             if (method === 'paypal' || method === 'apple' || method === 'google') {
                 this.showPaymentMethodPlaceholder(method);
@@ -535,15 +514,9 @@ export class CheckoutUI {
 
         const selectedPaymentMethod = this.getSelectedPaymentMethod();
         const cardFieldIds = ['cardNumber', 'expiryDate', 'cvv', 'cardName', 'cardNameManual'];
-        const sepaFieldIds = ['sepaIban', 'sepaAccountHolder'];
-        
+
         // Skip validation for card fields if not using card payment
-        if ((selectedPaymentMethod === 'bank' || selectedPaymentMethod === 'sepa') && cardFieldIds.includes(field.id)) {
-            return true;
-        }
-        
-        // Skip validation for SEPA fields if not using SEPA payment
-        if (selectedPaymentMethod !== 'sepa' && sepaFieldIds.includes(field.id)) {
+        if (selectedPaymentMethod === 'bank' && cardFieldIds.includes(field.id)) {
             return true;
         }
 
@@ -602,24 +575,7 @@ export class CheckoutUI {
                 errorMessage = t('chk_invalid_cvv', 'CVV non valido');
             }
         }
-        
-        if (field.id === 'sepaIban') {
-            // Basic IBAN validation (can be enhanced)
-            const ibanRegex = /^[A-Z]{2}[0-9]{2}[A-Z0-9]{1,30}$/;
-            const cleanIban = value.replace(/\s/g, '').toUpperCase();
-            if (value && !ibanRegex.test(cleanIban)) {
-                isValid = false;
-                errorMessage = t('chk_invalid_iban', 'Inserisci un IBAN valido');
-            }
-        }
-        
-        if (field.id === 'sepaAccountHolder') {
-            if (value && value.length < 2) {
-                isValid = false;
-                errorMessage = t('chk_invalid_holder', 'Il nome del titolare deve contenere almeno 2 caratteri');
-            }
-        }
-        
+
         if (field.id === 'customCountry' && field.required && !value) {
             isValid = false;
             errorMessage = t('chk_invalid_country', 'Inserisci il nome del paese');
@@ -779,33 +735,14 @@ export class CheckoutUI {
         this.applyTypedCountry();
         
         const cardFieldIds = ['cardNumber', 'expiryDate', 'cvv', 'cardName', 'cardNameManual'];
-        const sepaFieldIds = ['sepaIban', 'sepaAccountHolder'];
-        
+
         // Determine which fields to validate based on payment method
-        if (selectedPaymentMethod === 'bank') {
-            // Bank transfer: exclude card and SEPA fields
-            fieldsToValidate = Array.from(form.querySelectorAll('.form-input[required]')).filter(field => {
-                return !cardFieldIds.includes(field.id) && !sepaFieldIds.includes(field.id);
-            });
-        } else if (selectedPaymentMethod === 'sepa') {
-            // SEPA: exclude card fields but include SEPA fields
+        if (selectedPaymentMethod === 'card' || selectedPaymentMethod === 'debit') {
+            fieldsToValidate = Array.from(form.querySelectorAll('.form-input[required]'));
+        } else {
+            // Bank transfer and other methods: no card fields
             fieldsToValidate = Array.from(form.querySelectorAll('.form-input[required]')).filter(field => {
                 return !cardFieldIds.includes(field.id);
-            });
-            // Add SEPA fields explicitly
-            const sepaIbanField = form.querySelector('#sepaIban');
-            const sepaHolderField = form.querySelector('#sepaAccountHolder');
-            if (sepaIbanField) fieldsToValidate.push(sepaIbanField);
-            if (sepaHolderField) fieldsToValidate.push(sepaHolderField);
-        } else if (selectedPaymentMethod === 'card' || selectedPaymentMethod === 'debit') {
-            // Card payment: exclude SEPA fields
-            fieldsToValidate = Array.from(form.querySelectorAll('.form-input[required]')).filter(field => {
-                return !sepaFieldIds.includes(field.id);
-            });
-        } else {
-            // Other methods: validate all except card and SEPA
-            fieldsToValidate = Array.from(form.querySelectorAll('.form-input[required]')).filter(field => {
-                return !cardFieldIds.includes(field.id) && !sepaFieldIds.includes(field.id);
             });
         }
         
@@ -1273,7 +1210,6 @@ export class CheckoutUI {
         const methodMapping = {
             'card': 'card',
             'bank': 'bank_transfer',
-            'sepa': 'sepa_debit',
             'paypal': 'paypal',
             'apple': 'apple_pay',
             'google': 'google_pay'
@@ -1435,13 +1371,7 @@ export class CheckoutUI {
                         amount: amountInCents,
                         billingDetails: billingDetails
                     };
-                    
-                    // Add SEPA-specific details if applicable
-                    if (paymentMethod === 'sepa') {
-                        paymentDetails.sepaIban = formData.get('sepaIban');
-                        paymentDetails.sepaAccountHolder = formData.get('sepaAccountHolder');
-                    }
-                    
+
                     confirmResult = await paymentService.confirmPayment(paymentDetails);
                 }
                 
@@ -1598,12 +1528,6 @@ export class CheckoutUI {
         if (paymentMethod === 'bank_transfer') {
             return 'awaiting_payment';
         }
-        
-        // SEPA payments are processing
-        if (paymentMethod === 'sepa_debit' && paymentStatus === 'processing') {
-            return 'processing';
-        }
-        
         // Paid payments are confirmed
         if (paymentStatus === 'paid' || paymentStatus === 'succeeded') {
             return 'paid';

@@ -6,7 +6,6 @@
  * 
  * SUPPORTED PAYMENT METHODS:
  * - Credit/Debit Cards (via Stripe)
- * - SEPA Direct Debit (via Stripe)
  * - Bank Transfer (manual with instructions)
  * - PayPal (preparation for future)
  * - Apple Pay (preparation for future)
@@ -14,7 +13,7 @@
  * 
  * ARCHITECTURE:
  * - PaymentProvider: Abstract base class
- * - Provider implementations: StripeProvider, SEPAProvider, BankTransferProvider, etc.
+ * - Provider implementations: StripeProvider, BankTransferProvider, etc.
  * - PaymentService: Main service managing provider lifecycle
  * 
  * USAGE:
@@ -22,7 +21,7 @@
  * import paymentService from './payment-service.js';
  * 
  * // Initialize with specific method
- * await paymentService.initializeProvider('card'); // or 'sepa_debit', 'bank_transfer', etc.
+ * await paymentService.initializeProvider('card'); // or 'bank_transfer', etc.
  * 
  * // Create payment intent
  * const intent = await paymentService.createPaymentIntent(5000, 'eur', { orderId: 'ODV-123' });
@@ -35,7 +34,6 @@
 import { getPaymentConfig } from './payment-config.js';
 import {
     StripeProvider,
-    SEPAProvider,
     BankTransferProvider,
     PayPalProvider,
     ApplePayProvider,
@@ -101,11 +99,6 @@ class PaymentService {
                 this.providers.set('card', stripeProvider);
                 this.providers.set('debit', stripeProvider);
                 
-                // SEPA Direct Debit via Stripe
-                const sepaProvider = new SEPAProvider(key);
-                await sepaProvider.initialize();
-                this.providers.set('sepa_debit', sepaProvider);
-                
                 // Placeholder providers for future integration
                 const applePayProvider = new ApplePayProvider(key);
                 await applePayProvider.initialize();
@@ -127,7 +120,6 @@ class PaymentService {
                 // Use simulation for all card-based methods
                 this.providers.set('card', simulationProvider);
                 this.providers.set('debit', simulationProvider);
-                this.providers.set('sepa_debit', simulationProvider);
                 this.providers.set('apple_pay', simulationProvider);
                 this.providers.set('google_pay', simulationProvider);
             } else {

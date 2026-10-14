@@ -657,18 +657,6 @@ export default {
         de: 'Ungültige CVV',
         fr: 'CVV invalide',
     },
-    chk_invalid_iban: {
-        it: 'Inserisci un IBAN valido',
-        en: 'Please enter a valid IBAN',
-        de: 'Bitte geben Sie eine gültige IBAN ein',
-        fr: 'Veuillez saisir un IBAN valide',
-    },
-    chk_invalid_holder: {
-        it: 'Il nome del titolare deve contenere almeno 2 caratteri',
-        en: 'Account holder name must be at least 2 characters',
-        de: 'Name des Kontoinhabers muss mindestens 2 Zeichen lang sein',
-        fr: 'Le nom du titulaire doit comporter au moins 2 caractères',
-    },
     chk_invalid_country: {
         it: 'Inserisci il nome del paese',
         en: 'Please enter the country name',
@@ -933,12 +921,6 @@ export default {
         de: 'Banküberweisung',
         fr: 'Virement bancaire',
     },
-    chk_sepa: {
-        it: 'SEPA',
-        en: 'SEPA',
-        de: 'SEPA',
-        fr: 'SEPA',
-    },
     chk_card_data: {
         it: 'Dati Carta',
         en: 'Card Data',
@@ -980,12 +962,6 @@ export default {
         en: '<strong>Important:</strong> Enter the order number in the bank transfer reason. Your order will be processed once payment is received (1-3 business days).',
         de: '<strong>Wichtig:</strong> Geben Sie die Bestellnummer im Verwendungszweck an. Ihre Bestellung wird bearbeitet, sobald die Zahlung eingegangen ist (1-3 Werktage).',
         fr: '<strong>Important :</strong> Indiquez le numéro de commande dans le motif du virement. Votre commande sera traitée dès réception du paiement (1 à 3 jours ouvrables).',
-    },
-    chk_holder: {
-        it: 'Titolare *',
-        en: 'Account Holder *',
-        de: 'Kontoinhaber *',
-        fr: 'Titulaire du compte *',
     },
     chk_terms: {
         it: 'Accetto i <a href="termini-e-condizioniodv.html" target="_blank" style="color: #eab308; text-decoration: none; font-weight: 600;">Termini e Condizioni</a> e la <a href="cookie-e-privacy-policy.html" target="_blank" style="color: #eab308; text-decoration: none; font-weight: 600;">Privacy Policy</a> *',

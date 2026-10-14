@@ -396,8 +396,20 @@ class CookieConsent {
         }
     }
 
+    // Reopens the choices at any time (a [data-cookie-settings] button, e.g. on the privacy page)
+    openSettings() {
+        this.showConsentBanner();
+        this.loadCurrentPreferences();
+        this.showCustomization();
+        document.getElementById('analytics')?.focus();
+    }
+
     setupEventListeners() {
         document.addEventListener('click', (e) => {
+            if (e.target.closest('[data-cookie-settings]')) {
+                this.openSettings();
+                return;
+            }
             switch (e.target.id) {
             case 'acceptAllCookies':
                 this.acceptAll();

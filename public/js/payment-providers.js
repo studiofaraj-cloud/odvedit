@@ -6,7 +6,6 @@
  * 
  * Supported providers:
  * - StripeProvider: Credit/debit card payments via Stripe
- * - SEPAProvider: SEPA Direct Debit via Stripe
  * - BankTransferProvider: Manual bank transfer with instructions
  * - PayPalProvider: PayPal payments (preparation for future integration)
  * - ApplePayProvider: Apple Pay via Stripe (preparation for future integration)
@@ -147,119 +146,6 @@ export class StripeProvider extends PaymentProvider {
     
     getMethodType() {
         return 'card';
-    }
-}
-
-/**
- * SEPA Direct Debit Provider (via Stripe)
- */
-export class SEPAProvider extends PaymentProvider {
-    constructor(publishableKey) {
-        super();
-        this.publishableKey = publishableKey;
-        this.stripe = null;
-        this.ibanElement = null;
-    }
-    
-    async initialize() {
-        if (!this.publishableKey) {
-            throw new Error('Stripe publishable key is required for SEPA');
-        }
-        
-        if (!window.Stripe) {
-            throw new Error('Stripe.js not loaded');
-        }
-        
-        this.stripe = window.Stripe(this.publishableKey);
-        console.log('[SEPAProvider] Initialized successfully');
-        return { success: true, provider: 'sepa' };
-    }
-    
-    async createPaymentIntent(amount, currency = 'eur', metadata = {}) {
-        if (!this.stripe) {
-            throw new Error('SEPA provider not initialized');
-        }
-        
-        console.log('[SEPAProvider] Creating SEPA payment intent:', { amount, currency });
-        
-        if (typeof firebase !== 'undefined' && firebase.functions) {
-            const functions = firebase.functions();
-            const createPaymentIntent = functions.httpsCallable('createPaymentIntent');
-            
-            const result = await createPaymentIntent({
-                amount,
-                currency,
-                metadata: { ...metadata, paymentMethod: 'sepa_debit' },
-                paymentMethodTypes: ['sepa_debit']
-            });
-            
-            if (result.data.success) {
-                return result.data;
-            } else {
-                throw new Error('Failed to create SEPA payment intent');
-            }
-        } else {
-            console.warn('[SEPAProvider] Firebase Functions not available, using mock');
-            return {
-                success: true,
-                clientSecret: `sepa_mock_secret_${Date.now()}`,
-                paymentIntentId: `pi_sepa_mock_${Date.now()}`,
-                amount,
-                currency,
-                status: 'requires_payment_method'
-            };
-        }
-    }
-    
-    async confirmPayment(clientSecret, paymentDetails = {}) {
-        if (!this.stripe) {
-            throw new Error('SEPA provider not initialized');
-        }
-        
-        console.log('[SEPAProvider] Confirming SEPA payment');
-        
-        if (clientSecret.startsWith('sepa_mock_')) {
-            return {
-                success: true,
-                paymentIntent: {
-                    id: `pi_sepa_mock_${Date.now()}`,
-                    status: 'processing',
-                    amount: paymentDetails.amount || 0,
-                    currency: 'eur',
-                    payment_method_types: ['sepa_debit']
-                },
-                transactionId: `sepa_${Date.now()}`,
-                note: 'SEPA Direct Debit payments require 3-5 business days to process'
-            };
-        }
-        
-        return {
-            success: true,
-            paymentIntent: {
-                id: clientSecret.replace('_secret_', '_'),
-                status: 'processing',
-                amount: paymentDetails.amount || 0,
-                currency: 'eur'
-            },
-            transactionId: `sepa_${Date.now()}`
-        };
-    }
-    
-    async handlePaymentMethodSelection(method) {
-        console.log('[SEPAProvider] SEPA method selected');
-        return { 
-            success: true, 
-            method: 'sepa_debit',
-            note: 'SEPA Direct Debit will be charged in 3-5 business days'
-        };
-    }
-    
-    getName() {
-        return 'SEPA Direct Debit';
-    }
-    
-    getMethodType() {
-        return 'sepa_debit';
     }
 }
 
@@ -641,7 +527,6 @@ export class SimulationProvider extends PaymentProvider {
 export default {
     PaymentProvider,
     StripeProvider,
-    SEPAProvider,
     BankTransferProvider,
     PayPalProvider,
     ApplePayProvider,
