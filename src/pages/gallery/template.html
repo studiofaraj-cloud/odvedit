@@ -1,0 +1,33 @@
+<!-- Gallery page body: filters, the grid, the enlarged view (js/gallery.js). Items in page.mjs. -->
+{{=hero}}
+
+        <section class="ui-section" aria-labelledby="gallery-title">
+            <div class="ui-wrap">
+                <h2 class="ui-sr" id="gallery-title">{{gallery.gridTitle}}</h2>
+                <div class="ui-chips gl-filters" role="group" aria-label="{{attr:gallery.filter}}">
+{{=filters}}
+                </div>
+                <ul class="gl-grid" data-animate="stagger">
+{{=items}}
+                </ul>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--leaf" aria-labelledby="cta-title">
+            <div class="ui-wrap ui-narrow ui-cta" data-animate="rise">
+                <h2 class="ui-title" id="cta-title">{{gallery.cta.title}}</h2>
+                <div class="ui-actions ui-actions--center">
+                    <a class="ui-btn ui-btn--gold ui-btn--lg" href="/shop.html">{{gallery.cta.shop}}</a>
+                </div>
+            </div>
+        </section>
+
+        <dialog class="gl-dialog" aria-label="{{attr:gallery.dialog.label}}" data-counter="{{=counter}}">
+            <figure class="gl-dialog__figure">
+                <div class="gl-dialog__stage"></div>
+                <figcaption><span class="gl-dialog__caption"></span> <span class="gl-dialog__count"></span></figcaption>
+            </figure>
+            <button class="gl-dialog__btn gl-dialog__close" type="button" aria-label="{{attr:gallery.dialog.close}}"><i class="fas fa-times" aria-hidden="true"></i></button>
+            <button class="gl-dialog__btn gl-dialog__prev" type="button" aria-label="{{attr:gallery.dialog.prev}}"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+            <button class="gl-dialog__btn gl-dialog__next" type="button" aria-label="{{attr:gallery.dialog.next}}"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+        </dialog>

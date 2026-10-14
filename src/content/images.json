@@ -351,5 +351,549 @@
         "height": 933
       }
     ]
+  },
+  "photos/family-harvest": {
+    "source": "/assets/chi-siamo.jpeg",
+    "width": 1200,
+    "height": 960,
+    "files": [
+      {
+        "src": "/assets/img/photos/family-harvest-640.webp",
+        "width": 640,
+        "height": 512
+      },
+      {
+        "src": "/assets/img/photos/family-harvest-960.webp",
+        "width": 960,
+        "height": 768
+      },
+      {
+        "src": "/assets/img/photos/family-harvest-1200.webp",
+        "width": 1200,
+        "height": 960
+      }
+    ]
+  },
+  "photos/valeria-salvatore": {
+    "source": "/assets/1st-photo.jpg",
+    "width": 1080,
+    "height": 1080,
+    "files": [
+      {
+        "src": "/assets/img/photos/valeria-salvatore-560.webp",
+        "width": 560,
+        "height": 560
+      },
+      {
+        "src": "/assets/img/photos/valeria-salvatore-1080.webp",
+        "width": 1080,
+        "height": 1080
+      }
+    ]
+  },
+  "photos/valley-aerial": {
+    "source": "/assets/dalalto.JPG",
+    "width": 1600,
+    "height": 1066,
+    "files": [
+      {
+        "src": "/assets/img/photos/valley-aerial-640.webp",
+        "width": 640,
+        "height": 426
+      },
+      {
+        "src": "/assets/img/photos/valley-aerial-1024.webp",
+        "width": 1024,
+        "height": 682
+      },
+      {
+        "src": "/assets/img/photos/valley-aerial-1600.webp",
+        "width": 1600,
+        "height": 1066
+      }
+    ]
+  },
+  "photos/olive-tree": {
+    "source": "/assets/field-8.jpg",
+    "width": 1200,
+    "height": 1600,
+    "files": [
+      {
+        "src": "/assets/img/photos/olive-tree-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/assets/img/photos/olive-tree-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/photos/olive-tree-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "photos/olive-grove": {
+    "source": "/assets/field-3.jpg",
+    "width": 1600,
+    "height": 1066,
+    "files": [
+      {
+        "src": "/assets/img/photos/olive-grove-640.webp",
+        "width": 640,
+        "height": 426
+      },
+      {
+        "src": "/assets/img/photos/olive-grove-1024.webp",
+        "width": 1024,
+        "height": 682
+      },
+      {
+        "src": "/assets/img/photos/olive-grove-1600.webp",
+        "width": 1600,
+        "height": 1066
+      }
+    ]
+  },
+  "photos/bottles-grove": {
+    "source": "/assets/bottle-15.jpg",
+    "width": 1200,
+    "height": 1600,
+    "files": [
+      {
+        "src": "/assets/img/photos/bottles-grove-640.webp",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "src": "/assets/img/photos/bottles-grove-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/photos/bottles-grove-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "photos/still-life": {
+    "source": "/assets/f1.jpg",
+    "width": 2048,
+    "height": 1365,
+    "files": [
+      {
+        "src": "/assets/img/photos/still-life-640.webp",
+        "width": 640,
+        "height": 427
+      },
+      {
+        "src": "/assets/img/photos/still-life-1024.webp",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "src": "/assets/img/photos/still-life-1600.webp",
+        "width": 1600,
+        "height": 1066
+      }
+    ]
+  },
+  "photos/tv": {
+    "source": "/assets/videochisiamo.png",
+    "width": 1568,
+    "height": 886,
+    "files": [
+      {
+        "src": "/assets/img/photos/tv-640.webp",
+        "width": 640,
+        "height": 362
+      },
+      {
+        "src": "/assets/img/photos/tv-1024.webp",
+        "width": 1024,
+        "height": 579
+      },
+      {
+        "src": "/assets/img/photos/tv-1568.webp",
+        "width": 1568,
+        "height": 886
+      }
+    ]
+  },
+  "gallery/bottle-1": {
+    "source": "/assets/bottle-1.jpg",
+    "width": 1600,
+    "height": 1066,
+    "files": [
+      {
+        "src": "/assets/img/gallery/bottle-1-480.webp",
+        "width": 480,
+        "height": 320
+      },
+      {
+        "src": "/assets/img/gallery/bottle-1-960.webp",
+        "width": 960,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/gallery/bottle-1-1600.webp",
+        "width": 1600,
+        "height": 1066
+      }
+    ]
+  },
+  "gallery/bottle-15": {
+    "source": "/assets/bottle-15.jpg",
+    "width": 1200,
+    "height": 1600,
+    "files": [
+      {
+        "src": "/assets/img/gallery/bottle-15-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/gallery/bottle-15-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/gallery/bottle-15-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "gallery/bottle-2": {
+    "source": "/assets/bottle-2.jpg",
+    "width": 1600,
+    "height": 1200,
+    "files": [
+      {
+        "src": "/assets/img/gallery/bottle-2-480.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/gallery/bottle-2-960.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/gallery/bottle-2-1600.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  "gallery/retail-3": {
+    "source": "/assets/retail-3.jpg",
+    "width": 1200,
+    "height": 1600,
+    "files": [
+      {
+        "src": "/assets/img/gallery/retail-3-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/gallery/retail-3-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/gallery/retail-3-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "gallery/retail-2": {
+    "source": "/assets/retail-2.jpg",
+    "width": 1139,
+    "height": 739,
+    "files": [
+      {
+        "src": "/assets/img/gallery/retail-2-480.webp",
+        "width": 480,
+        "height": 311
+      },
+      {
+        "src": "/assets/img/gallery/retail-2-960.webp",
+        "width": 960,
+        "height": 623
+      },
+      {
+        "src": "/assets/img/gallery/retail-2-1139.webp",
+        "width": 1139,
+        "height": 739
+      }
+    ]
+  },
+  "gallery/retail-1": {
+    "source": "/assets/retail-1.jpg",
+    "width": 900,
+    "height": 1600,
+    "files": [
+      {
+        "src": "/assets/img/gallery/retail-1-480.webp",
+        "width": 480,
+        "height": 853
+      },
+      {
+        "src": "/assets/img/gallery/retail-1-900.webp",
+        "width": 900,
+        "height": 1600
+      }
+    ]
+  },
+  "gallery/field-14": {
+    "source": "/assets/field-14.jpg",
+    "width": 768,
+    "height": 1024,
+    "files": [
+      {
+        "src": "/assets/img/gallery/field-14-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/gallery/field-14-768.webp",
+        "width": 768,
+        "height": 1024
+      }
+    ]
+  },
+  "gallery/production-1": {
+    "source": "/assets/production-1.jpg",
+    "width": 559,
+    "height": 705,
+    "files": [
+      {
+        "src": "/assets/img/gallery/production-1-480.webp",
+        "width": 480,
+        "height": 605
+      },
+      {
+        "src": "/assets/img/gallery/production-1-559.webp",
+        "width": 559,
+        "height": 705
+      }
+    ]
+  },
+  "gallery/event-15": {
+    "source": "/assets/event-15.jpg",
+    "width": 792,
+    "height": 1024,
+    "files": [
+      {
+        "src": "/assets/img/gallery/event-15-480.webp",
+        "width": 480,
+        "height": 621
+      },
+      {
+        "src": "/assets/img/gallery/event-15-792.webp",
+        "width": 792,
+        "height": 1024
+      }
+    ]
+  },
+  "gallery/event-10": {
+    "source": "/assets/event-10.jpg",
+    "width": 1600,
+    "height": 1200,
+    "files": [
+      {
+        "src": "/assets/img/gallery/event-10-480.webp",
+        "width": 480,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/gallery/event-10-960.webp",
+        "width": 960,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/gallery/event-10-1600.webp",
+        "width": 1600,
+        "height": 1200
+      }
+    ]
+  },
+  "gallery/event-12": {
+    "source": "/assets/event-12.jpg",
+    "width": 1200,
+    "height": 1600,
+    "files": [
+      {
+        "src": "/assets/img/gallery/event-12-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/gallery/event-12-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/gallery/event-12-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "gallery/field-8": {
+    "source": "/assets/field-8.jpg",
+    "width": 1200,
+    "height": 1600,
+    "files": [
+      {
+        "src": "/assets/img/gallery/field-8-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/gallery/field-8-960.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "src": "/assets/img/gallery/field-8-1200.webp",
+        "width": 1200,
+        "height": 1600
+      }
+    ]
+  },
+  "gallery/field-3": {
+    "source": "/assets/field-3.jpg",
+    "width": 1600,
+    "height": 1066,
+    "files": [
+      {
+        "src": "/assets/img/gallery/field-3-480.webp",
+        "width": 480,
+        "height": 320
+      },
+      {
+        "src": "/assets/img/gallery/field-3-960.webp",
+        "width": 960,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/gallery/field-3-1600.webp",
+        "width": 1600,
+        "height": 1066
+      }
+    ]
+  },
+  "gallery/dalalto": {
+    "source": "/assets/dalalto.JPG",
+    "width": 1600,
+    "height": 1066,
+    "files": [
+      {
+        "src": "/assets/img/gallery/dalalto-480.webp",
+        "width": 480,
+        "height": 320
+      },
+      {
+        "src": "/assets/img/gallery/dalalto-960.webp",
+        "width": 960,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/gallery/dalalto-1600.webp",
+        "width": 1600,
+        "height": 1066
+      }
+    ]
+  },
+  "gallery/video-1": {
+    "source": "/assets/video-1.png",
+    "width": 573,
+    "height": 828,
+    "files": [
+      {
+        "src": "/assets/img/gallery/video-1-480.webp",
+        "width": 480,
+        "height": 694
+      },
+      {
+        "src": "/assets/img/gallery/video-1-573.webp",
+        "width": 573,
+        "height": 828
+      }
+    ]
+  },
+  "gallery/video-2": {
+    "source": "/assets/video-2.png",
+    "width": 550,
+    "height": 821,
+    "files": [
+      {
+        "src": "/assets/img/gallery/video-2-480.webp",
+        "width": 480,
+        "height": 717
+      },
+      {
+        "src": "/assets/img/gallery/video-2-550.webp",
+        "width": 550,
+        "height": 821
+      }
+    ]
+  },
+  "gallery/production-4": {
+    "source": "/assets/production-4.jpg",
+    "width": 1200,
+    "height": 1600,
+    "files": [
+      {
+        "src": "/assets/img/gallery/production-4-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/gallery/production-4-960.webp",
+        "width": 960,
+        "height": 1280
+      }
+    ]
+  },
+  "gallery/event-1": {
+    "source": "/assets/event-1.jpg",
+    "width": 1536,
+    "height": 2048,
+    "files": [
+      {
+        "src": "/assets/img/gallery/event-1-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/gallery/event-1-960.webp",
+        "width": 960,
+        "height": 1280
+      }
+    ]
+  },
+  "gallery/field-2": {
+    "source": "/assets/field-2.jpg",
+    "width": 1200,
+    "height": 1600,
+    "files": [
+      {
+        "src": "/assets/img/gallery/field-2-480.webp",
+        "width": 480,
+        "height": 640
+      },
+      {
+        "src": "/assets/img/gallery/field-2-960.webp",
+        "width": 960,
+        "height": 1280
+      }
+    ]
   }
 }

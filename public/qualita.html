@@ -1,1329 +1,56 @@
-﻿<!DOCTYPE html>
-
-
-
-<html lang="it">
+<!DOCTYPE html>
+<html lang="it" data-static-lang="it">
 
 <head>
-
-    <link href="assets/favicon.ico" rel="icon" type="image/x-icon" />
-
-    <link href="assets/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png" />
-
-    <link href="assets/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png" />
-
-    <link href="assets/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
-
-    <link href="assets/android-chrome-192x192.png" rel="icon" sizes="192x192" type="image/png" />
-
-    <link href="assets/android-chrome-512x512.png" rel="icon" sizes="512x512" type="image/png" />
-
-    <link href="assets/site.webmanifest" rel="manifest" />
-
     <meta charset="utf-8" />
-
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-
-    <title data-i18n="t_a0c4ee19">Olio Vegano Certificato e Biologico | L'Olio di Valeria - Qualità EVO Bio Sicilia
-    </title>
-
-    <meta
-        content="Qualità dell'Olio di Valeria: olio extravergine siciliano biologico con certificazioni e controlli rigorosi. Scopri standard, benefici e tracciabilità."
-        name="description" />
-
-    <meta
-        content="olio vegano certificato, olio extravergine siciliano biologico, olio evo bio sicilia, olio artigianale agrigento, olio biologico certificato, vendita olio biologico, certificazione biologica, olio extravergine san biagio platani"
-        name="keywords" />
-
-    <!-- Open Graph / Facebook -->
-
-    <meta content="website" property="og:type" />
-
-    <meta content="https://oliodivaleria.it/qualita.html" property="og:url" />
-
-    <meta content="Olio Vegano Certificato e Biologico | L'Olio di Valeria" property="og:title" />
-
-    <meta
-        content="Olio vegano certificato e olio extravergine siciliano biologico di eccellenza. Olio evo bio sicilia certificato biologico ICEA con qualità superiore garantita."
-        property="og:description" />
-
-    <meta content="https://oliodivaleria.it/assets/odv-bott.jpg" property="og:image" />
-
-    <meta content="l'Olio di Valeria" property="og:site_name" />
-
-    <!-- Twitter -->
-
-    <meta content="summary_large_image" property="twitter:card" />
-
-    <meta content="https://oliodivaleria.it/qualita.html" property="twitter:url" />
-
-    <meta content="Olio Vegano Certificato e Biologico | L'Olio di Valeria" property="twitter:title" />
-
-    <meta
-        content="Olio vegano certificato e olio extravergine siciliano biologico di eccellenza. Olio evo bio sicilia certificato biologico ICEA con qualità superiore garantita."
-        property="twitter:description" />
-
-    <meta content="https://oliodivaleria.it/assets/odv-bott.jpg" property="twitter:image" />
-
-    <link href="https://oliodivaleria.it/qualita.html" hreflang="it" rel="alternate" />
-
-    <link href="https://oliodivaleria.it/qualita.html" hreflang="x-default" rel="alternate" />
-
-    <link href="css/mobile-nav.css" rel="stylesheet" />
-    <link href="css/common-header.css" rel="stylesheet" />
-
-    <link href="css/footer.css" rel="stylesheet" />
-
-    <!-- JSON-LD Structured Data: BreadcrumbList -->
-
-    <script type="application/ld+json">
-
-    {
-
-      "@context": "https://schema.org",
-
-      "@type": "BreadcrumbList",
-
-      "itemListElement": [{
-
-        "@type": "ListItem",
-
-        "position": 1,
-
-        "name": "Home",
-
-        "item": "https://oliodivaleria.it/index.html"
-
-      },{
-
-        "@type": "ListItem",
-
-        "position": 2,
-
-        "name": "Qualità",
-
-        "item": "https://oliodivaleria.it/qualita.html"
-
-      }]
-
-    }
-
-    </script>
-
-    <script defer="" src="js/page-loader.js"></script>
-    <script src="js/translations.js"></script>
-
-    <script defer="" src="js/translator.js"></script>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <script>
-
-        tailwind.config = {
-
-            theme: {
-
-                extend: {
-
-                    colors: {
-
-                        'yellow-400': '#eab308',
-
-                        'yellow-500': '#d97706',
-
-                        'yellow-600': '#ca8a04',
-
-                        'amber-500': '#f59e0b'
-
-                    }
-
-                }
-
-            }
-
-        }
-
-    </script>
-
-    <!-- Resource Hints -->
-
-    <link href="https://cdnjs.cloudflare.com" rel="dns-prefetch" />
-
-    <link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect" />
-
-    <!-- Font Awesome (async) -->
-
-    <link as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-        onload="this.onload=null;this.rel='stylesheet'" rel="preload">
-
-    <noscript>
-
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-
-        </link>
-    </noscript>
-
-    </link>
-    <link href="css/language-switcher.css" rel="stylesheet" />
-
-<style>
-        * {
-
-            margin: 0;
-
-            padding: 0;
-
-            box-sizing: border-box;
-
-        }
-
-
-
-        body {
-
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-
-            line-height: 1.6;
-
-            color: #eab308;
-
-            background: #f9fafb;
-
-            font-weight: bold;
-
-
-
-        }
-
-
-
-        .container {
-
-            max-width: 1200px;
-
-            margin: 0 auto;
-
-            padding: 0 20px;
-
-        }
-
-
-
-        /* Header Styles */
-
-        .header {
-
-            position: fixed;
-
-            top: 0;
-
-            left: 0;
-
-            right: 0;
-
-            z-index: 1001;
-
-            background: rgba(255, 255, 255, 0.9);
-
-            backdrop-filter: blur(10px);
-
-            border-bottom: 1px solid rgba(229, 231, 235, 0.5);
-
-            transition: all 0.3s ease;
-
-        }
-
-
-
-        .header.scrolled {
-
-            background: rgba(255, 255, 255, 0.95);
-
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-
-            border-bottom: 1px solid rgba(234, 179, 8, 0.2);
-
-        }
-
-
-
-        .header-content {
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            height: 80px;
-
-            padding: 0 20px;
-
-        }
-
-
-
-        .logo {
-
-            flex-shrink: 0;
-
-        }
-
-
-
-        .logo img {
-
-            height: 50px;
-
-            width: auto;
-
-            transition: all 0.3s ease;
-
-        }
-
-
-
-        .logo:hover img {
-
-            transform: scale(1.05);
-
-        }
-
-
-
-        /* Navigation Styles */
-
-        .nav-desktop {
-
-            display: none;
-
-            flex: 1;
-
-            justify-content: center;
-
-            margin: 0 32px;
-
-        }
-
-
-
-        .nav-menu {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 32px;
-
-            list-style: none;
-
-        }
-
-
-
-        .nav-item {
-
-            position: relative;
-
-        }
-
-
-
-        .nav-link {
-
-            text-decoration: none;
-
-            font-size: 14px;
-
-            font-weight: 500;
-
-            color: #374151;
-
-            padding: 8px 0;
-
-            transition: all 0.3s ease;
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 4px;
-
-        }
-
-
-
-        .nav-link:hover {
-
-            color: #eab308;
-
-        }
-
-
-
-        .nav-link::after {
-
-            content: '';
-
-            position: absolute;
-
-            bottom: 0;
-
-            left: 0;
-
-            right: 0;
-
-            height: 2px;
-
-            background: #eab308;
-
-            transform: scaleX(0);
-
-            transition: transform 0.3s ease;
-
-        }
-
-
-
-        .nav-link:hover::after {
-
-            transform: scaleX(1);
-
-        }
-
-
-
-        
-
-
-
-        /* Dropdown Styles */
-
-        .dropdown {
-
-            position: absolute;
-
-            top: 100%;
-
-            left: 50%;
-
-            transform: translateX(-50%) translateY(8px);
-
-            width: 256px;
-
-            background: rgba(255, 255, 255, 0.95);
-
-            backdrop-filter: blur(12px);
-
-            border-radius: 16px;
-
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
-
-            border: 1px solid rgba(229, 231, 235, 0.5);
-
-            overflow: hidden;
-
-            opacity: 0;
-
-            visibility: hidden;
-
-            transform: translateX(-50%) translateY(-4px);
-
-            transition: all 0.3s ease;
-
-        }
-
-
-
-        .nav-item:hover .dropdown {
-
-            opacity: 1;
-
-            visibility: visible;
-
-            transform: translateX(-50%) translateY(8px);
-
-        }
-
-
-
-        .dropdown-content {
-
-            padding: 16px 0;
-
-        }
-
-
-
-        .dropdown-item {
-
-            display: flex;
-
-            align-items: center;
-
-            padding: 12px 24px;
-
-            text-decoration: none;
-
-            font-size: 14px;
-
-            font-weight: 500;
-
-            color: #374151;
-
-            transition: all 0.2s ease;
-
-        }
-
-
-
-        .dropdown-item:hover {
-
-            color: #eab308;
-
-            background: rgba(254, 240, 138, 0.8);
-
-        }
-
-
-
-        .dropdown-dot {
-
-            width: 8px;
-
-            height: 8px;
-
-            background: #eab308;
-
-            border-radius: 50%;
-
-            margin-right: 12px;
-
-            opacity: 0;
-
-            transition: opacity 0.2s ease;
-
-        }
-
-
-
-        .dropdown-item:hover .dropdown-dot {
-
-            opacity: 1;
-
-        }
-
-
-
-        .dropdown-arrow-right {
-
-            margin-left: auto;
-
-            color: #9ca3af;
-
-            transition: color 0.2s ease;
-
-        }
-
-
-
-        .dropdown-item:hover .dropdown-arrow-right {
-
-            color: #eab308;
-
-        }
-
-
-
-        .dropdown-footer {
-
-            padding: 16px 24px;
-
-            background: linear-gradient(to right, rgba(254, 240, 138, 0.5), rgba(249, 250, 251, 0.5));
-
-            border-top: 1px solid rgba(229, 231, 235, 1);
-
-            text-align: center;
-
-            font-size: 12px;
-
-            color: #6b7280;
-
-        }
-
-
-
-        /* Right Section */
-
-        .header-actions {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 12px;
-
-        }
-
-
-
-        .contact-info {
-
-            display: none;
-
-            align-items: center;
-
-            gap: 8px;
-
-            margin-right: 16px;
-
-            font-size: 14px;
-
-            color: #6b7280;
-
-        }
-
-
-
-        .contact-icon {
-
-            color: #eab308;
-
-        }
-
-
-
-        .shop-btn {
-
-            background: linear-gradient(to right, #eab308, #f59e0b);
-
-            color: #000;
-
-            border: none;
-
-            padding: 8px 16px;
-
-            border-radius: 8px;
-
-            font-weight: 600;
-
-            font-size: 14px;
-
-            cursor: pointer;
-
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-
-            transition: all 0.3s ease;
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 8px;
-
-        }
-
-
-
-        .shop-btn:hover {
-
-            background: linear-gradient(to right, #f59e0b, #f97316);
-
-            transform: translateY(-2px);
-
-            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
-
-        }
-
-
-
-
-
-        @media (min-width: 768px) {
-
-            .contact-info {
-
-                display: flex;
-
-            }
-
-        }
-
-
-
-        @media (min-width: 1280px) {
-
-            .nav-desktop {
-
-                display: flex;
-
-            }
-
-        }
-
-
-
-        /* Enhanced certifications section with better centering and animations */
-
-        .certifications-section {
-
-            padding: 100px 0;
-
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-
-            position: relative;
-
-            overflow: hidden;
-
-        }
-
-
-
-        .certifications-section::before {
-
-            content: '';
-
-            position: absolute;
-
-            top: -50%;
-
-            left: -50%;
-
-            width: 200%;
-
-            height: 200%;
-
-            background: radial-gradient(circle, rgba(234, 179, 8, 0.05) 0%, transparent 70%);
-
-            animation: rotate 20s linear infinite;
-
-        }
-
-
-
-        @keyframes rotate {
-
-            from {
-
-                transform: rotate(0deg);
-
-            }
-
-
-
-            to {
-
-                transform: rotate(360deg);
-
-            }
-
-        }
-
-
-
-
-
-
-
-        [data-i18n].translating,
-
-        [data-i18n-placeholder].translating,
-
-        [data-i18n-title].translating {
-
-            opacity: 0;
-
-            transform: translateY(-5px);
-
-        }
-
-
-
-        @media (max-width: 768px) {
-
-            .page-qualita .shop-btn {
-
-                display: none !important;
-
-            }
-
-        }
-
-
-
-        .section-title {
-
-            text-align: center;
-
-            font-size: 3.5rem;
-
-            font-weight: 800;
-
-            color: #2c5530;
-
-            margin-bottom: 1rem;
-
-            position: relative;
-
-            z-index: 10;
-
-        }
-
-
-
-        .section-divider {
-
-            width: 80px;
-
-            height: 4px;
-
-            background: linear-gradient(135deg, #eab308, #f59e0b);
-
-            margin: 0 auto 2rem;
-
-            border-radius: 2px;
-
-            position: relative;
-
-            z-index: 10;
-
-        }
-
-
-
-        .certifications-intro {
-
-            text-align: center;
-
-            font-size: 1.2rem;
-
-            color: #6c757d;
-
-            margin-bottom: 60px;
-
-            max-width: 700px;
-
-            margin-left: auto;
-
-            margin-right: auto;
-
-            line-height: 1.8;
-
-            position: relative;
-
-            z-index: 10;
-
-        }
-
-
-
-        .certifications-grid {
-
-            display: grid;
-
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-
-            gap: 40px;
-
-            margin-top: 60px;
-
-            max-width: 1200px;
-
-            margin-left: auto;
-
-            margin-right: auto;
-
-            padding: 0 20px;
-
-            position: relative;
-
-            z-index: 10;
-
-        }
-
-
-
-        .certification-item {
-
-            background: white;
-
-            padding: 40px 30px;
-
-            border-radius: 20px;
-
-            text-align: center;
-
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-
-            position: relative;
-
-            overflow: hidden;
-
-            border: 2px solid transparent;
-
-        }
-
-
-
-        .certification-item::before {
-
-            content: '';
-
-            position: absolute;
-
-            top: 0;
-
-            left: -100%;
-
-            width: 100%;
-
-            height: 100%;
-
-            background: linear-gradient(90deg, transparent, rgba(234, 179, 8, 0.1), transparent);
-
-            transition: left 0.6s ease;
-
-        }
-
-
-
-        .certification-item:hover::before {
-
-            left: 100%;
-
-        }
-
-
-
-        .certification-item:hover {
-
-            transform: translateY(-15px) scale(1.02);
-
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-
-            border-color: #eab308;
-
-        }
-
-
-
-        .cert-logo {
-
-            width: 140px;
-
-            height: 100px;
-
-            object-fit: contain;
-
-            margin: 0 auto 25px;
-
-            display: block;
-
-            transition: transform 0.3s ease;
-
-        }
-
-
-
-        .certification-item:hover .cert-logo {
-
-            transform: scale(1.1);
-
-        }
-
-
-
-        .certification-item h3 {
-
-            color: #eab308;
-
-            font-size: 1.5rem;
-
-            margin-bottom: 20px;
-
-            font-weight: 700;
-
-            letter-spacing: -0.5px;
-
-        }
-
-
-
-        .certification-item p {
-
-            color: #6c757d;
-
-            font-size: 1rem;
-
-            line-height: 1.6;
-
-            font-weight: 400;
-
-        }
-
-
-
-        /* Added scroll animations */
-
-        .scroll-animate {
-
-            opacity: 0;
-
-            transform: translateY(50px);
-
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-
-        }
-
-
-
-        .scroll-animate.animate-in {
-
-            opacity: 1;
-
-            transform: translateY(0);
-
-        }
-
-
-
-        .scroll-animate-left {
-
-            opacity: 0;
-
-            transform: translateX(-50px);
-
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-
-        }
-
-
-
-        .scroll-animate-left.animate-in {
-
-            opacity: 1;
-
-            transform: translateX(0);
-
-        }
-
-
-
-        .scroll-animate-right {
-
-            opacity: 0;
-
-            transform: translateX(50px);
-
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-
-        }
-
-
-
-        .scroll-animate-right.animate-in {
-
-            opacity: 1;
-
-            transform: translateX(0);
-
-        }
-
-
-
-        .scroll-animate-scale {
-
-            opacity: 0;
-
-            transform: scale(0.8);
-
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-
-        }
-
-
-
-        .scroll-animate-scale.animate-in {
-
-            opacity: 1;
-
-            transform: scale(1);
-
-        }
-
-
-
-        @media (max-width: 768px) {
-
-            .certifications-section {
-
-                padding: 80px 0;
-
-            }
-
-
-
-            .section-title {
-
-                font-size: 2.5rem;
-
-            }
-
-
-
-            .certifications-grid {
-
-                grid-template-columns: 1fr;
-
-                gap: 30px;
-
-                padding: 0 15px;
-
-            }
-
-
-
-            .certification-item {
-
-                padding: 30px 20px;
-
-            }
-
-
-
-            .cert-logo {
-
-                width: 120px;
-
-                height: 80px;
-
-            }
-
-        }
-
-
-
-        @media (max-width: 768px) {
-
-            .nav-links {
-
-                display: none;
-
-            }
-
-
-
-            .hero h1 {
-
-                font-size: 2.5rem;
-
-            }
-
-
-
-            .hero-subtitle {
-
-                font-size: 1.25rem;
-
-            }
-
-
-
-            .section-title {
-
-                font-size: 2rem;
-
-            }
-
-
-
-            .cta-title {
-
-                font-size: 2rem;
-
-            }
-
-
-
-            .two-column {
-
-                grid-template-columns: 1fr;
-
-                gap: 40px;
-
-            }
-
-
-
-            .values-grid {
-
-                grid-template-columns: 1fr;
-
-                gap: 30px;
-
-            }
-
-
-
-            .footer-grid {
-
-                grid-template-columns: 1fr;
-
-            }
-
-
-
-            .timeline::before {
-
-                left: 20px;
-
-            }
-
-
-
-            .timeline-item:nth-child(odd) .timeline-content,
-
-            .timeline-item:nth-child(even) .timeline-content {
-
-                margin-left: 60px;
-
-                margin-right: 0;
-
-                text-align: left;
-
-            }
-
-
-
-            .timeline-marker {
-
-                left: 20px;
-
-                transform: translateX(-50%);
-
-            }
-
-
-
-            .cta-buttons {
-
-                flex-direction: column;
-
-                align-items: center;
-
-            }
-
-
-
-
-
-            .social-links {
-
-                flex-direction: row;
-
-                gap: 8px;
-
-            }
-
-
-
-            .social-link span {
-
-                display: none;
-
-            }
-
-        }
-
-
-
-        @media (max-width: 480px) {
-
-
-
-            /* Prevent horizontal scrolling */
-
-            body {
-
-                overflow-x: hidden;
-
-            }
-
-
-
-            * {
-
-                max-width: 100%;
-
-            }
-
-
-
-            .container {
-
-                padding: 0 16px;
-
-            }
-
-
-
-            .hero {
-
-                padding: 80px 0;
-
-            }
-
-
-
-            .hero h1 {
-
-                font-size: 2rem;
-
-            }
-
-
-
-            .content-section {
-
-                padding: 60px 0;
-
-            }
-
-
-
-            /* Touch-friendly buttons */
-
-            .btn,
-
-            button {
-
-                min-height: 48px;
-
-                padding: 14px 24px;
-
-                font-size: 16px;
-
-            }
-
-        }
-    </style>
-
-    <link rel="stylesheet" href="/css/site-header.css?v=4073d4186e" />
-    <link rel="stylesheet" href="/css/site-footer.css?v=4073d4186e" />
-    <script defer src="/js/site-header.js?v=4073d4186e"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qualità e certificazioni dell'olio EVO | l'Olio di Valeria</title>
+    <meta name="description" content="Acidità sotto lo 0,35%, perossidi sotto i limiti, certificazione biologica UE, vegana, Slow Food: come controlliamo la qualità del nostro olio extravergine." />
+    <link rel="canonical" href="https://oliodivaleria.it/qualita.html" />
+    <link rel="alternate" hreflang="it" href="https://oliodivaleria.it/qualita.html" />
+    <link rel="alternate" hreflang="en" href="https://oliodivaleria.it/en/qualita.html" />
+    <link rel="alternate" hreflang="de" href="https://oliodivaleria.it/de/qualita.html" />
+    <link rel="alternate" hreflang="fr" href="https://oliodivaleria.it/fr/qualita.html" />
+    <link rel="alternate" hreflang="x-default" href="https://oliodivaleria.it/qualita.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="l'Olio di Valeria" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:url" content="https://oliodivaleria.it/qualita.html" />
+    <meta property="og:title" content="Qualità e certificazioni dell'olio EVO | l'Olio di Valeria" />
+    <meta property="og:description" content="Acidità sotto lo 0,35%, perossidi sotto i limiti, certificazione biologica UE, vegana, Slow Food: come controlliamo la qualità del nostro olio extravergine." />
+    <meta property="og:image" content="https://oliodivaleria.it/assets/f1.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" />
+
+    <link rel="icon" href="/assets/favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/assets/site.webmanifest" />
+
+    <link rel="preload" as="image" type="image/webp" href="/assets/img/photos/olive-tree-640.webp" imagesrcset="/assets/img/photos/olive-tree-640.webp 640w, /assets/img/photos/olive-tree-960.webp 960w, /assets/img/photos/olive-tree-1200.webp 1200w" imagesizes="100vw" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" /></noscript>
+
+    <link rel="stylesheet" href="/css/site.css?v=c0fb4dffbd" />
+    <link rel="stylesheet" href="/css/cart.css?v=356dee0902" />
+    <link rel="stylesheet" href="/css/story.css?v=103f5a4121" />
+    <link rel="stylesheet" href="/css/site-header.css?v=7f5592a11e" />
+    <link rel="stylesheet" href="/css/site-footer.css?v=abaa59045d" />
+
+    <script type="importmap">{"imports":{"/js/cart.js":"/js/cart.js?v=4e4ff37b0f","/js/checkout.js":"/js/checkout.js?v=ab448236bb","/js/encryption-utils.js":"/js/encryption-utils.js?v=d92bf99928","/js/firebase-config.js":"/js/firebase-config.js?v=d5cf07ad15","/js/payment-config.js":"/js/payment-config.js?v=8b7b3ed216","/js/payment-providers.js":"/js/payment-providers.js?v=77c8edb961","/js/payment-service.js":"/js/payment-service.js?v=7dc2d63170","/js/security-utils.js":"/js/security-utils.js?v=5c184776ff","/js/shipping.js":"/js/shipping.js?v=94303623fd"}}</script>
+    <script defer src="/js/translations.js?v=d1b58fe6db"></script>
+    <script defer src="/js/translator.js?v=f68b044e49"></script>
+    <script defer src="/js/site-header.js?v=7b481b5dc3"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://oliodivaleria.it/qualita.html#webpage","url":"https://oliodivaleria.it/qualita.html","name":"Qualità e certificazioni dell'olio EVO | l'Olio di Valeria","description":"Acidità sotto lo 0,35%, perossidi sotto i limiti, certificazione biologica UE, vegana, Slow Food: come controlliamo la qualità del nostro olio extravergine.","inLanguage":"it","isPartOf":{"@id":"https://oliodivaleria.it/#website"},"publisher":{"@id":"https://oliodivaleria.it/#organization"},"primaryImageOfPage":"https://oliodivaleria.it/assets/f1.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oliodivaleria.it/"},{"@type":"ListItem","position":2,"name":"Qualità","item":"https://oliodivaleria.it/qualita.html"}]}]}</script>
 </head>
 
-
-
-    
-
-    <body class="page-qualita">
-
-        <!-- Header -->
-
-        <!-- site-header:start · generated from src/partials/site-header.html by `npm run build:header`: edit there, not here -->
+<body class="quality-page">
+<!-- site-header:start · generated from src/partials/site-header.html by `npm run build:header`: edit there, not here -->
 <div class="sh-shell" data-sh>
     <a class="sh-skip" href="#sh-content" data-i18n="header.skip">Vai al contenuto</a>
     <header class="sh">
@@ -1355,10 +82,10 @@
                 <div class="language-switcher sh__lang">
                     <button class="current-lang" type="button" aria-haspopup="true" aria-label="Lingua" data-i18n-aria-label="header.language"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="213.3" height="480" fill="#009246"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ce2b37"/></svg><span class="flag-text">IT</span><svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     <div class="lang-dropdown">
-                        <button class="lang-btn active" type="button" data-lang="it" lang="it"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="213.3" height="480" fill="#009246"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ce2b37"/></svg> <span>Italiano</span></button>
-                        <button class="lang-btn" type="button" data-lang="en" lang="en"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><path fill="#012169" d="M0 0h640v480H0z"/><path fill="#FFF" d="m75 0 244 181L562 0h78v62L400 241l240 178v61h-80L320 301 81 480H0v-60l239-178L0 64V0z"/><path fill="#C8102E" d="m424 281 216 159v40L369 281zm-184 20 6 35L54 480H0zM640 0v3L391 191l2-44L590 0zM0 0l239 176h-60L0 42z"/><path fill="#FFF" d="M241 0v480h160V0zM0 160v160h640V160z"/><path fill="#C8102E" d="M0 193v96h640v-96zM273 0v480h96V0z"/></svg> <span>English</span></button>
-                        <button class="lang-btn" type="button" data-lang="de" lang="de"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="640" height="160" fill="#000"/><rect y="160" width="640" height="160" fill="#D00"/><rect y="320" width="640" height="160" fill="#FFCE00"/></svg> <span>Deutsch</span></button>
-                        <button class="lang-btn" type="button" data-lang="fr" lang="fr"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="213.3" height="480" fill="#002395"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ED2939"/></svg> <span>Français</span></button>
+                        <a class="lang-btn active" data-lang="it" href="/qualita.html" hreflang="it" lang="it" aria-current="page"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="213.3" height="480" fill="#009246"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ce2b37"/></svg> <span>Italiano</span></a>
+                        <a class="lang-btn" data-lang="en" href="/en/qualita.html" hreflang="en" lang="en"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><path fill="#012169" d="M0 0h640v480H0z"/><path fill="#FFF" d="m75 0 244 181L562 0h78v62L400 241l240 178v61h-80L320 301 81 480H0v-60l239-178L0 64V0z"/><path fill="#C8102E" d="m424 281 216 159v40L369 281zm-184 20 6 35L54 480H0zM640 0v3L391 191l2-44L590 0zM0 0l239 176h-60L0 42z"/><path fill="#FFF" d="M241 0v480h160V0zM0 160v160h640V160z"/><path fill="#C8102E" d="M0 193v96h640v-96zM273 0v480h96V0z"/></svg> <span>English</span></a>
+                        <a class="lang-btn" data-lang="de" href="/de/qualita.html" hreflang="de" lang="de"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="640" height="160" fill="#000"/><rect y="160" width="640" height="160" fill="#D00"/><rect y="320" width="640" height="160" fill="#FFCE00"/></svg> <span>Deutsch</span></a>
+                        <a class="lang-btn" data-lang="fr" href="/fr/qualita.html" hreflang="fr" lang="fr"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="213.3" height="480" fill="#002395"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ED2939"/></svg> <span>Français</span></a>
                     </div>
                 </div>
                 <button class="sh__cart cart-container" id="cartToggle" type="button" aria-label="Carrello" data-i18n-aria-label="header.cart">
@@ -1406,506 +133,109 @@
 <span id="sh-content"></span>
 <!-- site-header:end -->
 
-        <!-- Changed background from gradient amber/yellow to pure white -->
-
-        <div class="min-h-screen bg-white">
-
-            <!-- Hero Section with reliable dark background -->
-
-            <section class="relative py-32 px-4 overflow-hidden bg-gray-900 scroll-animate"
-                style="background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('assets/f1.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
-
-                <div class="relative z-10 max-w-6xl mx-auto">
-
-                    <div class="max-w-3xl">
-
-                        <span
-                            class="inline-block mb-6 bg-yellow-400 text-black hover:bg-yellow-500 text-sm font-bold px-6 py-2 rounded-full scroll-animate-scale" data-i18n="header.qualita">
-
-                            Qualità Premium
-
-                        </span>
-
-                        <h1 class="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight scroll-animate-left">
-                            <span data-i18n="t_66ef114c">Qualità dell'</span>
-                            <!-- Enhanced contrast for the animated text -->
-                            <span class="text-yellow-400 animate-pulse drop-shadow-lg"> <span data-i18n="t_94432103">Olio di Valeria</span> </span>
-                        </h1>
-
-                        <p
-                            class="text-xl text-white mb-8 leading-relaxed max-w-2xl drop-shadow-md scroll-animate-right">
-
-                            La qualità dell'Olio di Valeria nasce da controlli rigorosi e standard di eccellenza
-
-                            sull'olio di oliva extravergine.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-            <!-- Health Benefits Section -->
-
-            <section class="py-20 px-4">
-
-                <div class="max-w-6xl mx-auto">
-
-                    <div class="text-center mb-16 scroll-animate">
-
-                        <h2 class="text-4xl font-bold text-black mb-4">Benefici per la
-
-                            Salute</h2>
-
-                        <div class="w-24 h-1 bg-yellow-400 mx-auto mb-6"></div>
-
-                        <p class="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-
-                            Il nostro olio extravergine di oliva è ricco di componenti benefici che contribuiscono al
-
-                            benessere del tuo organismo.
-
-                        </p>
-
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-                        <!-- Vitamina E -->
-
-                        <div
-                            class="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-2 border-gray-100 hover:border-yellow-400 bg-white rounded-lg p-8 text-center scroll-animate">
-
-                            <div
-                                class="w-16 h-16 bg-yellow-400 text-black rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-
-                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-
-                                    <path
-                                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-
-                                    </path>
-
-                                </svg>
-
-                            </div>
-
-                            <h3 class="text-xl font-bold text-black mb-4">
-
-                                Vitamina E</h3>
-
-                            <p class="text-gray-600 leading-relaxed">
-
-                                Potente antiossidante naturale che protegge le cellule dai danni dei radicali liberi.
-
-                            </p>
-
-                        </div>
-
-                        <!-- Grassi Monoinsaturi -->
-
-                        <div
-                            class="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-2 border-gray-100 hover:border-yellow-400 bg-white rounded-lg p-8 text-center scroll-animate">
-
-                            <div
-                                class="w-16 h-16 bg-black text-yellow-400 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-
-                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-
-                                    <path d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"
-                                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-
-                                    </path>
-
-                                </svg>
-
-                            </div>
-
-                            <h3 class="text-xl font-bold text-black mb-4">Grassi Monoinsaturi</h3>
-
-                            <p class="text-gray-600 leading-relaxed">Favoriscono la salute
-
-                                cardiovascolare e aiutano a mantenere livelli ottimali di colesterolo.</p>
-
-                        </div>
-
-                        <!-- Acido Oleico -->
-
-                        <div
-                            class="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-2 border-gray-100 hover:border-yellow-400 bg-white rounded-lg p-8 text-center scroll-animate">
-
-                            <div
-                                class="w-16 h-16 bg-yellow-400 text-black rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-
-                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-
-                                    <path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"
-                                        stroke-width="2"></path>
-
-                                </svg>
-
-                            </div>
-
-                            <h3 class="text-xl font-bold text-black mb-4">
-
-                                Acido Oleico</h3>
-
-                            <p class="text-gray-600 leading-relaxed">
-
-                                Acido grasso essenziale che supporta il sistema immunitario e la salute della pelle.</p>
-
-                        </div>
-
-                        <!-- Acido Palmitico -->
-
-                        <div
-                            class="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-2 border-gray-100 hover:border-yellow-400 bg-white rounded-lg p-8 text-center scroll-animate">
-
-                            <div
-                                class="w-16 h-16 bg-black text-yellow-400 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-
-                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-
-                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round"
-                                        stroke-linejoin="round" stroke-width="2"></path>
-
-                                </svg>
-
-                            </div>
-
-                            <h3 class="text-xl font-bold text-black mb-4">
-
-                                Acido Palmitico</h3>
-
-                            <p class="text-gray-600 leading-relaxed">Contribuisce alla struttura delle
-
-                                membrane cellulari e al metabolismo energetico.</p>
-
-                        </div>
-
-                        <!-- Acido Linoleico -->
-
-                        <div
-                            class="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-2 border-gray-100 hover:border-yellow-400 bg-white rounded-lg p-8 text-center scroll-animate">
-
-                            <div
-                                class="w-16 h-16 bg-yellow-400 text-black rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-
-                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-
-                                    <path
-                                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-
-                                    </path>
-
-                                </svg>
-
-                            </div>
-
-                            <h3 class="text-xl font-bold text-black mb-4">
-
-                                Acido Linoleico</h3>
-
-                            <p class="text-gray-600 leading-relaxed">Acido grasso omega-6 essenziale per
-
-                                la salute della pelle e del sistema nervoso.</p>
-
-                        </div>
-
-                        <!-- Acido Stearico -->
-
-                        <div
-                            class="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-2 border-gray-100 hover:border-yellow-400 bg-white rounded-lg p-8 text-center scroll-animate">
-
-                            <div
-                                class="w-16 h-16 bg-black text-yellow-400 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-
-                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-
-                                    <path d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"
-                                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-
-                                    </path>
-
-                                </svg>
-
-                            </div>
-
-                            <h3 class="text-xl font-bold text-black mb-4">
-
-                                Acido Stearico</h3>
-
-                            <p class="text-gray-600 leading-relaxed">
-
-                                Supporta la produzione di energia e mantiene la stabilità dell'olio nel tempo.</p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-            <!-- Quality Control Section -->
-
-            <section class="py-20 px-4 bg-black text-white relative overflow-hidden">
-
-                <div class="absolute top-20 left-20 w-72 h-72 bg-yellow-400/10 rounded-full blur-3xl"></div>
-
-                <div class="absolute bottom-20 right-20 w-96 h-96 bg-yellow-400/5 rounded-full blur-3xl"></div>
-
-                <div class="max-w-6xl mx-auto relative z-10">
-
-                    <div class="text-center mb-16 scroll-animate">
-
-                        <span
-                            class="inline-block mb-6 bg-yellow-400 text-black hover:bg-yellow-500 text-sm font-bold px-6 py-2 rounded-full">
-
-                            Controllo Qualità
-
-                        </span>
-
-                        <h2 class="text-4xl font-bold mb-4">Parametri di Eccellenza
-
-                        </h2>
-
-                        <div class="w-24 h-1 bg-yellow-400 mx-auto mb-6"></div>
-
-                        <p class="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
-
-                            Ogni lotto del nostro olio viene sottoposto a rigorosi controlli per garantire la massima
-
-                            qualità e purezza.
-
-                        </p>
-
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-                        <!-- Acidità -->
-
-                        <div
-                            class="bg-white/20 backdrop-blur-sm border border-white/30 hover:bg-white/25 transition-all duration-300 group rounded-lg p-8 scroll-animate-left">
-
-                            <div
-                                class="w-20 h-20 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-2xl flex items-center justify-center mb-6 text-black group-hover:scale-110 transition-transform duration-300">
-
-                                <svg class="w-12 h-12" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-
-                                    <path d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"
-                                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-
-                                    </path>
-
-                                </svg>
-
-                            </div>
-
-                            <h3 class="text-2xl font-bold text-white mb-2">
-
-                                Acidità</h3>
-
-                            <div class="text-3xl font-bold text-yellow-400 mb-2">≤ 0,35%</div>
-
-                            <div class="text-sm text-gray-300 mb-4">Limite
-
-                                legale: 0,80%</div>
-
-                            <p class="text-gray-200 leading-relaxed">Il
-
-                                nostro olio mantiene un'acidità eccezionalmente bassa, molto al di sotto dei limiti di
-
-                                legge, garantendo freschezza e qualità superiore.</p>
-
-                        </div>
-
-                        <!-- Polifenoli -->
-
-                        <div
-                            class="bg-white/20 backdrop-blur-sm border border-white/30 hover:bg-white/25 transition-all duration-300 group rounded-lg p-8 scroll-animate">
-
-                            <div
-                                class="w-20 h-20 bg-gradient-to-br from-yellow-400 to-amber-500 rounded-2xl flex items-center justify-center mb-6 text-black group-hover:scale-110 transition-transform duration-300">
-
-                                <svg class="w-12 h-12" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-
-                                    <path
-                                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-
-                                    </path>
-
-                                </svg>
-
-                            </div>
-
-                            <h3 class="text-2xl font-bold text-white mb-2">Polifenoli</h3>
-
-                            <div class="text-3xl font-bold text-yellow-400 mb-2">Valori Elevati</div>
-
-                            <div class="text-sm text-gray-300 mb-4">
-
-                                Benefici cardiovascolari</div>
-
-                            <p class="text-gray-200 leading-relaxed">Ricchi di polifenoli naturali che
-
-                                prevengono l'invecchiamento e supportano il sistema circolatorio. I valori rimangono
-
-                                alti per tutto il primo anno.</p>
-
-                        </div>
-
-                        <!-- Perossidi -->
-
-                        <div
-                            class="bg-white/20 backdrop-blur-sm border border-white/30 hover:bg-white/25 transition-all duration-300 group rounded-lg p-8 scroll-animate-right">
-
-                            <div
-                                class="w-20 h-20 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-2xl flex items-center justify-center mb-6 text-black group-hover:scale-110 transition-transform duration-300">
-
-                                <svg class="w-12 h-12" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-
-                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round"
-                                        stroke-linejoin="round" stroke-width="2"></path>
-
-                                </svg>
-
-                            </div>
-
-                            <h3 class="text-2xl font-bold text-white mb-2">
-
-                                Perossidi</h3>
-
-                            <div class="text-3xl font-bold text-yellow-400 mb-2">
-
-                                &lt; 20</div>
-
-                            <div class="text-sm text-gray-300 mb-4">
-
-                                Limite massimo: 20</div>
-
-                            <p class="text-gray-200 leading-relaxed">Bassi livelli di perossidi
-
-                                garantiscono che l'olio mantenga il suo sapore autentico e le sue proprietà
-
-                                organolettiche nel tempo.</p>
-
-                        </div>
-
-                    </div>
-
-                    <div class="mt-16 text-center scroll-animate-scale">
-
-                        <div
-                            class="bg-gradient-to-r from-yellow-400/20 to-transparent p-8 rounded-2xl border border-yellow-400/20">
-
-                            <h3 class="text-2xl font-bold text-white mb-4">Garanzia di Qualità</h3>
-
-                            <p class="text-lg text-gray-300 leading-relaxed max-w-3xl mx-auto">
-
-                                Ogni bottiglia di <span class="text-yellow-400 font-semibold">Olio di Valeria</span>
-
-                                rappresenta l'eccellenza della tradizione olearia italiana, con controlli costanti
-
-                                che assicurano la massima qualità dal frantoio alla tua tavola.
-
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-        </div>
-
-        <!-- Enhanced certifications section with perfect centering and animations -->
-
-        <section class="certifications-section" id="certifications">
-
-            <div class="container">
-
-                <h2 class="section-title scroll-animate" data-i18n="t_dd40c706">Le Nostre
-
-                    Certificazioni</h2>
-
-                <div class="section-divider scroll-animate"></div>
-
-                <p class="certifications-intro scroll-animate" data-i18n="t_999e871b">La qualità dei
-
-                    nostri prodotti è garantita dalle più prestigiose certificazioni del settore alimentare.</p>
-
-                <div class="certifications-grid">
-
-                    <div class="certification-item scroll-animate">
-
-                        <img alt="Certificazione Biologica" class="cert-logo" data-i18n-alt="img.alt.certBio"
-                            src="assets/marchio-bio-ue.jpg" />
-
-                        <h3 data-i18n="t_6634a4d9">Biologico</h3>
-
-                        <p data-i18n="t_f2f4be72">Certificazione biologica che
-
-                            garantisce prodotti naturali e sostenibili</p>
-
-                    </div>
-
-                    <div class="certification-item scroll-animate">
-
-                        <img alt="Certificazione Vegana" class="cert-logo" data-i18n-alt="img.alt.certVegan"
-                            src="assets/cropped-v-label-logo.png" />
-
-                        <h3 data-i18n="t_814943ef">Vegano</h3>
-
-                        <p data-i18n="t_0f597fc7">Prodotti completamente vegani, senza
-
-                            ingredienti di origine animale</p>
-
-                    </div>
-
-                    <div class="certification-item scroll-animate">
-
-                        <img alt="Slow Food" class="cert-logo" data-i18n-alt="img.alt.certSlowFood"
-                            src="assets/slow-food-logo-vector.png" />
-
-                        <h3 data-i18n="t_88909d11">Slow Food</h3>
-
-                        <p data-i18n="t_b6eff390">Riconoscimento per la qualità e la
-
-                            tradizione dei nostri metodi di produzione</p>
-
-                    </div>
-
-                    <div class="certification-item scroll-animate">
-
-                        <img alt="Distretto Sicani" class="cert-logo" data-i18n-alt="img.alt.certSicani"
-                            src="assets/01_Marchio-DRQ-Sicani.png" />
-
-                        <h3 data-i18n="t_f8e845f1">Distretto Sicani</h3>
-
-                        <p data-i18n="t_5259c522">Facciamo parte del Distretto Rurale di
-
-                            Qualità dei Sicani</p>
-
-                    </div>
-
-                </div>
-
+    <main id="main">
+        <section class="ui-page-hero" aria-labelledby="page-title">
+            <div class="ui-page-hero__media"><img src="/assets/img/photos/olive-tree-640.webp" srcset="/assets/img/photos/olive-tree-640.webp 640w, /assets/img/photos/olive-tree-960.webp 960w, /assets/img/photos/olive-tree-1200.webp 1200w" sizes="100vw" width="1200" height="1600" alt="" fetchpriority="high" decoding="async" /></div>
+            <div class="ui-wrap ui-page-hero__content">
+                <nav class="ui-crumbs" aria-label="Percorso"><ol><li><a href="/">Home</a></li><li aria-current="page">Qualità</li></ol></nav>
+                <h1 id="page-title">La qualità del nostro olio extravergine</h1>
+                <p class="ui-page-hero__lead">Controlli su ogni lotto e certificazioni indipendenti: ecco cosa c'è dietro ogni bottiglia.</p>
             </div>
-
         </section>
 
-        <!-- Footer with Social Media -->
+        <section class="ui-section" aria-labelledby="params-title">
+            <div class="ui-wrap">
+                <div class="ui-head" data-animate="rise">
+                    <h2 class="ui-title" id="params-title">I parametri che misuriamo</h2>
+                    <p class="ui-lead">Ogni lotto viene analizzato. Ecco i valori che contano di più per un extravergine.</p>
+                </div>
+                <ul class="ui-cards" data-animate="stagger">
+                    <li class="ui-card">
+                        <h3>Acidità</h3>
+                        <p class="ui-card__value">≤ 0,35%</p>
+                        <p class="ui-card__meta">limite di legge 0,8%</p>
+                        <p>Molto al di sotto del limite: segno di olive sane, raccolte a mano e lavorate subito.</p>
+                    </li>
+                    <li class="ui-card">
+                        <h3>Perossidi</h3>
+                        <p class="ui-card__value">&lt; 20</p>
+                        <p class="ui-card__meta">limite di legge 20 meq O₂/kg</p>
+                        <p>Valori bassi vogliono dire un olio che conserva nel tempo sapore e profumo.</p>
+                    </li>
+                    <li class="ui-card">
+                        <h3>Polifenoli</h3>
+                        <p class="ui-card__value">Elevati</p>
+                        <p class="ui-card__meta">per tutto il primo anno</p>
+                        <p>Sono loro a dare all'olio le note amare e piccanti di un extravergine fresco.</p>
+                    </li>
+                </ul>
+                <p class="ui-note ui-after" data-animate="rise"><i class="fas fa-shield-halved" aria-hidden="true"></i> Ogni bottiglia è controllata con costanza, dal frantoio alla tua tavola.</p>
+            </div>
+        </section>
 
-        <!-- site-footer:start · generated from src/partials/site-footer.html by `npm run build`: edit there, not here -->
+        <section class="ui-section ui-section--leaf" aria-labelledby="inside-title">
+            <div class="ui-wrap ui-split">
+                <figure class="ui-split__media" data-animate="photo"><img src="/assets/img/photos/still-life-640.webp" srcset="/assets/img/photos/still-life-640.webp 640w, /assets/img/photos/still-life-1024.webp 1024w, /assets/img/photos/still-life-1600.webp 1600w" sizes="(min-width: 960px) 45vw, 92vw" width="2048" height="1365" alt="Ampolla di olio extravergine de l'Olio di Valeria tra rametti di ulivo e olive verdi" loading="lazy" decoding="async" /></figure>
+                <div class="ui-split__text" data-animate="rise">
+                    <h2 class="ui-title" id="inside-title">Cosa c'è nel nostro olio</h2>
+                    <dl class="q-inside">
+                        <dt>Acido oleico</dt>
+                        <dd>È il principale acido grasso dell'olio d'oliva, un grasso insaturo. Sostituire nella dieta i grassi saturi con grassi insaturi contribuisce al mantenimento di livelli normali di colesterolo nel sangue.</dd>
+                        <dt>Vitamina E</dt>
+                        <dd>L'olio extravergine contiene vitamina E, che contribuisce alla protezione delle cellule dallo stress ossidativo.</dd>
+                        <dt>Gli altri acidi grassi</dt>
+                        <dd>In misura minore contiene, come ogni extravergine, acido palmitico, linoleico e stearico.</dd>
+                    </dl>
+                    <p class="ui-small">Una dieta varia ed equilibrata e uno stile di vita sano sono importanti per la salute.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="ui-section" id="certifications" aria-labelledby="certs-title">
+            <div class="ui-wrap">
+                <div class="ui-head" data-animate="rise">
+                    <h2 class="ui-title" id="certs-title">Le nostre certificazioni</h2>
+                    <p class="ui-lead">La qualità dei nostri prodotti è verificata da enti e marchi riconosciuti.</p>
+                </div>
+                <ul class="ui-cards q-certs" data-animate="stagger">
+                    <li class="ui-card">
+                        <span class="q-certs__logo"><img src="/assets/home/cert-bio-ue.webp" width="112" height="112" alt="" loading="lazy" decoding="async" /></span>
+                        <h3>Biologico UE</h3>
+                        <p>Certificazione biologica dell'Unione Europea: coltivazione naturale e sostenibile, senza prodotti chimici di sintesi.</p>
+                    </li>
+                    <li class="ui-card">
+                        <span class="q-certs__logo"><img src="/assets/home/cert-v-label.webp" width="112" height="112" alt="" loading="lazy" decoding="async" /></span>
+                        <h3>Vegano</h3>
+                        <p>Marchio V-Label: nessun ingrediente di origine animale, in nessuna fase.</p>
+                    </li>
+                    <li class="ui-card">
+                        <span class="q-certs__logo"><img src="/assets/home/cert-slow-food.webp" width="219" height="104" alt="" loading="lazy" decoding="async" /></span>
+                        <h3>Slow Food</h3>
+                        <p>Riconoscimento per la qualità e per i metodi di produzione tradizionali.</p>
+                    </li>
+                    <li class="ui-card">
+                        <span class="q-certs__logo"><img src="/assets/home/cert-drq-sicani.webp" width="324" height="104" alt="" loading="lazy" decoding="async" /></span>
+                        <h3>Distretto Sicani</h3>
+                        <p>Facciamo parte del Distretto Rurale di Qualità dei Sicani.</p>
+                    </li>
+                </ul>
+                <p class="ui-small ui-after" data-animate="rise"><i class="fas fa-route" aria-hidden="true"></i> La rintracciabilità della filiera è certificata da CSQA.</p>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--dark" aria-labelledby="cta-title">
+            <div class="ui-wrap ui-narrow ui-cta" data-animate="rise">
+                <h2 class="ui-title" id="cta-title">Dall'ulivo alla bottiglia</h2>
+                <p class="ui-lead">Scopri le sei fasi del nostro lavoro, dalla potatura al controllo di ogni lotto.</p>
+                <div class="ui-actions ui-actions--center">
+                    <a class="ui-btn ui-btn--gold ui-btn--lg" href="/#metodo">Il nostro metodo</a>
+                    <a class="ui-btn ui-btn--line-light ui-btn--lg" href="/shop.html">Vai allo shop</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<!-- site-footer:start · generated from src/partials/site-footer.html by `npm run build`: edit there, not here -->
 <footer class="sf">
     <div class="sf-wrap sf__main">
         <div class="sf__brand">
@@ -1977,92 +307,55 @@
     </div>
 </footer>
 <!-- site-footer:end -->
+<!-- Quick add dialog (js/quick-add.js) and cart drawer (js/cart.js), on every page with the shop header -->
+<div class="quick-add-modal-overlay" id="quickAddOverlay">
+    <div class="quick-add-modal" role="dialog" aria-modal="true" aria-labelledby="qa-title">
+        <button class="quick-add-close" type="button" aria-label="Chiudi" data-i18n-aria-label="cart.closeDialog"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <div class="quick-add-content">
+            <img class="qa-image" id="qa-image" src="/assets/odvlogo.png" width="400" height="400" alt="" />
+            <div class="qa-details">
+                <p class="qa-title" id="qa-title">l'Olio di Valeria</p>
+                <p class="qa-brand">l'Olio di Valeria</p>
+                <p class="qa-sizes-title" data-i18n="cart.sizeTitle">Scegli il formato</p>
+                <div class="qa-sizes" id="qa-sizes"></div>
+                <div class="qa-qty-wrapper">
+                    <p class="qa-qty-title" data-i18n="cart.quantity">Quantità</p>
+                    <div class="qa-qty-selector">
+                        <button class="qa-qty-btn minus" type="button" aria-label="Diminuisci la quantità" data-i18n-aria-label="cart.decrease"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                        <span class="qa-qty-val" id="qa-qty">1</span>
+                        <button class="qa-qty-btn plus" type="button" aria-label="Aumenta la quantità" data-i18n-aria-label="cart.increase"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <p class="qa-price" id="qa-price"></p>
+                <button class="qa-submit" id="qa-submit" type="button"><i class="fas fa-cart-plus" aria-hidden="true"></i> <span data-i18n="cart.add">Aggiungi al carrello</span></button>
+            </div>
+        </div>
+    </div>
+</div>
 
-        <!-- Added JavaScript for scroll animations -->
-
-        <script>
-
-            // Intersection Observer for scroll animations
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry, index) => {
-                    if (entry.isIntersecting) {
-                        const delay = entry.target.classList.contains('certification-item') ? index * 150 : 0;
-                        setTimeout(() => {
-                            entry.target.classList.add('animate-in');
-                        }, delay);
-                    }
-                });
-            }, observerOptions);
-
-            // Observe all elements with scroll animation classes
-            function initAnimations() {
-                const animatedElements = document.querySelectorAll('.scroll-animate, .scroll-animate-left, .scroll-animate-right, .scroll-animate-scale');
-                animatedElements.forEach(el => {
-                    observer.observe(el);
-                    // Fallback: If element is already in view, animate it immediately
-                    const rect = el.getBoundingClientRect();
-                    if (rect.top < window.innerHeight && rect.bottom > 0) {
-                        el.classList.add('animate-in');
-                    }
-                });
-            }
-
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', initAnimations);
-            } else {
-                initAnimations();
-            }
-
-
-
-            // Add smooth scrolling behavior
-
-            document.documentElement.style.scrollBehavior = 'smooth';
-
-        </script>
-
-        <script>
-
-            const header = document.querySelector('.sh') || document.createElement('div');
-
-
-
-            window.addEventListener('scroll', () => {
-
-                if (window.scrollY > 50) {
-
-                    header.classList.add('scrolled');
-
-                } else {
-
-                    header.classList.remove('scrolled');
-
-                }
-
-            });
-
-        </script>
-
-    <!-- Cookie Consent Scripts -->
-    <script src="js/cookie-utils.js"></script>
-    <script src="js/cookie-consent.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            try {
-                if (typeof CookieUtils !== 'undefined' && typeof UserPreferences !== 'undefined') {
-                    window.userPreferences = new UserPreferences();
-                }
-            } catch (error) {
-                console.error('Error initializing cookie systems:', error);
-            }
-        });
-    </script>
-
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar" aria-labelledby="cart-title">
+    <div class="cart-header">
+        <h2 class="cart-title" id="cart-title" data-i18n="cart.title">Carrello</h2>
+        <button class="cart-close" id="cartClose" type="button" aria-label="Chiudi il carrello" data-i18n-aria-label="cart.close"><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <div class="empty-cart">
+            <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+            <p class="empty-cart__title" data-i18n="cart.emptyTitle">Il tuo carrello è vuoto</p>
+            <p data-i18n="cart.emptyText">Scegli un olio dallo shop per iniziare.</p>
+        </div>
+    </div>
+    <div class="cart-total" id="cartTotal" hidden>
+        <p class="total-row"><span class="total-label" data-i18n="cart.total">Totale</span> <span class="total-price" id="totalPrice">0,00 €</span></p>
+        <button class="checkout-btn" type="button"><i class="fas fa-credit-card" aria-hidden="true"></i> <span data-i18n="cart.checkout">Procedi all'acquisto</span></button>
+    </div>
+</aside>
+    <script src="/js/quick-add.js?v=a6343aee55"></script>
+    <script src="/js/cookie-utils.js?v=34e038d2ac"></script>
+    <script src="/js/cookie-consent.js?v=ed289d4d12"></script>
+    <script type="module" src="/js/site.js?v=1cf2ec745c"></script>
+    <script type="module" src="/js/animations.js?v=f6d532789c"></script>
 </body>
-</html>
 
+</html>

@@ -16,10 +16,6 @@ const root = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 
 // Only the pages not rebuilt from src/pages yet: scripts/build-site.mjs writes the others, header included
 const PAGES = {
-    'chisiamo.html': 'chisiamo',
-    'aziendaagr.html': 'azienda',
-    'qualita.html': 'qualita',
-    'galleria.html': 'galleria',
     'dovesiamo.html': 'where',
     'contatti.html': 'contact',
     'faq.html': null

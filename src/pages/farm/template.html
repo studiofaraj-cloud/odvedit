@@ -1,0 +1,91 @@
+<!-- "L'azienda agricola" page body: the farm, its land, varieties and standards. Text in text.mjs. -->
+{{=hero}}
+
+        <section class="ui-section" aria-labelledby="story-title">
+            <div class="ui-wrap ui-pair">
+                <div data-animate="rise">
+                    <h2 class="ui-title" id="story-title">{{farm.story.title}}</h2>
+                    <p class="ui-lead">{{farm.story.lead}}</p>
+                </div>
+                <ol class="ui-timeline ui-timeline--light" data-animate="stagger">
+                    <li><span class="ui-timeline__when">1987</span><h3>{{farm.story.y1987.title}}</h3><p>{{farm.story.y1987.text}}</p></li>
+                    <li><span class="ui-timeline__when">{{farm.story.y2000.when}}</span><h3>{{farm.story.y2000.title}}</h3><p>{{farm.story.y2000.text}}</p></li>
+                    <li><span class="ui-timeline__when">2019</span><h3>{{farm.story.y2019.title}}</h3><p>{{farm.story.y2019.text}}</p></li>
+                    <li><span class="ui-timeline__when">{{about.timeline.now}}</span><h3>{{farm.story.today.title}}</h3><p>{{farm.story.today.text}}</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--leaf" aria-labelledby="land-title">
+            <div class="ui-wrap ui-split">
+                <figure class="ui-split__media" data-animate="photo">{{=landPhoto}}</figure>
+                <div class="ui-split__text" data-animate="rise">
+                    <h2 class="ui-title" id="land-title">{{farm.land.title}}</h2>
+                    <p>{{farm.land.text}}</p>
+                    <ul class="ui-figures">
+                        <li><strong data-count>550</strong> <span>{{farm.land.altitude}}</span></li>
+                        <li><strong data-count>30</strong> <span>{{farm.land.sea}}</span></li>
+                        <li><strong data-count>11</strong> <span>{{farm.land.hectares}}</span></li>
+                        <li><strong>{{=litres}}</strong> <span>{{farm.land.litres}}</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="ui-section" aria-labelledby="cultivars-title">
+            <div class="ui-wrap">
+                <div class="ui-head" data-animate="rise">
+                    <h2 class="ui-title" id="cultivars-title">{{farm.cultivars.title}}</h2>
+                    <p class="ui-lead">{{farm.cultivars.lead}}</p>
+                </div>
+                <ul class="ui-cards" data-animate="stagger">
+                    <li class="ui-card"><i class="fas fa-seedling ui-card__icon" aria-hidden="true"></i><h3>Biancolilla</h3><p>{{farm.cultivars.biancolilla}}</p></li>
+                    <li class="ui-card"><i class="fas fa-seedling ui-card__icon" aria-hidden="true"></i><h3>Nocellara</h3><p>{{farm.cultivars.nocellara}}</p></li>
+                    <li class="ui-card"><i class="fas fa-seedling ui-card__icon" aria-hidden="true"></i><h3>San Benedetto</h3><p>{{farm.cultivars.sanBenedetto}}</p></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--dark" aria-labelledby="standards-title">
+            <div class="ui-wrap">
+                <div class="ui-head" data-animate="rise">
+                    <h2 class="ui-title" id="standards-title">{{farm.standards.title}}</h2>
+                    <p class="ui-lead">{{farm.standards.lead}}</p>
+                </div>
+                <ul class="ui-cards" data-animate="stagger">
+                    <li class="ui-card"><i class="fas fa-vial ui-card__icon" aria-hidden="true"></i><h3>{{farm.standards.acidity.title}}</h3><p>{{farm.standards.acidity.text}}</p></li>
+                    <li class="ui-card"><i class="fas fa-temperature-low ui-card__icon" aria-hidden="true"></i><h3>{{farm.standards.cold.title}}</h3><p>{{farm.standards.cold.text}}</p></li>
+                    <li class="ui-card"><i class="fas fa-stopwatch ui-card__icon" aria-hidden="true"></i><h3>{{farm.standards.fast.title}}</h3><p>{{farm.standards.fast.text}}</p></li>
+                    <li class="ui-card"><i class="fas fa-droplet ui-card__icon" aria-hidden="true"></i><h3>{{farm.standards.polyphenols.title}}</h3><p>{{farm.standards.polyphenols.text}}</p></li>
+                </ul>
+                <p class="ui-after" data-animate="rise"><a class="ui-btn ui-btn--line-light" href="/qualita.html">{{header.qualita}} <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+            </div>
+        </section>
+
+        <section class="ui-section" aria-labelledby="places-title">
+            <div class="ui-wrap ui-narrow" data-animate="rise">
+                <h2 class="ui-title" id="places-title">{{farm.places.title}}</h2>
+                <div class="ui-places">
+                    <address>
+                        <strong>{{farm.places.office}}</strong>
+                        Contrada Serre, 19<br />92020 San Biagio Platani (AG)
+                    </address>
+                    <address>
+                        <strong>{{farm.places.plant}}</strong>
+                        Via Alcide De Gasperi, 4<br />92020 San Biagio Platani (AG)
+                    </address>
+                    <address>
+                        <strong>{{farm.places.phone}}</strong>
+                        <a href="tel:+393273098513">+39&nbsp;327&nbsp;309&nbsp;8513</a>
+                    </address>
+                    <address>
+                        <strong>Email</strong>
+                        <a href="mailto:info@oliodivaleria.it">info@oliodivaleria.it</a>
+                    </address>
+                </div>
+                <p class="ui-note"><strong>{{farm.places.certs}}:</strong> {{farm.places.certsList}}</p>
+                <div class="ui-actions">
+                    <a class="ui-btn ui-btn--dark" href="/dovesiamo.html"><i class="fas fa-route" aria-hidden="true"></i> {{farm.places.directions}}</a>
+                </div>
+            </div>
+        </section>

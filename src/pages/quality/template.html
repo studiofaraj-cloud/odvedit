@@ -1,0 +1,93 @@
+<!-- "Qualità" page body: analyses, what is in the oil, certifications (the home links to #certifications). -->
+{{=hero}}
+
+        <section class="ui-section" aria-labelledby="params-title">
+            <div class="ui-wrap">
+                <div class="ui-head" data-animate="rise">
+                    <h2 class="ui-title" id="params-title">{{quality.params.title}}</h2>
+                    <p class="ui-lead">{{quality.params.lead}}</p>
+                </div>
+                <ul class="ui-cards" data-animate="stagger">
+                    <li class="ui-card">
+                        <h3>{{quality.params.acidity.title}}</h3>
+                        <p class="ui-card__value">{{=acidity}}</p>
+                        <p class="ui-card__meta">{{quality.params.acidity.limit}}</p>
+                        <p>{{quality.params.acidity.text}}</p>
+                    </li>
+                    <li class="ui-card">
+                        <h3>{{quality.params.peroxides.title}}</h3>
+                        <p class="ui-card__value">&lt; 20</p>
+                        <p class="ui-card__meta">{{quality.params.peroxides.limit}}</p>
+                        <p>{{quality.params.peroxides.text}}</p>
+                    </li>
+                    <li class="ui-card">
+                        <h3>{{quality.params.polyphenols.title}}</h3>
+                        <p class="ui-card__value">{{quality.params.polyphenols.value}}</p>
+                        <p class="ui-card__meta">{{quality.params.polyphenols.limit}}</p>
+                        <p>{{quality.params.polyphenols.text}}</p>
+                    </li>
+                </ul>
+                <p class="ui-note ui-after" data-animate="rise"><i class="fas fa-shield-halved" aria-hidden="true"></i> {{quality.params.note}}</p>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--leaf" aria-labelledby="inside-title">
+            <div class="ui-wrap ui-split">
+                <figure class="ui-split__media" data-animate="photo">{{=insidePhoto}}</figure>
+                <div class="ui-split__text" data-animate="rise">
+                    <h2 class="ui-title" id="inside-title">{{quality.inside.title}}</h2>
+                    <dl class="q-inside">
+                        <dt>{{quality.inside.oleic.title}}</dt>
+                        <dd>{{quality.inside.oleic.text}}</dd>
+                        <dt>{{quality.inside.vitaminE.title}}</dt>
+                        <dd>{{quality.inside.vitaminE.text}}</dd>
+                        <dt>{{quality.inside.others.title}}</dt>
+                        <dd>{{quality.inside.others.text}}</dd>
+                    </dl>
+                    <p class="ui-small">{{quality.inside.diet}}</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="ui-section" id="certifications" aria-labelledby="certs-title">
+            <div class="ui-wrap">
+                <div class="ui-head" data-animate="rise">
+                    <h2 class="ui-title" id="certs-title">{{quality.certs.title}}</h2>
+                    <p class="ui-lead">{{quality.certs.lead}}</p>
+                </div>
+                <ul class="ui-cards q-certs" data-animate="stagger">
+                    <li class="ui-card">
+                        <span class="q-certs__logo"><img src="/assets/home/cert-bio-ue.webp" width="112" height="112" alt="" loading="lazy" decoding="async" /></span>
+                        <h3>{{quality.certs.organic.title}}</h3>
+                        <p>{{quality.certs.organic.text}}</p>
+                    </li>
+                    <li class="ui-card">
+                        <span class="q-certs__logo"><img src="/assets/home/cert-v-label.webp" width="112" height="112" alt="" loading="lazy" decoding="async" /></span>
+                        <h3>{{quality.certs.vegan.title}}</h3>
+                        <p>{{quality.certs.vegan.text}}</p>
+                    </li>
+                    <li class="ui-card">
+                        <span class="q-certs__logo"><img src="/assets/home/cert-slow-food.webp" width="219" height="104" alt="" loading="lazy" decoding="async" /></span>
+                        <h3>{{quality.certs.slowFood.title}}</h3>
+                        <p>{{quality.certs.slowFood.text}}</p>
+                    </li>
+                    <li class="ui-card">
+                        <span class="q-certs__logo"><img src="/assets/home/cert-drq-sicani.webp" width="324" height="104" alt="" loading="lazy" decoding="async" /></span>
+                        <h3>{{quality.certs.sicani.title}}</h3>
+                        <p>{{quality.certs.sicani.text}}</p>
+                    </li>
+                </ul>
+                <p class="ui-small ui-after" data-animate="rise"><i class="fas fa-route" aria-hidden="true"></i> {{quality.certs.trace}}</p>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--dark" aria-labelledby="cta-title">
+            <div class="ui-wrap ui-narrow ui-cta" data-animate="rise">
+                <h2 class="ui-title" id="cta-title">{{quality.cta.title}}</h2>
+                <p class="ui-lead">{{quality.cta.text}}</p>
+                <div class="ui-actions ui-actions--center">
+                    <a class="ui-btn ui-btn--gold ui-btn--lg" href="/#metodo">{{quality.cta.process}}</a>
+                    <a class="ui-btn ui-btn--line-light ui-btn--lg" href="/shop.html">{{quality.cta.shop}}</a>
+                </div>
+            </div>
+        </section>

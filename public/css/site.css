@@ -353,6 +353,15 @@ button {
     animation: ui-settle 1400ms var(--ease-out) both;
 }
 
+/* Which part of the photo the band keeps */
+.ui-page-hero--top .ui-page-hero__media img {
+    object-position: center 22%;
+}
+
+.ui-page-hero--bottom .ui-page-hero__media img {
+    object-position: center 78%;
+}
+
 .ui-page-hero__media::after {
     content: '';
     position: absolute;
@@ -875,6 +884,23 @@ a.ui-cert:hover .ui-cert__logo img {
     color: var(--muted);
 }
 
+/* A measured value in a card ("≤ 0,35%") and what it is measured against */
+.ui-card .ui-card__value {
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: lining-nums;
+    color: var(--gold-ink);
+}
+
+.ui-card .ui-card__meta {
+    margin-bottom: 10px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
 .ui-section--dark .ui-card p {
     color: rgba(255, 255, 255, 0.72);
 }
@@ -900,6 +926,40 @@ a.ui-cert:hover .ui-cert__logo img {
 .ui-figures span {
     font-size: 0.9375rem;
     color: var(--muted);
+}
+
+.ui-section--dark .ui-figures strong {
+    color: var(--gold);
+}
+
+.ui-section--dark .ui-figures span {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+/* An intro beside a list (timeline, steps): stacked on phones */
+.ui-pair {
+    display: grid;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+}
+
+/* A closing call to action, centred */
+.ui-cta {
+    text-align: center;
+}
+
+.ui-cta .ui-lead {
+    margin-inline: auto;
+    max-width: 34em;
+}
+
+/* A video in a split section */
+.ui-split__media--video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: var(--black);
 }
 
 /* ---------- Timeline: years down a gold line ---------- */
@@ -959,6 +1019,19 @@ a.ui-cert:hover .ui-cert__logo img {
 
 .ui-timeline p {
     color: rgba(255, 255, 255, 0.72);
+}
+
+/* On a light background */
+.ui-timeline--light .ui-timeline__when {
+    color: var(--gold-ink);
+}
+
+.ui-timeline--light h3 {
+    color: var(--black);
+}
+
+.ui-timeline--light p {
+    color: var(--muted);
 }
 
 /* ---------- Chips: short facts (or links) as pills ---------- */
@@ -1036,6 +1109,11 @@ a.ui-cert:hover .ui-cert__logo img {
 
 .ui-section--leaf .ui-note {
     background: var(--paper);
+}
+
+.ui-places + .ui-note,
+.ui-note + .ui-actions {
+    margin-top: 24px;
 }
 
 /* ---------- Shipping table ---------- */
@@ -1345,7 +1423,8 @@ a.ui-cert:hover .ui-cert__logo img {
         order: 2;
     }
 
-    .ui-process {
+    .ui-process,
+    .ui-pair {
         grid-template-columns: 5fr 7fr;
     }
 

@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Quality page (src/pages/quality): what is in the oil, certification marks.
+   Everything else comes from css/site.css.
+   ========================================================================== */
+
+.q-inside dt {
+    margin-top: 18px;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.q-inside dt:first-child {
+    margin-top: 4px;
+}
+
+.q-inside dd {
+    margin: 4px 0 0;
+    max-width: 36em;
+}
+
+.q-inside + .ui-small {
+    margin-top: 20px;
+}
+
+/* Every mark in the same slot, so their names line up whatever their shape */
+.q-certs__logo {
+    display: flex;
+    align-items: center;
+    height: 64px;
+    margin-bottom: 16px;
+}
+
+.q-certs__logo img {
+    width: auto;
+    max-width: 100%;
+    height: 56px;
+}
+
+.q-certs .ui-card:nth-child(n + 3) .q-certs__logo img {
+    height: 46px;   /* the two wordmarks read larger than the square and round marks */
+}

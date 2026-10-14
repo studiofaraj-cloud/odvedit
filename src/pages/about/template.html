@@ -1,0 +1,89 @@
+<!-- "Chi siamo" page body: the family's story. Text in text.mjs, photos and figures in page.mjs. -->
+{{=hero}}
+
+        <section class="ui-section" aria-labelledby="roots-title">
+            <div class="ui-wrap ui-split">
+                <figure class="ui-split__media" data-animate="photo">{{=rootsPhoto}}</figure>
+                <div class="ui-split__text" data-animate="rise">
+                    <h2 class="ui-title" id="roots-title">{{about.roots.title}}</h2>
+                    <p>{{about.roots.p1}}</p>
+                    <p>{{about.roots.p2}}</p>
+                    <p>{{about.roots.p3}}</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--leaf" aria-labelledby="values-title">
+            <div class="ui-wrap">
+                <div class="ui-head" data-animate="rise">
+                    <h2 class="ui-title" id="values-title">{{about.values.title}}</h2>
+                    <p class="ui-lead">{{about.values.lead}}</p>
+                </div>
+                <ul class="ui-cards" data-animate="stagger">
+                    <li class="ui-card"><i class="fas fa-hand-holding-heart ui-card__icon" aria-hidden="true"></i><h3>{{about.values.harvest.title}}</h3><p>{{about.values.harvest.text}}</p></li>
+                    <li class="ui-card"><i class="fas fa-snowflake ui-card__icon" aria-hidden="true"></i><h3>{{about.values.cold.title}}</h3><p>{{about.values.cold.text}}</p></li>
+                    <li class="ui-card"><i class="fas fa-leaf ui-card__icon" aria-hidden="true"></i><h3>{{about.values.sustainable.title}}</h3><p>{{about.values.sustainable.text}}</p></li>
+                    <li class="ui-card"><i class="fas fa-award ui-card__icon" aria-hidden="true"></i><h3>{{about.values.certified.title}}</h3><p>{{about.values.certified.text}}</p></li>
+                    <li class="ui-card"><i class="fas fa-people-roof ui-card__icon" aria-hidden="true"></i><h3>{{about.values.family.title}}</h3><p>{{about.values.family.text}}</p></li>
+                    <li class="ui-card"><i class="fas fa-landmark ui-card__icon" aria-hidden="true"></i><h3>{{about.values.heritage.title}}</h3><p>{{about.values.heritage.text}}</p></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--dark" aria-labelledby="timeline-title">
+            <div class="ui-wrap ui-pair">
+                <div data-animate="rise">
+                    <h2 class="ui-title" id="timeline-title">{{about.timeline.title}}</h2>
+                    <p class="ui-lead">{{about.timeline.lead}}</p>
+                    <ul class="ui-figures">
+                        <li><strong data-count>{{=years}}</strong> <span>{{about.figures.years}}</span></li>
+                        <li><strong data-count>3</strong> <span>{{about.figures.generations}}</span></li>
+                        <li><strong data-count>11</strong> <span>{{about.figures.hectares}}</span></li>
+                        <li><strong data-count>100%</strong> <span>{{about.figures.organic}}</span></li>
+                    </ul>
+                </div>
+                <ol class="ui-timeline" data-animate="stagger">
+                    <li><span class="ui-timeline__when">1987</span><h3>{{about.timeline.y1987.title}}</h3><p>{{about.timeline.y1987.text}}</p></li>
+                    <li><span class="ui-timeline__when">1995</span><h3>{{about.timeline.y1995.title}}</h3><p>{{about.timeline.y1995.text}}</p></li>
+                    <li><span class="ui-timeline__when">2005</span><h3>{{about.timeline.y2005.title}}</h3><p>{{about.timeline.y2005.text}}</p></li>
+                    <li><span class="ui-timeline__when">2015</span><h3>{{about.timeline.y2015.title}}</h3><p>{{about.timeline.y2015.text}}</p></li>
+                    <li><span class="ui-timeline__when">{{about.timeline.now}}</span><h3>{{about.timeline.today.title}}</h3><p>{{about.timeline.today.text}}</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="ui-section" aria-labelledby="mission-title">
+            <div class="ui-wrap ui-split ui-split--reverse">
+                <figure class="ui-split__media" data-animate="photo">{{=missionPhoto}}</figure>
+                <div class="ui-split__text" data-animate="rise">
+                    <h2 class="ui-title" id="mission-title">{{about.mission.title}}</h2>
+                    <p>{{about.mission.p1}}</p>
+                    <p>{{about.mission.p2}}</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--leaf" aria-labelledby="tv-title">
+            <div class="ui-wrap ui-split">
+                <figure class="ui-split__media ui-split__media--video" data-animate="photo">
+                    <video controls preload="none" playsinline poster="{{=tvPoster}}" width="1568" height="886" aria-label="{{attr:about.tv.videoLabel}}">
+                        <source src="/assets/tv-video.mp4" type="video/mp4" />
+                    </video>
+                </figure>
+                <div class="ui-split__text" data-animate="rise">
+                    <h2 class="ui-title" id="tv-title">{{about.tv.title}}</h2>
+                    <p>{{about.tv.text}}</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="ui-section" aria-labelledby="cta-title">
+            <div class="ui-wrap ui-narrow ui-cta" data-animate="rise">
+                <h2 class="ui-title" id="cta-title">{{about.cta.title}}</h2>
+                <p class="ui-lead">{{about.cta.text}}</p>
+                <div class="ui-actions ui-actions--center">
+                    <a class="ui-btn ui-btn--gold ui-btn--lg" href="/shop.html">{{about.cta.shop}}</a>
+                    <a class="ui-btn ui-btn--line ui-btn--lg" href="/contatti.html">{{about.cta.contact}}</a>
+                </div>
+            </div>
+        </section>
