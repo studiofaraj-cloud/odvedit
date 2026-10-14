@@ -1,0 +1,73 @@
+<!-- Gift box page body: intro, the builder (js/gift-builder.js reads #gift-data), FAQ, suggestions.
+     The bottle grid is written by the build; the box summary is drawn by the script. -->
+        <nav class="ui-wrap ui-crumbs ui-crumbs--light" aria-label="{{attr:nav.breadcrumb}}">
+            <ol>
+                <li><a href="/">{{nav.home}}</a></li>
+                <li><a href="/shop.html">{{nav.shop}}</a></li>
+                <li aria-current="page">{{giftBox.title}}</li>
+            </ol>
+        </nav>
+
+        <section class="ui-wrap gb-intro" aria-labelledby="gb-title">
+            <figure class="gb-intro__photo">{{=photo}}</figure>
+            <div class="gb-intro__text">
+                <p class="pp-hero__tagline">{{giftBox.tagline}}</p>
+                <h1 class="pp-hero__name" id="gb-title">{{giftBox.title}}</h1>
+                <p class="pp-hero__intro">{{giftBox.intro}}</p>
+                <ul class="gb-rules">
+                    <li><i class="fas fa-gift" aria-hidden="true"></i> <span>{{=ruleStandard}}</span></li>
+                    <li><i class="fas fa-tag" aria-hidden="true"></i> <span>{{=ruleFree}}</span></li>
+                    <li><i class="fas fa-heart" aria-hidden="true"></i> <span>{{giftBox.rules.couple}}</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--leaf gb-builder" aria-labelledby="gb-choose-title">
+            <div class="ui-wrap gb-builder__inner">
+                <aside class="gb-summary" aria-labelledby="gb-summary-title">
+                    <h2 class="ui-subtitle" id="gb-summary-title">{{giftBox.builder.summary}}</h2>
+                    <p class="gb-status" aria-live="polite"></p>
+                    <ol class="gb-slots"></ol>
+                    <p class="gb-rule"></p>
+                    <div class="gb-lines"></div>
+                    <p class="gb-total"><span>{{giftBox.builder.total}}</span> <strong class="gb-total__price" aria-live="polite"></strong></p>
+                    <button class="ui-btn ui-btn--gold ui-btn--lg ui-btn--block gb-add" type="button"><i class="fas fa-cart-plus" aria-hidden="true"></i> {{cart.add}}</button>
+                </aside>
+
+                <div class="gb-choose">
+                    <h2 class="ui-title" id="gb-choose-title">{{giftBox.chooseTitle}}</h2>
+                    <p class="ui-lead">{{giftBox.chooseLead}}</p>
+                    <ul class="gb-bottles">
+{{=bottles}}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- On phones the total and the button stay at hand while choosing (shown by the script) -->
+            <div class="gb-bar" hidden>
+                <p><span>{{giftBox.builder.total}}</span> <strong class="gb-total__price"></strong></p>
+                <button class="ui-btn ui-btn--gold gb-bar__add" type="button"><i class="fas fa-cart-plus" aria-hidden="true"></i> {{cart.add}}</button>
+            </div>
+        </section>
+
+        <section class="ui-section" aria-labelledby="faq-title">
+            <div class="ui-wrap ui-faq">
+                <h2 class="ui-title" id="faq-title" data-animate="rise">{{productPage.faqTitle}}</h2>
+                <div class="ui-faq__list" data-animate="stagger">
+{{=faqItems}}
+                </div>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--leaf" aria-labelledby="related-title">
+            <div class="ui-wrap">
+                <div class="ui-head" data-animate="rise">
+                    <h2 class="ui-title" id="related-title">{{productPage.related}}</h2>
+                </div>
+                <ul class="ui-shelf" data-animate="stagger">
+{{=related}}
+                </ul>
+            </div>
+        </section>
+
+        <script type="application/json" id="gift-data">{{=data}}</script>

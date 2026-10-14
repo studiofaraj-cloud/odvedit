@@ -13,7 +13,7 @@ export function productCard({ t, money, from, path }, product, { heading = 'h3',
     const url = path(`prodotto-${product.slug}.html`);
     const lowest = lowestPrice(product);
     const was = product.variants.find(v => v.price === lowest && v.was)?.was;
-    const price = product.variants.length > 1 ? from(lowest) : money(lowest);
+    const price = product.variants.length > 1 || product.builder ? from(lowest) : money(lowest);
     const indent = '                    ';
 
     const lines = [

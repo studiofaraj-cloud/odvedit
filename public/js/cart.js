@@ -15,6 +15,7 @@ const t = (key, fallback) => (typeof window.translate === 'function' ? window.tr
 const LOCALES = { it: 'it-IT', en: 'en-GB', de: 'de-DE', fr: 'fr-FR' };
 const money = (amount) => new Intl.NumberFormat(LOCALES[document.documentElement.lang] || 'it-IT', { style: 'currency', currency: 'EUR' }).format(amount);
 const sizeLabel = (size) => t(`size.${size}`, size);
+const nameLabel = (name) => t(`cartName.${name}`, name);
 
 export class ShoppingCart {
     constructor() {
@@ -320,7 +321,7 @@ export class ShoppingCart {
                     <img src="${this.escapeHtml(item.image || '/assets/odvlogo.png')}" alt="${this.escapeHtml(item.name)}" width="80" height="80">
                 </div>
                 <div class="cart-item-details">
-                    <div class="cart-item-name">${this.escapeHtml(item.name)}</div>
+                    <div class="cart-item-name">${this.escapeHtml(nameLabel(item.name))}</div>
                     <div class="cart-item-size">${this.escapeHtml(sizeLabel(item.size))}</div>
                     <div class="cart-item-price">${money(item.price)}</div>
                 </div>

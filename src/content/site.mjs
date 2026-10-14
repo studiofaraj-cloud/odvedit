@@ -19,6 +19,16 @@ export default {
         },
     },
 
+    // Cart item names that are words, not brand names (the cart and the order keep the Italian name)
+    cartName: {
+        'Confezione Regalo Personalizzata': {
+            it: 'Confezione regalo personalizzata',
+            en: 'Custom gift box',
+            de: 'Individuelle Geschenkbox',
+            fr: 'Coffret cadeau personnalisé',
+        },
+    },
+
     // Breadcrumbs
     nav: {
         breadcrumb: {

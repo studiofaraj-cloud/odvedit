@@ -1,0 +1,131 @@
+// Text of the gift box page (/prodotto-confezione-regalo.html and its translations). The rules and
+// prices are in src/content/products.mjs (GIFT_BOX); {price}-style placeholders are filled by page.mjs.
+
+export default {
+    giftBox: {
+        meta: {
+            title: {
+                it: 'Confezione regalo di olio EVO siciliano | l\'Olio di Valeria',
+                en: 'Sicilian olive oil gift box | l\'Olio di Valeria',
+                de: 'Geschenkbox mit sizilianischem Olivenöl | l\'Olio di Valeria',
+                fr: 'Coffret cadeau d\'huile d\'olive de Sicile | l\'Olio di Valeria',
+            },
+            description: {
+                it: 'Componi la tua confezione regalo con fino a quattro bottiglie di olio extravergine siciliano biologico: scatola elegante, in omaggio da 49,95 € di bottiglie.',
+                en: 'Build a gift box with up to four bottles of organic Sicilian extra virgin olive oil: an elegant box, free once your bottles reach €49.95.',
+                de: 'Stellen Sie eine Geschenkbox mit bis zu vier Flaschen sizilianischem Bio-Olivenöl zusammen: edle Box, gratis ab 49,95 € Flaschenwert.',
+                fr: 'Composez un coffret avec jusqu\'à quatre bouteilles d\'huile d\'olive vierge extra bio de Sicile : coffret élégant, offert dès 49,95 € de bouteilles.',
+            },
+        },
+        tagline: { it: 'Idea regalo', en: 'Gift idea', de: 'Geschenkidee', fr: 'Idée cadeau' },
+        title: { it: 'Confezione regalo personalizzata', en: 'Build-your-own gift box', de: 'Individuelle Geschenkbox', fr: 'Coffret cadeau personnalisé' },
+        intro: {
+            it: 'Scegli fino a quattro bottiglie del nostro olio extravergine biologico: le prepariamo con cura in un\'elegante scatola regalo nera e oro.',
+            en: 'Choose up to four bottles of our organic extra virgin olive oil and we pack them with care in an elegant black and gold gift box.',
+            de: 'Wählen Sie bis zu vier Flaschen unseres nativen Bio-Olivenöls extra; wir verpacken sie sorgfältig in einer edlen Geschenkbox in Schwarz und Gold.',
+            fr: 'Choisissez jusqu\'à quatre bouteilles de notre huile d\'olive vierge extra bio : nous les emballons avec soin dans un élégant coffret noir et or.',
+        },
+        photoAlt: {
+            it: 'Confezione regalo nera de l\'Olio di Valeria con due bottiglie di olio extravergine',
+            en: 'Black l\'Olio di Valeria gift box with two bottles of extra virgin olive oil',
+            de: 'Schwarze Geschenkbox von l\'Olio di Valeria mit zwei Flaschen nativem Olivenöl extra',
+            fr: 'Coffret noir de l\'Olio di Valeria avec deux bouteilles d\'huile d\'olive vierge extra',
+        },
+        rules: {
+            standard: {
+                it: '<strong>Standard Box</strong>: King Quadra e King Rotonda da 500 ml a {price}, scatola compresa',
+                en: '<strong>Standard Box</strong>: King Quadra and King Rotonda 500 ml for {price}, box included',
+                de: '<strong>Standard Box</strong>: King Quadra und King Rotonda à 500 ml für {price}, Box inklusive',
+                fr: '<strong>Standard Box</strong> : King Quadra et King Rotonda de 500 ml pour {price}, coffret compris',
+            },
+            free: {
+                it: 'Scatola <strong>in omaggio</strong> da {free} di bottiglie, altrimenti {fee}',
+                en: 'Box <strong>free</strong> from {free} of bottles, otherwise {fee}',
+                de: 'Box <strong>gratis</strong> ab {free} Flaschenwert, sonst {fee}',
+                fr: 'Coffret <strong>offert</strong> dès {free} de bouteilles, sinon {fee}',
+            },
+            couple: {
+                it: 'Le due <strong>Teste di Moro</strong> insieme: scatola in omaggio',
+                en: 'The two <strong>Teste di Moro</strong> together: the box is free',
+                de: 'Die beiden <strong>Teste di Moro</strong> zusammen: Box gratis',
+                fr: 'Les deux <strong>Teste di Moro</strong> ensemble : coffret offert',
+            },
+        },
+        chooseTitle: { it: 'Scegli le bottiglie', en: 'Choose the bottles', de: 'Flaschen wählen', fr: 'Choisissez les bouteilles' },
+        chooseLead: {
+            it: 'Per ogni bottiglia scegli il formato e aggiungila: puoi mettere anche due bottiglie uguali.',
+            en: 'Pick a size for each bottle and add it; the same bottle can go in twice.',
+            de: 'Wählen Sie für jede Flasche die Größe und fügen Sie sie hinzu – auch zweimal dieselbe.',
+            fr: 'Choisissez le format de chaque bouteille et ajoutez-la : la même peut figurer deux fois.',
+        },
+        builder: {
+            summary: { it: 'La tua confezione', en: 'Your box', de: 'Ihre Box', fr: 'Votre coffret' },
+            size: { it: 'Formato', en: 'Size', de: 'Größe', fr: 'Format' },
+            add: { it: 'Aggiungi', en: 'Add', de: 'Hinzufügen', fr: 'Ajouter' },
+            addBottle: { it: 'Aggiungi {name} alla confezione', en: 'Add {name} to the box', de: '{name} zur Box hinzufügen', fr: 'Ajouter {name} au coffret' },
+            remove: { it: 'Togli {name}', en: 'Remove {name}', de: '{name} entfernen', fr: 'Retirer {name}' },
+            empty: { it: 'Posto libero', en: 'Empty space', de: 'Freier Platz', fr: 'Place libre' },
+            free1: { it: 'Ancora 1 posto libero', en: '1 space left', de: 'Noch 1 Platz frei', fr: 'Encore 1 place libre' },
+            freeN: { it: 'Ancora {n} posti liberi', en: '{n} spaces left', de: 'Noch {n} Plätze frei', fr: 'Encore {n} places libres' },
+            full: { it: 'Confezione completa: 4 bottiglie', en: 'Box full: 4 bottles', de: 'Box voll: 4 Flaschen', fr: 'Coffret complet : 4 bouteilles' },
+            locked: {
+                it: 'Standard Box: togli una bottiglia per comporre la tua',
+                en: 'Standard Box: remove a bottle to build your own',
+                de: 'Standard Box: Entfernen Sie eine Flasche, um Ihre eigene zusammenzustellen',
+                fr: 'Standard Box : retirez une bouteille pour composer la vôtre',
+            },
+            ruleStandard: 'Standard Box',
+            ruleCouple: { it: 'Coppia Testa di Moro', en: 'Testa di Moro pair', de: 'Testa-di-Moro-Paar', fr: 'Duo Testa di Moro' },
+            ruleCustom: { it: 'Confezione personalizzata', en: 'Custom box', de: 'Individuelle Box', fr: 'Coffret personnalisé' },
+            ruleEmpty: { it: 'Scegli le bottiglie', en: 'Choose your bottles', de: 'Flaschen wählen', fr: 'Choisissez vos bouteilles' },
+            box: { it: 'Scatola regalo', en: 'Gift box', de: 'Geschenkbox', fr: 'Coffret' },
+            boxFree: { it: 'Omaggio', en: 'Free', de: 'Gratis', fr: 'Offert' },
+            nudge: {
+                it: 'Aggiungi {amount} di bottiglie e la scatola è in omaggio',
+                en: 'Add {amount} more in bottles and the box is free',
+                de: 'Noch {amount} Flaschenwert, und die Box ist gratis',
+                fr: 'Encore {amount} de bouteilles et le coffret est offert',
+            },
+            emptyBox: { it: 'La confezione è vuota', en: 'The box is empty', de: 'Die Box ist leer', fr: 'Le coffret est vide' },
+            total: { it: 'Totale, scatola inclusa', en: 'Total, box included', de: 'Gesamt inkl. Box', fr: 'Total, coffret compris' },
+            chooseOne: { it: 'Scegli almeno una bottiglia', en: 'Choose at least one bottle', de: 'Wählen Sie mindestens eine Flasche', fr: 'Choisissez au moins une bouteille' },
+        },
+        faq: {
+            q1: { it: 'Come funziona la confezione regalo?', en: 'How does the gift box work?', de: 'Wie funktioniert die Geschenkbox?', fr: 'Comment fonctionne le coffret ?' },
+            a1: {
+                it: 'Scegli fino a quattro bottiglie tra i nostri formati: il prezzo è la somma delle bottiglie più {fee} per la scatola e l\'imballo protettivo. Da {free} di bottiglie la scatola è in omaggio.',
+                en: 'Choose up to four bottles in any of our sizes: the price is the bottles plus {fee} for the box and protective packing. From {free} of bottles the box is free.',
+                de: 'Wählen Sie bis zu vier Flaschen in unseren Größen: Der Preis ist die Summe der Flaschen plus {fee} für Box und Schutzverpackung. Ab {free} Flaschenwert ist die Box gratis.',
+                fr: 'Choisissez jusqu\'à quatre bouteilles parmi nos formats : le prix correspond aux bouteilles plus {fee} pour le coffret et l\'emballage. Dès {free} de bouteilles, le coffret est offert.',
+            },
+            q2: { it: 'Cos\'è la Standard Box?', en: 'What is the Standard Box?', de: 'Was ist die Standard Box?', fr: 'Qu\'est-ce que la Standard Box ?' },
+            a2: {
+                it: 'È la scelta più conveniente: una King Quadra e una King Rotonda da 500 ml a {price}, scatola compresa. È già pronta quando apri la pagina; per cambiarla togli una bottiglia.',
+                en: 'Our best-value choice: a King Quadra and a King Rotonda, 500 ml each, for {price} with the box included. It is ready when the page opens; remove a bottle to change it.',
+                de: 'Die günstigste Wahl: eine King Quadra und eine King Rotonda à 500 ml für {price}, Box inklusive. Sie ist beim Öffnen der Seite schon gewählt; entfernen Sie eine Flasche, um sie zu ändern.',
+                fr: 'Le choix le plus avantageux : une King Quadra et une King Rotonda de 500 ml pour {price}, coffret compris. Elle est prête à l\'ouverture de la page ; retirez une bouteille pour la modifier.',
+            },
+            q3: { it: 'C\'è una promozione per le Teste di Moro?', en: 'Is there an offer on the Teste di Moro?', de: 'Gibt es ein Angebot für die Teste di Moro?', fr: 'Y a-t-il une offre pour les Teste di Moro ?' },
+            a3: {
+                it: 'Sì: mettendo insieme una Testa di Moro maschio e una femmina da 500 ml, la scatola è in omaggio e paghi solo le due bottiglie ({pair}).',
+                en: 'Yes: put a male and a female Testa di Moro (500 ml) together and the box is free; you pay only for the two bottles ({pair}).',
+                de: 'Ja: Mit einer männlichen und einer weiblichen Testa di Moro (500 ml) zusammen ist die Box gratis; Sie zahlen nur die beiden Flaschen ({pair}).',
+                fr: 'Oui : en réunissant une Testa di Moro homme et une femme de 500 ml, le coffret est offert ; vous ne payez que les deux bouteilles ({pair}).',
+            },
+            q4: { it: 'Come viene spedita?', en: 'How is it shipped?', de: 'Wie wird sie versandt?', fr: 'Comment est-il expédié ?' },
+            a4: {
+                it: 'Ogni confezione è preparata a mano e protetta da un imballo esterno resistente, pensato per viaggiare sicuro con vetro e ceramica.',
+                en: 'Each box is packed by hand and protected by a sturdy outer packaging designed to carry glass and ceramics safely.',
+                de: 'Jede Box wird von Hand gepackt und durch eine stabile Außenverpackung geschützt, die Glas und Keramik sicher transportiert.',
+                fr: 'Chaque coffret est préparé à la main et protégé par un emballage extérieur solide, conçu pour transporter verre et céramique en sécurité.',
+            },
+            q5: { it: 'Posso aggiungere un biglietto d\'auguri?', en: 'Can I add a greeting card?', de: 'Kann ich eine Grußkarte beilegen?', fr: 'Puis-je ajouter un mot ?' },
+            a5: {
+                it: 'Certo: scrivi il tuo messaggio nel campo «Note ordine» al checkout e lo mettiamo nella confezione.',
+                en: 'Of course: write your message in the "Order notes" field at checkout and we will put it in the box.',
+                de: 'Natürlich: Schreiben Sie Ihre Nachricht an der Kasse in das Feld „Bestellnotizen“, wir legen sie in die Box.',
+                fr: 'Bien sûr : écrivez votre message dans le champ « Notes de commande » au moment de payer et nous le glisserons dans le coffret.',
+            },
+        },
+    },
+};

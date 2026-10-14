@@ -22,8 +22,7 @@ const PAGES = {
     'galleria.html': 'galleria',
     'dovesiamo.html': 'where',
     'contatti.html': 'contact',
-    'faq.html': null,
-    'prodotto-confezione-regalo.html': 'product'
+    'faq.html': null
 };
 
 const VERSION = assetVersion(['css/site-header.css', 'css/site-footer.css', 'js/site-header.js']);

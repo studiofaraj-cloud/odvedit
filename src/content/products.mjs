@@ -80,11 +80,11 @@ export const PRODUCTS = [
         related: ['spallata', 'lattina', 'king-quadra', 'confezione-regalo']
     },
     {
-        // Built in the gift box builder (js/gift-builder.js), not added from a size picker
+        // Filled in the gift box builder (js/gift-builder.js): no sizes, its price follows GIFT_BOX
         slug: 'confezione-regalo', name: 'CONFEZIONE REGALO', sku: 'ODV-GIFT', category: 'gifts', badge: 'gift',
         image: '/assets/confezione-regalo-olio-extravergine-biologico-siciliano.jpeg',
         builder: true,
-        variants: [{ size: 'Standard Box', price: 29.99 }],
+        variants: [],
         related: ['spray', 'king-quadra', 'king-rotonda', 'marasca']
     }
 ];
@@ -109,5 +109,18 @@ export const productBySlug = (slug) => {
     return product;
 };
 
-export const lowestPrice = (product) => Math.min(...product.variants.map(v => v.price));
-export const highestPrice = (product) => Math.max(...product.variants.map(v => v.price));
+export const lowestPrice = (product) => product.builder ? giftBoxPrices().low : Math.min(...product.variants.map(v => v.price));
+export const highestPrice = (product) => product.builder ? giftBoxPrices().high : Math.max(...product.variants.map(v => v.price));
+
+// The bottles the gift box builder offers, each with the sizes allowed in the box
+export const giftBoxBottles = () => GIFT_BOX.bottles.map(([slug, sizes]) => {
+    const product = productBySlug(slug);
+    return { product, variants: product.variants.filter(v => !sizes || sizes.includes(v.size)) };
+});
+
+// What a gift box can cost: from the cheapest bottle plus the box, to four of the dearest (box free)
+export function giftBoxPrices() {
+    const prices = giftBoxBottles().flatMap(b => b.variants.map(v => v.price));
+    const cents = (n) => Math.round(n * 100) / 100;
+    return { low: cents(Math.min(...prices) + GIFT_BOX.customBoxFee), high: cents(Math.max(...prices) * GIFT_BOX.maxBottles) };
+}

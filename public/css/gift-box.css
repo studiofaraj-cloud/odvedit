@@ -1,0 +1,376 @@
+/* ==========================================================================
+   Gift box page (src/pages/gift-box): intro with the rules, the builder
+   (bottle grid + box summary, js/gift-builder.js) and, on phones, a bar with
+   the total. Uses the product page type (css/product.css) for the intro.
+   ========================================================================== */
+
+/* ---------- Intro ---------- */
+
+.gb-intro {
+    display: grid;
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+    padding-block: 12px clamp(40px, 6vw, 72px);
+}
+
+.gb-intro__photo {
+    justify-self: center;
+    width: min(100%, 300px);
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--r-leaf);
+}
+
+.gb-intro__photo img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.gb-rules {
+    display: grid;
+    gap: 10px;
+    margin-top: 24px;
+    list-style: none;
+}
+
+.gb-rules li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 18px;
+    border-radius: var(--r-sm);
+    background: var(--leaf);
+}
+
+.gb-rules i {
+    color: var(--gold-ink);
+}
+
+/* ---------- Builder ---------- */
+
+.gb-builder__inner {
+    display: grid;
+    gap: clamp(28px, 4vw, 48px);
+    align-items: start;
+}
+
+.gb-bottles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+    gap: 14px;
+    margin-top: 28px;
+    list-style: none;
+}
+
+.gb-bottle {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 12px 14px;
+    border-radius: var(--r-md);
+    background: var(--paper);
+}
+
+.gb-bottle__photo {
+    overflow: hidden;
+    border-radius: var(--r-sm);
+    background: var(--black);
+}
+
+.gb-bottle__photo img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.gb-bottle__name {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--black);
+}
+
+.gb-bottle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.gb-bottle__size,
+.gb-bottle__single {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: var(--r-pill);
+    font-size: 0.875rem;
+}
+
+.gb-bottle__size {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.875rem;
+}
+
+.gb-bottle__single {
+    display: flex;
+    align-items: center;
+    background: var(--leaf);
+    color: var(--text);
+}
+
+.gb-bottle__add {
+    min-height: 42px;
+    margin-top: auto;
+    padding: 8px 16px;
+    font-size: 0.875rem;
+}
+
+/* ---------- The box summary ---------- */
+
+.gb-summary {
+    padding: clamp(20px, 3vw, 28px);
+    border-radius: var(--r-lg);
+    background: var(--black);
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.gb-summary .ui-subtitle {
+    color: #fff;
+}
+
+.gb-status {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.gb-status.is-locked {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.gb-status:focus {
+    outline: none;
+}
+
+.gb-slots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+    list-style: none;
+}
+
+.gb-slot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 112px;
+    padding: 12px 10px;
+    border: 1px dashed rgba(255, 255, 255, 0.28);
+    border-radius: var(--r-md);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.gb-slot.is-filled {
+    border-style: solid;
+    border-color: rgba(234, 179, 8, 0.55);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    animation: gb-slot-in 400ms var(--ease-out);
+}
+
+.gb-slot img {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--r-xs);
+    object-fit: cover;
+}
+
+.gb-slot__plus {
+    font-size: 1.5rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.gb-slot__remove {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.gb-slot__remove:hover {
+    background: #dc2626;
+}
+
+.gb-rule {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 5px 14px;
+    border-radius: var(--r-pill);
+    background: var(--gold);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.gb-rule[data-rule="empty"] {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+}
+
+.gb-lines {
+    margin-top: 12px;
+}
+
+.gb-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.9375rem;
+}
+
+.gb-line span:last-child {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.gb-line.is-free span:last-child {
+    font-weight: 700;
+    color: #4ade80;
+}
+
+.gb-line.is-muted {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.gb-nudge {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: var(--r-sm);
+    background: rgba(234, 179, 8, 0.14);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gold-light);
+}
+
+.gb-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-block: 18px;
+    color: #fff;
+}
+
+.gb-total__price {
+    font-size: 1.75rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.gb-add.is-added,
+.gb-bar__add.is-added {
+    background: #16a34a;
+    color: #fff;
+}
+
+/* ---------- Phone bar ---------- */
+
+.gb-bar {
+    position: fixed;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: 12px;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 10px 10px 20px;
+    border-radius: var(--r-pill);
+    background: var(--black);
+    color: #fff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.gb-bar[hidden] {
+    display: none;
+}
+
+.gb-bar p {
+    display: grid;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.gb-bar .gb-total__price {
+    font-size: 1.125rem;
+    color: #fff;
+}
+
+.gb-bar__add {
+    min-height: 44px;
+    padding: 10px 18px;
+}
+
+@keyframes gb-slot-in {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 720px) {
+    .gb-intro {
+        grid-template-columns: 300px minmax(0, 1fr);
+    }
+}
+
+@media (min-width: 960px) {
+    .gb-builder__inner {
+        grid-template-columns: minmax(0, 7fr) minmax(320px, 4fr);
+    }
+
+    /* The summary sits beside the bottles and follows the scroll */
+    .gb-summary {
+        position: sticky;
+        top: calc(var(--sh-bar-h, 76px) + 24px);
+        order: 2;
+    }
+
+    .gb-bar,
+    .gb-bar[hidden] {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gb-slot.is-filled {
+        animation: none;
+    }
+}
