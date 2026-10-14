@@ -482,10 +482,14 @@ class CookieConsent {
     }
 
     deleteAnalyticsCookies() {
-        const cookiesToDelete = [
+        // A trailing * is a prefix: Google Analytics 4 names its cookie _ga_<measurement id>
+        const patterns = [
             '_ga', '_gid', '_gat', '_gat_gtag_UA_*', '_ga_*',
             '_fbp', '_fbc', '__utma', '__utmb', '__utmc', '__utmz'
         ];
+        const present = document.cookie.split(';').map(cookie => cookie.split('=')[0].trim()).filter(Boolean);
+        const cookiesToDelete = present.filter(name => patterns.some(pattern =>
+            pattern.endsWith('*') ? name.startsWith(pattern.slice(0, -1)) : name === pattern));
 
         cookiesToDelete.forEach(cookieName => {
             this.deleteCookie(cookieName);

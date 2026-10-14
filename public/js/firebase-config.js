@@ -23,7 +23,7 @@ class FirebaseManager {
         this.auth = null;
         this.db = null;
         this.analytics = null;
-        this.analyticsEnabled = true;
+        this.analyticsEnabled = false;
         this.connectionState = 'disconnected';
         this.retryAttempts = 0;
         this.maxRetries = 3;
@@ -56,45 +56,35 @@ class FirebaseManager {
         }
     }
 
+    // Google Analytics starts only once the visitor has accepted analytics cookies in the banner
+    // (js/cookie-consent.js); until then nothing is loaded from Google and no cookie is set.
     initializeAnalytics() {
-        try {
-            this.analytics = getAnalytics(this.app);
-            
-            const userConsent = this.getAnalyticsConsent();
-            this.analyticsEnabled = userConsent;
-            setAnalyticsCollectionEnabled(this.analytics, this.analyticsEnabled);
-            
-            console.log(`[Firebase Analytics] Initialized (collection ${this.analyticsEnabled ? 'enabled' : 'disabled'})`);
-        } catch (error) {
-            console.warn('[Firebase Analytics] Failed to initialize:', error);
-            this.analytics = null;
-        }
+        this.setAnalyticsConsent(this.getAnalyticsConsent());
     }
 
+    // The banner's saved choice: { given, preferences: { analytics } } under "cookieConsent"
     getAnalyticsConsent() {
         try {
-            const consent = localStorage.getItem('analytics_consent');
-            if (consent === null) {
-                return true;
-            }
-            return consent === 'true';
+            const consent = JSON.parse(localStorage.getItem('cookieConsent'));
+            return Boolean(consent?.given && consent.preferences?.analytics);
         } catch (error) {
-            console.warn('[Firebase Analytics] Failed to read consent:', error);
-            return true;
+            return false;
         }
     }
 
     setAnalyticsConsent(enabled) {
+        this.analyticsEnabled = enabled;
         try {
-            this.analyticsEnabled = enabled;
-            localStorage.setItem('analytics_consent', enabled.toString());
-            
+            if (enabled && !this.analytics && this.app) {
+                this.analytics = getAnalytics(this.app);
+            }
             if (this.analytics) {
                 setAnalyticsCollectionEnabled(this.analytics, enabled);
                 console.log(`[Firebase Analytics] Collection ${enabled ? 'enabled' : 'disabled'}`);
             }
         } catch (error) {
-            console.error('[Firebase Analytics] Failed to set consent:', error);
+            console.warn('[Firebase Analytics] Failed to update:', error);
+            this.analytics = null;
         }
     }
 
@@ -355,6 +345,12 @@ class FirebaseManager {
 }
 
 const firebaseManager = new FirebaseManager();
+
+// Follow the visitor's later choices in the cookie banner
+window.addEventListener('consentChanged', (event) => {
+    const consent = event.detail?.consent;
+    firebaseManager.setAnalyticsConsent(Boolean(consent?.given && consent.preferences?.analytics));
+});
 
 export default firebaseManager;
 

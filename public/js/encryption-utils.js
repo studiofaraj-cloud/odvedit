@@ -3,22 +3,19 @@
  * Provides data encryption for localStorage, secure token management, and session handling
  */
 
-// Generate a unique encryption key for this browser session
-// In production, this could be derived from user authentication or stored securely
+// One key per browser, kept in localStorage beside the data it scrambles. It used to live in
+// sessionStorage, so the saved cart became unreadable in every new tab or browser session.
 const ENCRYPTION_KEY = generateOrRetrieveKey();
 
 function generateOrRetrieveKey() {
-    const stored = sessionStorage.getItem('_app_enc_key');
-    if (stored) {
-        return stored;
-    }
-    
-    // Generate a random key for this session
-    const key = Array.from(crypto.getRandomValues(new Uint8Array(32)))
+    // A key from the current session (older versions) still opens what was saved with it
+    const stored = localStorage.getItem('_app_enc_key') || sessionStorage.getItem('_app_enc_key');
+    const key = stored || Array.from(crypto.getRandomValues(new Uint8Array(32)))
         .map(b => b.toString(16).padStart(2, '0'))
         .join('');
-    
-    sessionStorage.setItem('_app_enc_key', key);
+
+    localStorage.setItem('_app_enc_key', key);
+    sessionStorage.removeItem('_app_enc_key');
     return key;
 }
 
