@@ -1,0 +1,1285 @@
+/* ==========================================================================
+   l'Olio di Valeria: the site's design system, loaded by every generated page
+   (scripts/build-site.mjs). Header and footer have their own stylesheets
+   (site-header.css, site-footer.css), the cart its own (cart.css), the home
+   its hero slider (home.css).
+
+   The look: white paper and olive-leaf grey, black and the site's gold,
+   left-aligned, hairlines instead of shadows, the system fonts the site has
+   always used. Components are prefixed ui-.
+   ========================================================================== */
+
+:root {
+    --black: #000000;
+    --gold: #eab308;         /* the site's gold, as in the header */
+    --gold-light: #fbbf24;
+    --gold-warm: #f59e0b;    /* end of the gold button gradient */
+    --gold-ink: #854d0e;     /* the same yellow, dark enough for text on white and on the leaf grey */
+    --paper: #ffffff;
+    --leaf: #edf0e8;         /* underside of an olive leaf */
+    --text: #262626;
+    --muted: #5d5d56;
+    --rule: #d9dccf;
+    --sans: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --section: clamp(64px, 9vw, 112px);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+    caret-color: var(--gold-ink);
+    accent-color: var(--gold);
+    scrollbar-color: var(--gold-ink) #f1f1ec;
+}
+
+/* ---------- Reset and base ---------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+}
+
+ul,
+ol,
+fieldset,
+legend,
+th,
+td,
+figure,
+blockquote {
+    padding: 0;
+}
+
+body {
+    background: var(--paper);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 1.0625rem;   /* 17px */
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    display: block;
+    overflow-wrap: break-word;   /* long German compounds never push the page sideways */
+}
+
+main :where(img, video, picture) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Plain links inside text */
+main :where(a:not([class])) {
+    color: var(--black);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+main :where(a:not([class])):hover {
+    color: var(--gold-ink);
+}
+
+:where(:focus-visible) {
+    outline: 2px solid var(--gold-ink);
+    outline-offset: 3px;
+}
+
+[id] {
+    scroll-margin-top: calc(var(--sh-bar-h, 76px) + 20px);
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--black);
+}
+
+button {
+    font: inherit;
+}
+
+.ui-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ---------- Type ---------- */
+
+.ui-title {
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    line-height: 1.25;
+    color: var(--black);
+    margin-bottom: 20px;
+    text-wrap: balance;
+}
+
+.ui-subtitle {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--black);
+    margin-bottom: 12px;
+    text-wrap: balance;
+}
+
+.ui-lead {
+    font-size: 1.3125rem;   /* 21 */
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.ui-small {
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+.ui-link {
+    color: var(--black);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+}
+
+.ui-link:hover {
+    color: var(--gold-ink);
+}
+
+.ui-text > * + * {
+    margin-top: 14px;
+}
+
+.ui-text > p {
+    max-width: 38em;
+}
+
+/* ---------- Layout ---------- */
+
+.ui-wrap {
+    width: min(1200px, 100% - 32px);
+    margin-inline: auto;
+}
+
+.ui-narrow {
+    max-width: 880px;
+}
+
+.ui-section {
+    padding-block: var(--section);
+}
+
+.ui-section--leaf {
+    background: var(--leaf);
+}
+
+.ui-section--dark {
+    background: var(--black);
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.ui-section--dark :is(.ui-title, .ui-subtitle, h2, h3) {
+    color: #fff;
+}
+
+.ui-section--dark .ui-lead {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.ui-head {
+    max-width: 40rem;
+    margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.ui-after {
+    margin-top: clamp(32px, 4vw, 48px);
+}
+
+.ui-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block: 28px 20px;
+}
+
+.ui-actions--center {
+    justify-content: center;
+}
+
+/* ---------- Buttons ---------- */
+
+.ui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms var(--ease-out);
+}
+
+.ui-btn:active {
+    transform: scale(0.97);
+}
+
+.ui-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.ui-btn--lg {
+    min-height: 52px;
+    padding: 14px 28px;
+}
+
+.ui-btn--block {
+    width: 100%;
+}
+
+/* Same gold gradient as the site's original buttons */
+.ui-btn--gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-warm));
+    color: var(--black);
+}
+
+.ui-btn--gold:hover {
+    background: linear-gradient(135deg, var(--gold-warm), #f97316);
+}
+
+.ui-btn--dark {
+    background: var(--black);
+    color: #fff;
+}
+
+.ui-btn--dark:hover {
+    background: #2b2b2b;
+}
+
+.ui-btn--line {
+    border-color: var(--black);
+    color: var(--black);
+    background: transparent;
+}
+
+.ui-btn--line:hover {
+    background: var(--black);
+    color: #fff;
+}
+
+.ui-btn--line-light {
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #fff;
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.ui-btn--line-light:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+/* ---------- Page hero: a dark band with a photo, the breadcrumb, the H1 ---------- */
+
+.ui-page-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(300px, 44vh, 480px);
+    padding-block: clamp(40px, 6vw, 72px);
+    overflow: hidden;
+    background: var(--black);
+    color: #fff;
+}
+
+.ui-page-hero--plain {
+    min-height: 0;
+    padding-block: clamp(36px, 6vw, 64px);
+}
+
+.ui-page-hero__media,
+.ui-page-hero__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+}
+
+.ui-page-hero__media img {
+    animation: ui-settle 1400ms var(--ease-out) both;
+}
+
+.ui-page-hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 8%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.25));
+}
+
+.ui-page-hero__content {
+    position: relative;
+    z-index: 1;
+}
+
+.ui-page-hero__content > * {
+    max-width: 46rem;
+}
+
+.ui-page-hero h1 {
+    font-size: clamp(2.125rem, 5vw + 0.5rem, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    animation: ui-rise 800ms var(--ease-out) 120ms both;
+}
+
+.ui-page-hero__lead {
+    margin-top: 16px;
+    font-size: clamp(1.0625rem, 1vw + 0.8rem, 1.3125rem);
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.86);
+    animation: ui-rise 800ms var(--ease-out) 260ms both;
+}
+
+.ui-page-hero__kicker {
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 8px 18px;
+    border-radius: 50px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+/* ---------- Breadcrumb ---------- */
+
+.ui-crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+    list-style: none;
+    margin-bottom: 16px;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.72);
+    animation: ui-rise 700ms var(--ease-out) both;
+}
+
+.ui-crumbs li + li::before {
+    content: '/';
+    margin-inline: 10px;
+    color: var(--gold);
+}
+
+.ui-crumbs a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.ui-crumbs a:hover {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.ui-crumbs [aria-current] {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- Certifications ----------
+   The four official marks in their own colours, on one shared baseline and divided
+   by hairlines: heading beside them on wide screens, above them on tablets,
+   a 2 x 2 grid on phones. */
+
+.ui-certs {
+    padding-block: clamp(28px, 4vw, 44px);
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+}
+
+.ui-certs__inner {
+    display: grid;
+    gap: 20px;
+    align-items: center;
+}
+
+.ui-certs__title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--black);
+    text-align: center;
+    text-wrap: balance;
+}
+
+.ui-certs__list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Phone: hairline cross between the four cells */
+.ui-certs__list li:nth-child(odd) {
+    border-right: 1px solid var(--rule);
+}
+
+.ui-certs__list li:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--rule);
+}
+
+.ui-cert {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    padding: 18px 10px;
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+
+/* Same slot for every mark, so they share a baseline whatever their shape */
+.ui-cert__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    margin-bottom: 12px;
+}
+
+.ui-cert__logo img {
+    width: auto;
+    max-width: 100%;
+    transition: transform 300ms var(--ease-out);
+}
+
+/* Optical sizes: solid square and round marks read larger than wordmarks */
+.ui-cert__logo .is-square {
+    height: 48px;
+}
+
+.ui-cert__logo .is-round {
+    height: 54px;
+}
+
+.ui-cert__logo .is-wide {
+    height: 44px;
+}
+
+.ui-cert__name {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--black);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 150ms ease;
+}
+
+.ui-cert__note {
+    margin-top: 2px;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--muted);
+}
+
+a.ui-cert:hover .ui-cert__name,
+a.ui-cert:focus-visible .ui-cert__name {
+    text-decoration-color: var(--gold);
+}
+
+a.ui-cert:hover .ui-cert__logo img {
+    transform: scale(1.05);
+}
+
+.ui-cert:focus-visible {
+    outline-offset: -2px;
+}
+
+/* ---------- Products: bottles on a shelf ---------- */
+
+.ui-shelf {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px clamp(16px, 2.5vw, 28px);
+}
+
+.ui-bottle {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.ui-bottle__photo {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+    background: var(--black);   /* product shots are on a black studio background */
+}
+
+.ui-bottle__photo img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: transform 700ms var(--ease-out);
+}
+
+.ui-bottle:hover .ui-bottle__photo img {
+    transform: scale(1.045);
+}
+
+.ui-bottle .quick-add-trigger {
+    z-index: 2;
+}
+
+.ui-bottle__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+/* The sizes, on the photo */
+.ui-bottle__sizes {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    max-width: calc(100% - 72px);
+    list-style: none;
+    pointer-events: none;
+}
+
+.ui-bottle__sizes li {
+    padding: 3px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    background: rgba(15, 15, 15, 0.78);
+    color: #fff;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.ui-bottle__name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+}
+
+.ui-bottle__name a {
+    color: var(--black);
+    text-decoration: none;
+}
+
+/* The whole bottle is the link; the quick-add button sits above it */
+.ui-bottle__name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.ui-bottle:hover .ui-bottle__name a {
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 5px;
+}
+
+.ui-bottle__desc {
+    margin-top: 4px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+/* The sizes as a line of text, on phones (the labels would cover a narrow photo) */
+.ui-bottle__formats {
+    display: none;
+    margin-top: 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--black);
+}
+
+@media (max-width: 639px) {
+    .ui-bottle__sizes {
+        display: none;
+    }
+
+    .ui-bottle__formats {
+        display: block;
+    }
+}
+
+.ui-bottle__price {
+    margin-top: 8px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.ui-bottle__was {
+    margin-right: 6px;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+@media (hover: none) {
+    .ui-bottle .quick-add-trigger {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- Split sections: photo beside text ---------- */
+
+.ui-split {
+    display: grid;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+}
+
+.ui-split__media {
+    margin: 0;
+}
+
+.ui-split__media img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.ui-split--reverse .ui-split__media img,
+.ui-split--wide .ui-split__media img {
+    aspect-ratio: 4 / 3;
+}
+
+.ui-split__text > p {
+    max-width: 36em;
+    margin-bottom: 14px;
+}
+
+.ui-figure figcaption {
+    margin-top: 10px;
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+/* ---------- Process: a numbered sequence beside a sticky intro ---------- */
+
+.ui-process {
+    display: grid;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+}
+
+.ui-process__intro picture img {
+    width: 100%;
+    margin-block: 28px 18px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.ui-steps {
+    list-style: none;
+    counter-reset: step;
+    border-bottom: 1px solid var(--rule);
+}
+
+.ui-steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    column-gap: 16px;
+    padding-block: 22px;
+    border-top: 1px solid var(--rule);
+}
+
+.ui-steps li::before {
+    content: counter(step);
+    grid-row: span 2;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+    color: var(--gold-ink);
+}
+
+.ui-steps h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--black);
+}
+
+.ui-steps p {
+    margin-top: 4px;
+    color: var(--muted);
+}
+
+/* ---------- Cards: a grid of short blocks divided by hairlines ---------- */
+
+.ui-cards {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 32px clamp(24px, 3vw, 40px);
+}
+
+.ui-card {
+    padding-top: 20px;
+    border-top: 2px solid var(--black);
+}
+
+.ui-section--dark .ui-card {
+    border-top-color: var(--gold);
+}
+
+.ui-card__icon {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 1.5rem;
+    color: var(--gold-ink);
+}
+
+.ui-section--dark .ui-card__icon {
+    color: var(--gold);
+}
+
+.ui-card h3 {
+    margin-bottom: 8px;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--black);
+}
+
+.ui-section--dark .ui-card h3 {
+    color: #fff;
+}
+
+.ui-card p {
+    color: var(--muted);
+}
+
+.ui-section--dark .ui-card p {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+/* Figures in a row ("35+ years", "3 generations") */
+.ui-figures {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.ui-figures strong {
+    display: block;
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: lining-nums;
+    color: var(--gold-ink);
+}
+
+.ui-figures span {
+    font-size: 0.9375rem;
+    color: var(--muted);
+}
+
+/* ---------- Timeline: years down a gold line ---------- */
+
+.ui-timeline {
+    list-style: none;
+    position: relative;
+    max-width: 52rem;
+}
+
+.ui-timeline::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 5px;
+    width: 2px;
+    background: rgba(234, 179, 8, 0.45);
+}
+
+.ui-timeline li {
+    position: relative;
+    padding: 0 0 36px 40px;
+}
+
+.ui-timeline li:last-child {
+    padding-bottom: 0;
+}
+
+.ui-timeline li::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
+.ui-timeline__when {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.ui-timeline h3 {
+    margin-block: 4px 6px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #fff;
+}
+
+.ui-timeline p {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- Note: a highlighted remark ---------- */
+
+.ui-note {
+    padding: 20px 24px;
+    border-left: 4px solid var(--gold);
+    background: var(--leaf);
+}
+
+.ui-section--leaf .ui-note {
+    background: var(--paper);
+}
+
+/* ---------- Shipping table ---------- */
+
+.ui-rates {
+    width: 100%;
+    margin-top: 12px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.ui-rates thead th {
+    padding: 0 12px 12px 0;
+    border-bottom: 1px solid var(--black);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.ui-rates tbody th,
+.ui-rates td {
+    padding: 18px 12px 18px 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: baseline;
+}
+
+.ui-rates tbody th {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.ui-rates__price {
+    font-size: 1.3125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--black);
+}
+
+.ui-rates td:last-child {
+    font-size: 0.9375rem;
+    color: var(--muted);
+}
+
+.ui-rates td strong {
+    color: var(--gold-ink);
+}
+
+.ui-rates + .ui-small {
+    margin-top: 14px;
+}
+
+.ui-pay {
+    margin-top: 18px;
+}
+
+.ui-pay i {
+    color: var(--gold-ink);
+}
+
+/* ---------- FAQ ---------- */
+
+.ui-faq {
+    display: grid;
+    gap: 24px;
+    interpolate-size: allow-keywords;
+}
+
+.ui-faq__list {
+    border-top: 1px solid var(--rule);
+}
+
+.ui-faq__item {
+    border-bottom: 1px solid var(--rule);
+}
+
+.ui-faq__item summary {
+    position: relative;
+    list-style: none;
+    cursor: pointer;
+    padding: 20px 40px 20px 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--black);
+}
+
+.ui-faq__item summary::-webkit-details-marker {
+    display: none;
+}
+
+.ui-faq__item summary::after {
+    content: '+';
+    position: absolute;
+    right: 4px;
+    top: 16px;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--gold-ink);
+    transition: transform 250ms var(--ease-out);
+}
+
+.ui-faq__item[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.ui-faq__item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 350ms var(--ease-out), content-visibility 350ms allow-discrete;
+}
+
+.ui-faq__item[open]::details-content {
+    block-size: auto;
+}
+
+.ui-faq__item > :not(summary) {
+    max-width: 38em;
+    padding: 0 40px 22px 0;
+}
+
+/* ---------- Addresses ---------- */
+
+.ui-places {
+    display: grid;
+    gap: 18px 32px;
+    margin-top: 24px;
+}
+
+.ui-places address {
+    font-style: normal;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+}
+
+.ui-places strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--black);
+}
+
+.ui-places a {
+    color: var(--text);
+}
+
+/* ---------- Prose: long text (legal pages) ---------- */
+
+.ui-prose {
+    max-width: 46rem;
+}
+
+.ui-prose > * + * {
+    margin-top: 16px;
+}
+
+.ui-prose h2 {
+    margin-top: 48px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--black);
+}
+
+.ui-prose h3 {
+    margin-top: 32px;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--black);
+}
+
+.ui-prose :is(ul, ol) {
+    padding-left: 1.4em;
+}
+
+.ui-prose li + li {
+    margin-top: 6px;
+}
+
+.ui-prose li::marker {
+    color: var(--gold-ink);
+}
+
+.ui-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+}
+
+.ui-prose :is(th, td) {
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+}
+
+.ui-prose th {
+    color: var(--black);
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes ui-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes ui-settle {
+    from { transform: scale(1.06); filter: saturate(0.85); }
+    to { transform: scale(1); filter: none; }
+}
+
+@keyframes ui-reveal {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Blocks rise into place as they scroll into view (where the browser can tie it to scrolling) */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .ui-reveal {
+            animation: ui-reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 40%;
+        }
+    }
+}
+
+/* ---------- Breakpoints ---------- */
+
+@media (max-width: 639px) {
+    .ui-rates thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .ui-rates tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        column-gap: 12px;
+        padding-block: 16px;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .ui-rates tbody th,
+    .ui-rates td {
+        padding: 0;
+        border: 0;
+    }
+
+    .ui-rates td:last-child {
+        grid-column: 1 / -1;
+        margin-top: 6px;
+    }
+
+    .ui-actions .ui-btn {
+        flex: 1 1 100%;
+    }
+}
+
+@media (min-width: 520px) {
+    .ui-places {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Tablet: certification heading above, the four marks on one row */
+@media (min-width: 720px) {
+    .ui-certs__list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .ui-certs__list li:nth-child(odd),
+    .ui-certs__list li:nth-child(-n + 2) {
+        border-right: 0;
+        border-bottom: 0;
+    }
+
+    .ui-certs__list li + li {
+        border-left: 1px solid var(--rule);
+    }
+
+    .ui-cert {
+        padding-block: 8px;
+    }
+}
+
+@media (min-width: 960px) {
+    .ui-split {
+        grid-template-columns: 5fr 6fr;
+    }
+
+    .ui-split--reverse {
+        grid-template-columns: 6fr 5fr;
+    }
+
+    .ui-split--reverse .ui-split__media {
+        order: 2;
+    }
+
+    .ui-process {
+        grid-template-columns: 5fr 7fr;
+    }
+
+    .ui-process__intro {
+        position: sticky;
+        top: calc(var(--sh-bar-h, 76px) + 36px);
+    }
+
+    .ui-faq {
+        grid-template-columns: 4fr 7fr;
+        gap: 64px;
+    }
+}
+
+/* Desktop: certification heading beside the marks, four bottles a row */
+@media (min-width: 1040px) {
+    .ui-certs__inner {
+        grid-template-columns: 11rem minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .ui-certs__title {
+        font-size: 1.25rem;
+        text-align: left;
+    }
+
+    .ui-cert__logo {
+        height: 64px;
+    }
+
+    .ui-cert__logo .is-square {
+        height: 56px;
+    }
+
+    .ui-cert__logo .is-round {
+        height: 62px;
+    }
+
+    .ui-cert__logo .is-wide {
+        height: 50px;
+    }
+
+    .ui-shelf {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ui-bottle:hover .ui-bottle__photo img,
+    a.ui-cert:hover .ui-cert__logo img,
+    .ui-btn:active {
+        transform: none;
+    }
+
+    .ui-faq__item::details-content {
+        transition: none;
+    }
+
+    .ui-page-hero__media img {
+        animation: none;
+    }
+
+    .ui-page-hero h1,
+    .ui-page-hero__lead,
+    .ui-crumbs ol {
+        animation: ui-fade 250ms ease both;
+    }
+}
+
+@keyframes ui-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

@@ -205,42 +205,6 @@ export default {
                 de: "Von der Tischflasche bis zum Familienkanister: dasselbe native Bio-Olivenöl extra in verschiedenen Größen.",
                 fr: "De la bouteille de table au bidon familial : la même huile d'olive vierge extra bio, en différents formats.",
             },
-            marasca: {
-                it: "Bottiglia tradizionale da 1 litro",
-                en: "Traditional 1-litre bottle",
-                de: "Klassische 1-Liter-Flasche",
-                fr: "Bouteille traditionnelle d'un litre",
-            },
-            grandolio: {
-                it: "Bottiglia classica in tre formati",
-                en: "Classic bottle in three sizes",
-                de: "Klassische Flasche in drei Größen",
-                fr: "Bouteille classique en trois formats",
-            },
-            kingquadra: {
-                it: "Edizione limitata",
-                en: "Limited edition",
-                de: "Limitierte Edition",
-                fr: "Édition limitée",
-            },
-            latta: {
-                it: "Latta da 3 o 5 litri, al riparo dalla luce",
-                en: "3 or 5-litre tin, kept from the light",
-                de: "3- oder 5-Liter-Kanister, lichtgeschützt",
-                fr: "Bidon de 3 ou 5 litres, à l'abri de la lumière",
-            },
-            alt: {
-                it: "Olio extravergine di oliva biologico {name}",
-                en: "{name} organic extra virgin olive oil",
-                de: "Natives Bio-Olivenöl extra {name}",
-                fr: "Huile d'olive vierge extra bio {name}",
-            },
-            quickAdd: {
-                it: "Aggiungi al carrello",
-                en: "Add to cart",
-                de: "In den Warenkorb",
-                fr: "Ajouter au panier",
-            },
             all: {
                 it: "Vedi tutti i prodotti",
                 en: "See all products",

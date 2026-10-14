@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 if (btnSubmit) {
                     btnSubmit.innerHTML = qaAddLabel();
-                    btnSubmit.style.background = '';
+                    btnSubmit.classList.remove('is-added', 'is-error');
                 }
             }, 300);
         }
@@ -111,10 +111,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (window.shoppingCart) {
                         try {
                             const origHtml = trigger.innerHTML;
-                            trigger.innerHTML = '<i class="fas fa-check"></i>';
-                            trigger.style.background = '#10b981';
-                            trigger.style.color = '#fff';
-                            
+                            trigger.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i>';
+                            trigger.classList.add('is-added');
+
                             await window.shoppingCart.addItem(item);
                             
                             // Show sleek modern notification
@@ -127,8 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             
                             setTimeout(() => {
                                 trigger.innerHTML = origHtml;
-                                trigger.style.background = '';
-                                trigger.style.color = '';
+                                trigger.classList.remove('is-added');
                             }, 2000);
                         } catch (err) {
                             console.error('[Quick Add] Error adding item:', err);
@@ -177,8 +175,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Show sleek modern notification
                     window.shoppingCart.showNotification(qaT('cart.added', '{name} aggiunto al carrello').replace('{name}', `<strong>${currentProduct}</strong>`), 'success');
                     
-                    btnSubmit.innerHTML = '<i class="fas fa-check"></i> ' + qaT('cart.addedShort', 'Aggiunto!');
-                    btnSubmit.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                    btnSubmit.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> ' + qaT('cart.addedShort', 'Aggiunto!');
+                    btnSubmit.classList.add('is-added');
                     
                     // Automatically open cart overlay after success delay (let them see success first!)
                     setTimeout(() => {
@@ -189,8 +187,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     }, 500);
                 } catch(err) {
                     console.error('[Quick Modal] Add failed:', err);
-                    btnSubmit.innerHTML = '<i class="fas fa-exclamation-triangle"></i> ' + qaT('cart.error', 'Errore');
-                    btnSubmit.style.background = '#ef4444';
+                    btnSubmit.innerHTML = '<i class="fas fa-exclamation-triangle" aria-hidden="true"></i> ' + qaT('cart.error', 'Errore');
+                    btnSubmit.classList.add('is-error');
                 }
             }
         });

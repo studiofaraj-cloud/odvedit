@@ -388,26 +388,28 @@ export class ShoppingCart {
 
     showAddedToCartAnimation(button) {
         const originalContent = button.innerHTML
-        const originalBackground = button.style.background
 
         button.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> ' + t('cart.addedShort', 'Aggiunto!')
-        button.style.background = "linear-gradient(135deg, #10b981, #059669)"
+        button.classList.add("is-added")
         button.disabled = true
 
-        // Create sleek modern toast notification
         this.showNotification(t('cart.addedGeneric', 'Prodotto aggiunto al carrello'), 'success');
-
-        // Create flying animation if applicable
         this.createFlyingCartAnimation(button);
 
         setTimeout(() => {
             button.innerHTML = originalContent
-            button.style.background = originalBackground
+            button.classList.remove("is-added")
             button.disabled = false
         }, 2000)
     }
 
     createFlyingCartAnimation(sourceElement) {
+        // No flight for people who asked the system to reduce motion: the drawer just opens
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            this.openCart();
+            return;
+        }
+
         // Get the product image based on where the add occurred
         let productImage;
         if (sourceElement.classList.contains('product-page-add-to-cart')) {
@@ -428,29 +430,17 @@ export class ShoppingCart {
         const sourceRect = productImage.getBoundingClientRect();
         const cartRect = cartIcon.getBoundingClientRect();
 
-        // Create flying element wrapper
+        // A copy of the product photo, over the original (styles in css/cart.css; position computed here)
         const flyingElement = document.createElement('div');
         flyingElement.className = 'flying-item';
-        
-        // Initial position (center of source image)
         flyingElement.style.left = `${sourceRect.left}px`;
         flyingElement.style.top = `${sourceRect.top}px`;
         flyingElement.style.width = `${sourceRect.width}px`;
         flyingElement.style.height = `${sourceRect.height}px`;
-        
-        // Ensure proper z-index and absolute positioning
-        flyingElement.style.position = 'fixed';
-        flyingElement.style.zIndex = '9999';
-        flyingElement.style.pointerEvents = 'none';
-        flyingElement.style.transition = 'all 0.8s cubic-bezier(0.25, 1, 0.5, 1)';
-        
-        // Clone the original product image
+
         const imgClone = productImage.cloneNode(true);
-        imgClone.style.width = '100%';
-        imgClone.style.height = '100%';
-        imgClone.style.objectFit = 'cover';
-        imgClone.style.borderRadius = '8px';
-        imgClone.style.boxShadow = '0 10px 25px rgba(0,0,0,0.2)';
+        imgClone.removeAttribute('class');
+        imgClone.alt = '';
         flyingElement.appendChild(imgClone);
 
         document.body.appendChild(flyingElement);
@@ -481,43 +471,18 @@ export class ShoppingCart {
     }
 
     showNotification(message, type = "info") {
-        // Create a simple notification system
+        // A toast (css/cart.css), read out by screen readers
+        const icon = type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'
         const notification = document.createElement("div")
         notification.className = `notification-toast notification-${type}`
-        notification.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i> <span>${message}</span>`
-
-        // Style the notification
-        Object.assign(notification.style, {
-            position: "fixed",
-            top: "20px",
-            right: "20px",
-            padding: "16px 24px",
-            borderRadius: "12px",
-            backgroundColor: type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : type === 'warning' ? '#f59e0b' : '#3b82f6',
-            color: "white",
-            fontWeight: "600",
-            boxShadow: "0 10px 30px rgba(0,0,0,0.2)",
-            zIndex: "10000",
-            display: "flex",
-            alignItems: "center",
-            gap: "12px",
-            transform: "translateX(120%)",
-            transition: "transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)",
-        })
-
+        notification.setAttribute("role", type === "error" ? "alert" : "status")
+        notification.innerHTML = `<i class="fas fa-${icon}" aria-hidden="true"></i> <span>${message}</span>`
         document.body.appendChild(notification)
 
-        // Animate in
+        requestAnimationFrame(() => requestAnimationFrame(() => notification.classList.add("is-visible")))
         setTimeout(() => {
-            notification.style.transform = "translateX(0)"
-        }, 100)
-
-        // Remove after 3 seconds
-        setTimeout(() => {
-            notification.style.transform = "translateX(120%)"
-            setTimeout(() => {
-                document.body.removeChild(notification)
-            }, 400)
+            notification.classList.remove("is-visible")
+            setTimeout(() => notification.remove(), 400)
         }, 3000)
     }
 

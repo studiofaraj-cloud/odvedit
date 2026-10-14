@@ -1,18 +1,11 @@
 // The home page: /, /en/, /de/, /fr/
-import { escapeAttr, stripTags } from '../../../scripts/lib/template.mjs';
+import { stripTags } from '../../../scripts/lib/template.mjs';
+import { productCard } from '../../../scripts/lib/product-card.mjs';
 import { absolute, ORGANIZATION_ID, WEBSITE_ID, webPage } from '../../../scripts/lib/seo.mjs';
-import { highestPrice, lowestPrice } from '../../content/products.mjs';
 
-// The four bestsellers on the shelf, with their short description in text.mjs
-const BESTSELLERS = [
-    ['marasca', 'home.products.marasca'],
-    ['grandolio', 'home.products.grandolio'],
-    ['king-quadra', 'home.products.kingquadra'],
-    ['latta', 'home.products.latta']
-];
+// The four bestsellers on the shelf
+const BESTSELLERS = ['marasca', 'grandolio', 'king-quadra', 'latta'];
 const FAQ_COUNT = 6;
-
-const cartVariants = (product) => escapeAttr(JSON.stringify(product.variants.map(({ size, price }) => ({ size, price }))));
 
 export default {
     slug: 'index.html',
@@ -27,28 +20,11 @@ export default {
 
     meta: ({ t }) => ({ title: t('home.meta.title'), description: t('home.meta.description'), image: '/assets/odv-bott.jpg' }),
 
-    vars({ t, money, from, path, product }) {
-        // "product-card" / "product-image" are the hooks js/quick-add.js and css/quick-add.css expect
-        const productCards = BESTSELLERS.map(([slug, desc]) => {
-            const item = product(slug);
-            const alt = t('home.products.alt').replace('{name}', item.name);
-            const price = item.variants.length > 1 ? from(lowestPrice(item)) : money(lowestPrice(item));
-            return `                    <li class="product-card h-bottle">
-                        <div class="product-image h-bottle__photo">
-                            <a href="${path(`prodotto-${slug}.html`)}" tabindex="-1" aria-hidden="true">
-                                <img src="/assets/home/${slug}-360.webp" srcset="/assets/home/${slug}-360.webp 360w, /assets/home/${slug}-720.webp 720w"
-                                    sizes="(min-width: 1040px) 270px, 46vw" width="360" height="360" alt="${escapeAttr(alt)}" loading="lazy" decoding="async" />
-                            </a>
-                            <button class="quick-add-trigger" type="button" aria-label="${escapeAttr(`${t('home.products.quickAdd')}: ${item.name}`)}"
-                                data-product="${item.name}" data-image="${item.image}" data-variants="${cartVariants(item)}"><i class="fas fa-plus" aria-hidden="true"></i></button>
-                        </div>
-                        <h3 class="h-bottle__name"><a href="${path(`prodotto-${slug}.html`)}">${item.name}</a></h3>
-                        <p class="h-bottle__desc">${t(desc)}</p>
-                        <p class="h-bottle__price">${price}</p>
-                    </li>`;
-        }).join('\n');
+    vars(ctx) {
+        const { t, product } = ctx;
+        const productCards = BESTSELLERS.map(slug => productCard(ctx, product(slug))).join('\n');
 
-        const faqItems = Array.from({ length: FAQ_COUNT }, (_, i) => `                    <details class="h-faq__item"${i === 0 ? ' open' : ''}>
+        const faqItems = Array.from({ length: FAQ_COUNT }, (_, i) => `                    <details class="ui-faq__item"${i === 0 ? ' open' : ''}>
                         <summary>${t(`home.faq.q${i + 1}`)}</summary>
                         <p>${t(`home.faq.a${i + 1}`)}</p>
                     </details>`).join('\n');
@@ -96,30 +72,13 @@ export default {
                 '@type': 'ItemList',
                 '@id': `${pageUrl}#bestsellers`,
                 name: stripTags(t('home.products.title')),
-                itemListElement: BESTSELLERS.map(([slug, desc], index) => {
-                    const item = product(slug);
-                    return {
-                        '@type': 'ListItem',
-                        position: index + 1,
-                        item: {
-                            '@type': 'Product',
-                            name: `${item.name} – l'Olio di Valeria`,
-                            description: stripTags(t(desc)),
-                            url: url(`prodotto-${slug}.html`),
-                            image: absolute(item.image),
-                            brand: { '@type': 'Brand', name: "l'Olio di Valeria" },
-                            offers: {
-                                '@type': 'AggregateOffer',
-                                priceCurrency: 'EUR',
-                                lowPrice: lowestPrice(item).toFixed(2),
-                                highPrice: highestPrice(item).toFixed(2),
-                                offerCount: item.variants.length,
-                                availability: 'https://schema.org/InStock',
-                                seller: { '@id': ORGANIZATION_ID }
-                            }
-                        }
-                    };
-                })
+                // A summary list: the full Product data is on each product page
+                itemListElement: BESTSELLERS.map((slug, index) => ({
+                    '@type': 'ListItem',
+                    position: index + 1,
+                    name: product(slug).name,
+                    url: url(`prodotto-${slug}.html`)
+                }))
             },
             {
                 '@type': 'FAQPage',

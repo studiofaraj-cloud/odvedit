@@ -1,0 +1,311 @@
+{
+  "products/grandolio": {
+    "source": "/assets/olio-extravergine-biologico-bottiglia-grandolio-siciliano.webp",
+    "width": 2000,
+    "height": 2000,
+    "files": [
+      {
+        "src": "/assets/img/products/grandolio-360.webp",
+        "width": 360,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/products/grandolio-480.webp",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "src": "/assets/img/products/grandolio-720.webp",
+        "width": 720,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/products/grandolio-960.webp",
+        "width": 960,
+        "height": 960
+      }
+    ]
+  },
+  "products/marasca": {
+    "source": "/assets/olio-extravergine-biologico-bottiglia-marasca-1-litro.webp",
+    "width": 1696,
+    "height": 1696,
+    "files": [
+      {
+        "src": "/assets/img/products/marasca-360.webp",
+        "width": 360,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/products/marasca-480.webp",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "src": "/assets/img/products/marasca-720.webp",
+        "width": 720,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/products/marasca-960.webp",
+        "width": 960,
+        "height": 960
+      }
+    ]
+  },
+  "products/king-quadra": {
+    "source": "/assets/olio-extravergine-biologico-bottiglia-king-quadra-limited-edition.webp",
+    "width": 768,
+    "height": 768,
+    "files": [
+      {
+        "src": "/assets/img/products/king-quadra-360.webp",
+        "width": 360,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/products/king-quadra-480.webp",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "src": "/assets/img/products/king-quadra-720.webp",
+        "width": 720,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/products/king-quadra-768.webp",
+        "width": 768,
+        "height": 768
+      }
+    ]
+  },
+  "products/king-rotonda": {
+    "source": "/assets/olio-extravergine-biologico-bottiglia-king-rotonda-siciliano.webp",
+    "width": 1024,
+    "height": 1024,
+    "files": [
+      {
+        "src": "/assets/img/products/king-rotonda-360.webp",
+        "width": 360,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/products/king-rotonda-480.webp",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "src": "/assets/img/products/king-rotonda-720.webp",
+        "width": 720,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/products/king-rotonda-960.webp",
+        "width": 960,
+        "height": 960
+      }
+    ]
+  },
+  "products/olea": {
+    "source": "/assets/olio-extravergine-biologico-bottiglia-olea-design-moderno.webp",
+    "width": 1024,
+    "height": 1024,
+    "files": [
+      {
+        "src": "/assets/img/products/olea-360.webp",
+        "width": 360,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/products/olea-480.webp",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "src": "/assets/img/products/olea-720.webp",
+        "width": 720,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/products/olea-960.webp",
+        "width": 960,
+        "height": 960
+      }
+    ]
+  },
+  "products/spallata": {
+    "source": "/assets/olio-extravergine-biologico-bottiglia-spallata-siciliano.webp",
+    "width": 768,
+    "height": 768,
+    "files": [
+      {
+        "src": "/assets/img/products/spallata-360.webp",
+        "width": 360,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/products/spallata-480.webp",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "src": "/assets/img/products/spallata-720.webp",
+        "width": 720,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/products/spallata-768.webp",
+        "width": 768,
+        "height": 768
+      }
+    ]
+  },
+  "products/testa-di-moro-f": {
+    "source": "/assets/olio-extravergine-testa-di-moro-femmina-bottiglia-ceramica-siciliana.webp",
+    "width": 1024,
+    "height": 1024,
+    "files": [
+      {
+        "src": "/assets/img/products/testa-di-moro-f-360.webp",
+        "width": 360,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/products/testa-di-moro-f-480.webp",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "src": "/assets/img/products/testa-di-moro-f-720.webp",
+        "width": 720,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/products/testa-di-moro-f-960.webp",
+        "width": 960,
+        "height": 960
+      }
+    ]
+  },
+  "products/testa-di-moro-m": {
+    "source": "/assets/olio-extravergine-testa-di-moro-maschio-bottiglia-ceramica-siciliana.webp",
+    "width": 1024,
+    "height": 1024,
+    "files": [
+      {
+        "src": "/assets/img/products/testa-di-moro-m-360.webp",
+        "width": 360,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/products/testa-di-moro-m-480.webp",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "src": "/assets/img/products/testa-di-moro-m-720.webp",
+        "width": 720,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/products/testa-di-moro-m-960.webp",
+        "width": 960,
+        "height": 960
+      }
+    ]
+  },
+  "products/latta": {
+    "source": "/assets/olio-extravergine-biologico-latta-3-litri-5-litri-siciliano.webp",
+    "width": 1024,
+    "height": 1024,
+    "files": [
+      {
+        "src": "/assets/img/products/latta-360.webp",
+        "width": 360,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/products/latta-480.webp",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "src": "/assets/img/products/latta-720.webp",
+        "width": 720,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/products/latta-960.webp",
+        "width": 960,
+        "height": 960
+      }
+    ]
+  },
+  "products/lattina": {
+    "source": "/assets/olio-extravergine-biologico-lattina-250ml-design-bianco-nero.webp",
+    "width": 1696,
+    "height": 1696,
+    "files": [
+      {
+        "src": "/assets/img/products/lattina-360.webp",
+        "width": 360,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/products/lattina-480.webp",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "src": "/assets/img/products/lattina-720.webp",
+        "width": 720,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/products/lattina-960.webp",
+        "width": 960,
+        "height": 960
+      }
+    ]
+  },
+  "products/spray": {
+    "source": "/assets/olio-extravergine-biologico-spray-100ml-condimento.webp",
+    "width": 1024,
+    "height": 1024,
+    "files": [
+      {
+        "src": "/assets/img/products/spray-360.webp",
+        "width": 360,
+        "height": 360
+      },
+      {
+        "src": "/assets/img/products/spray-480.webp",
+        "width": 480,
+        "height": 480
+      },
+      {
+        "src": "/assets/img/products/spray-720.webp",
+        "width": 720,
+        "height": 720
+      },
+      {
+        "src": "/assets/img/products/spray-960.webp",
+        "width": 960,
+        "height": 960
+      }
+    ]
+  },
+  "products/confezione-regalo": {
+    "source": "/assets/confezione-regalo-olio-extravergine-biologico-siciliano.jpeg",
+    "width": 300,
+    "height": 300,
+    "files": [
+      {
+        "src": "/assets/img/products/confezione-regalo-300.webp",
+        "width": 300,
+        "height": 300
+      }
+    ]
+  }
+}

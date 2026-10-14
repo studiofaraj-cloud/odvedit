@@ -1,5 +1,5 @@
-// Home page behaviour (index.html, en/, de/, fr/). The header (js/site-header.js), cart, quick add
-// and cookie banner keep using their shared scripts.
+// Home page (/, /en/, /de/, /fr/): the hero slider. The header, cart, quick add and cookie banner
+// have their shared scripts.
 (function () {
     // Hero slider. Timing lives in CSS: the progress bar fills in 7 s and its animationend moves
     // to the next photo, so pausing (hover, focus, pause button) just pauses that animation.
@@ -132,25 +132,4 @@
         if (document.readyState === 'complete') hydrate(slides[1]);
         else window.addEventListener('load', () => hydrate(slides[1]), { once: true });
     }
-
-    // Size pills on product images, from the quick-add data (same as the shop page)
-    document.querySelectorAll('.quick-add-trigger[data-variants]').forEach((button) => {
-        const media = button.closest('.product-image');
-        if (!media || media.querySelector('.size-badges')) return;
-        try {
-            const variants = JSON.parse(button.dataset.variants);
-            const badges = document.createElement('div');
-            badges.className = 'size-badges';
-            badges.setAttribute('aria-hidden', 'true');
-            variants.forEach((variant) => {
-                const badge = document.createElement('span');
-                badge.className = 'size-badge';
-                badge.textContent = variant.size;
-                badges.appendChild(badge);
-            });
-            media.appendChild(badges);
-        } catch (e) {
-            // Malformed data-variants: no badges, quick add still works
-        }
-    });
 })();

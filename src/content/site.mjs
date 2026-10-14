@@ -11,6 +11,49 @@ export default {
             de: 'ab {price}',
             fr: 'à partir de {price}',
         },
+        was: {
+            it: 'Prezzo precedente',
+            en: 'Previous price',
+            de: 'Vorheriger Preis',
+            fr: 'Prix précédent',
+        },
+    },
+
+    // Product cards (scripts/lib/product-card.mjs)
+    product: {
+        alt: {
+            it: 'Olio extravergine di oliva biologico {name}',
+            en: '{name} organic extra virgin olive oil',
+            de: 'Natives Bio-Olivenöl extra {name}',
+            fr: 'Huile d\'olive vierge extra bio {name}',
+        },
+    },
+    badge: {
+        offer: {
+            it: 'Offerta',
+            en: 'Offer',
+            de: 'Angebot',
+            fr: 'Promo',
+        },
+        bestseller: 'Bestseller',
+        limited: {
+            it: 'Edizione limitata',
+            en: 'Limited edition',
+            de: 'Limitierte Edition',
+            fr: 'Édition limitée',
+        },
+        special: {
+            it: 'Edizione speciale',
+            en: 'Special edition',
+            de: 'Sonderedition',
+            fr: 'Édition spéciale',
+        },
+        gift: {
+            it: 'Idea regalo',
+            en: 'Gift idea',
+            de: 'Geschenkidee',
+            fr: 'Idée cadeau',
+        },
     },
     size: {
         '1 Litro': {

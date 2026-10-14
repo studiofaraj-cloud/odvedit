@@ -30,7 +30,7 @@
             </div>
             <div class="h-hero__shade"></div>
 
-            <div class="h-wrap h-hero__content">
+            <div class="ui-wrap h-hero__content">
                 <h1 class="h-hero__badge">{{home.hero.title}}</h1>
                 <div class="h-hero__texts" aria-live="off">
                     <div class="h-hero__text is-active">
@@ -51,8 +51,8 @@
                     </div>
                 </div>
                 <div class="h-hero__actions">
-                    <a class="h-btn h-btn--gold h-btn--lg" href="/shop.html">{{home.hero.ctaShop}}</a>
-                    <a class="h-btn h-btn--line-light h-btn--lg" href="/chisiamo.html">{{home.hero.ctaStory}}</a>
+                    <a class="ui-btn ui-btn--gold ui-btn--lg" href="/shop.html">{{home.hero.ctaShop}}</a>
+                    <a class="ui-btn ui-btn--line-light ui-btn--lg" href="/chisiamo.html">{{home.hero.ctaStory}}</a>
                 </div>
             </div>
 
@@ -73,36 +73,36 @@
         </section>
 
         <!-- Certifications: the four official marks, as on qualita.html -->
-        <section class="h-certs" aria-labelledby="certs-title">
-            <div class="h-wrap h-certs__inner">
-                <h2 class="h-certs__title" id="certs-title">{{home.certs.title}}</h2>
-                <ul class="h-certs__list">
+        <section class="ui-certs" aria-labelledby="certs-title">
+            <div class="ui-wrap ui-certs__inner">
+                <h2 class="ui-certs__title" id="certs-title">{{home.certs.title}}</h2>
+                <ul class="ui-certs__list">
                     <li>
-                        <a class="h-cert" href="/qualita.html#certifications">
-                            <span class="h-cert__logo"><img class="is-square" src="/assets/home/cert-bio-ue.webp" width="112" height="112" alt="" loading="lazy" decoding="async" /></span>
-                            <span class="h-cert__name">{{home.certs.bio}}</span>
-                            <span class="h-cert__note">{{home.certs.bioNote}}</span>
+                        <a class="ui-cert" href="/qualita.html#certifications">
+                            <span class="ui-cert__logo"><img class="is-square" src="/assets/home/cert-bio-ue.webp" width="112" height="112" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="ui-cert__name">{{home.certs.bio}}</span>
+                            <span class="ui-cert__note">{{home.certs.bioNote}}</span>
                         </a>
                     </li>
                     <li>
-                        <a class="h-cert" href="/qualita.html#certifications">
-                            <span class="h-cert__logo"><img class="is-round" src="/assets/home/cert-v-label.webp" width="112" height="112" alt="" loading="lazy" decoding="async" /></span>
-                            <span class="h-cert__name">{{home.certs.vegan}}</span>
-                            <span class="h-cert__note">V-Label</span>
+                        <a class="ui-cert" href="/qualita.html#certifications">
+                            <span class="ui-cert__logo"><img class="is-round" src="/assets/home/cert-v-label.webp" width="112" height="112" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="ui-cert__name">{{home.certs.vegan}}</span>
+                            <span class="ui-cert__note">V-Label</span>
                         </a>
                     </li>
                     <li>
-                        <a class="h-cert" href="/qualita.html#certifications">
-                            <span class="h-cert__logo"><img class="is-wide" src="/assets/home/cert-slow-food.webp" width="219" height="104" alt="" loading="lazy" decoding="async" /></span>
-                            <span class="h-cert__name">Slow Food</span>
-                            <span class="h-cert__note">{{home.certs.slowfoodNote}}</span>
+                        <a class="ui-cert" href="/qualita.html#certifications">
+                            <span class="ui-cert__logo"><img class="is-wide" src="/assets/home/cert-slow-food.webp" width="219" height="104" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="ui-cert__name">Slow Food</span>
+                            <span class="ui-cert__note">{{home.certs.slowfoodNote}}</span>
                         </a>
                     </li>
                     <li>
-                        <a class="h-cert" href="/qualita.html#certifications">
-                            <span class="h-cert__logo"><img class="is-wide" src="/assets/home/cert-drq-sicani.webp" width="324" height="104" alt="" loading="lazy" decoding="async" /></span>
-                            <span class="h-cert__name">Distretto Sicani</span>
-                            <span class="h-cert__note">{{home.certs.drqNote}}</span>
+                        <a class="ui-cert" href="/qualita.html#certifications">
+                            <span class="ui-cert__logo"><img class="is-wide" src="/assets/home/cert-drq-sicani.webp" width="324" height="104" alt="" loading="lazy" decoding="async" /></span>
+                            <span class="ui-cert__name">Distretto Sicani</span>
+                            <span class="ui-cert__note">{{home.certs.drqNote}}</span>
                         </a>
                     </li>
                 </ul>
@@ -110,53 +110,53 @@
         </section>
 
         <!-- Bestsellers, laid out like bottles on a shelf -->
-        <section class="h-section" id="prodotti" aria-labelledby="products-title">
-            <div class="h-wrap">
-                <div class="h-head">
-                    <h2 class="h-title" id="products-title">{{home.products.title}}</h2>
-                    <p class="h-lead">{{home.products.lead}}</p>
+        <section class="ui-section" id="prodotti" aria-labelledby="products-title">
+            <div class="ui-wrap">
+                <div class="ui-head">
+                    <h2 class="ui-title" id="products-title">{{home.products.title}}</h2>
+                    <p class="ui-lead">{{home.products.lead}}</p>
                 </div>
-                <ul class="h-shelf">
+                <ul class="ui-shelf">
 {{=productCards}}
                 </ul>
-                <p class="h-after"><a class="h-btn h-btn--dark" href="/shop.html">{{home.products.all}}</a></p>
+                <p class="ui-after"><a class="ui-btn ui-btn--dark" href="/shop.html">{{home.products.all}}</a></p>
             </div>
         </section>
 
         <!-- Family -->
-        <section class="h-section h-section--leaf" id="famiglia" aria-labelledby="family-title">
-            <div class="h-wrap h-split">
-                <figure class="h-split__media">
+        <section class="ui-section ui-section--leaf" id="famiglia" aria-labelledby="family-title">
+            <div class="ui-wrap ui-split">
+                <figure class="ui-split__media">
                     <picture>
                         <source type="image/webp" srcset="/assets/home/family-560.webp 560w, /assets/home/family-1080.webp 1080w" sizes="(min-width: 960px) 42vw, 100vw" />
                         <img src="/assets/1st-photo.jpg" width="1080" height="1080" alt="{{attr:home.family.imageAlt}}" loading="lazy" decoding="async" />
                     </picture>
                 </figure>
-                <div class="h-split__text">
-                    <h2 class="h-title" id="family-title">{{home.family.title}}</h2>
+                <div class="ui-split__text">
+                    <h2 class="ui-title" id="family-title">{{home.family.title}}</h2>
                     <p>{{home.family.p1}}</p>
                     <p>{{home.family.p2}}</p>
-                    <div class="h-actions">
-                        <a class="h-btn h-btn--dark" href="/chisiamo.html">{{home.family.ctaStory}}</a>
-                        <a class="h-btn h-btn--line" href="/aziendaagr.html">{{home.family.ctaFarm}}</a>
+                    <div class="ui-actions">
+                        <a class="ui-btn ui-btn--dark" href="/chisiamo.html">{{home.family.ctaStory}}</a>
+                        <a class="ui-btn ui-btn--line" href="/aziendaagr.html">{{home.family.ctaFarm}}</a>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- From tree to bottle: a real sequence, so the steps are numbered -->
-        <section class="h-section" id="metodo" aria-labelledby="process-title">
-            <div class="h-wrap h-process">
-                <div class="h-process__intro">
-                    <h2 class="h-title" id="process-title">{{home.process.title}}</h2>
-                    <p class="h-lead">{{home.process.lead}}</p>
+        <section class="ui-section" id="metodo" aria-labelledby="process-title">
+            <div class="ui-wrap ui-process">
+                <div class="ui-process__intro">
+                    <h2 class="ui-title" id="process-title">{{home.process.title}}</h2>
+                    <p class="ui-lead">{{home.process.lead}}</p>
                     <picture>
                         <source type="image/webp" srcset="/assets/home/harvest-560.webp 560w, /assets/home/harvest-1080.webp 1080w" sizes="(min-width: 960px) 38vw, 100vw" />
                         <img src="/assets/raccolta.jpg" width="1080" height="1080" alt="{{attr:home.process.imageAlt}}" loading="lazy" decoding="async" />
                     </picture>
-                    <p><a class="h-link" href="/qualita.html">{{home.process.cta}}</a></p>
+                    <p><a class="ui-link" href="/qualita.html">{{home.process.cta}}</a></p>
                 </div>
-                <ol class="h-steps">
+                <ol class="ui-steps">
                     <li><h3>{{home.process.s1.title}}</h3><p>{{home.process.s1.text}}</p></li>
                     <li><h3>{{home.process.s2.title}}</h3><p>{{home.process.s2.text}}</p></li>
                     <li><h3>{{home.process.s3.title}}</h3><p>{{home.process.s3.text}}</p></li>
@@ -168,62 +168,62 @@
         </section>
 
         <!-- Shipping: tabular data, so a table -->
-        <section class="h-section h-section--leaf" id="spedizioni" aria-labelledby="shipping-title">
-            <div class="h-wrap h-narrow">
-                <h2 class="h-title" id="shipping-title">{{home.shipping.title}}</h2>
-                <table class="h-rates">
+        <section class="ui-section ui-section--leaf" id="spedizioni" aria-labelledby="shipping-title">
+            <div class="ui-wrap ui-narrow">
+                <h2 class="ui-title" id="shipping-title">{{home.shipping.title}}</h2>
+                <table class="ui-rates">
                     <thead>
                         <tr><th scope="col">{{home.shipping.zone}}</th><th scope="col">{{home.shipping.cost}}</th><th scope="col">{{home.shipping.notes}}</th></tr>
                     </thead>
                     <tbody>
                         <tr>
                             <th scope="row">{{home.shipping.italy}}</th>
-                            <td class="h-rates__price">{{price:9.90}}</td>
+                            <td class="ui-rates__price">{{price:9.90}}</td>
                             <td><strong>{{home.shipping.italyNote}}</strong></td>
                         </tr>
                         <tr>
                             <th scope="row">{{home.shipping.europe}}</th>
-                            <td class="h-rates__price">{{price:24.90}}</td>
+                            <td class="ui-rates__price">{{price:24.90}}</td>
                             <td>{{home.shipping.europeNote}}</td>
                         </tr>
                         <tr>
                             <th scope="row">{{home.shipping.world}}</th>
-                            <td class="h-rates__price">{{price:47.90}}</td>
+                            <td class="ui-rates__price">{{price:47.90}}</td>
                             <td>{{home.shipping.worldNote}}</td>
                         </tr>
                     </tbody>
                 </table>
-                <p class="h-small">{{home.shipping.perOrderNote}} {{home.shipping.customs}}</p>
-                <p class="h-pay"><i class="fas fa-lock" aria-hidden="true"></i> {{home.shipping.payments}}</p>
+                <p class="ui-small">{{home.shipping.perOrderNote}} {{home.shipping.customs}}</p>
+                <p class="ui-pay"><i class="fas fa-lock" aria-hidden="true"></i> {{home.shipping.payments}}</p>
             </div>
         </section>
 
         <!-- FAQ (also in the JSON-LD as FAQPage) -->
-        <section class="h-section" id="faq" aria-labelledby="faq-title">
-            <div class="h-wrap h-faq">
+        <section class="ui-section" id="faq" aria-labelledby="faq-title">
+            <div class="ui-wrap ui-faq">
                 <div>
-                    <h2 class="h-title" id="faq-title">{{home.faq.title}}</h2>
-                    <p><a class="h-link" href="/faq.html">{{home.faq.more}}</a></p>
+                    <h2 class="ui-title" id="faq-title">{{home.faq.title}}</h2>
+                    <p><a class="ui-link" href="/faq.html">{{home.faq.more}}</a></p>
                 </div>
-                <div class="h-faq__list">
+                <div class="ui-faq__list">
 {{=faqItems}}
                 </div>
             </div>
         </section>
 
         <!-- Visit and contact -->
-        <section class="h-section h-section--leaf" id="contatti" aria-labelledby="visit-title">
-            <div class="h-wrap h-split h-split--reverse">
-                <figure class="h-split__media">
+        <section class="ui-section ui-section--leaf" id="contatti" aria-labelledby="visit-title">
+            <div class="ui-wrap ui-split ui-split--reverse">
+                <figure class="ui-split__media">
                     <picture>
                         <source type="image/webp" srcset="/assets/home/platani-valley-640.webp 640w, /assets/home/platani-valley-960.webp 960w" sizes="(min-width: 960px) 42vw, 100vw" />
                         <img src="/assets/Valle_del_Platani.jpg" width="960" height="720" alt="{{attr:home.visit.imageAlt}}" loading="lazy" decoding="async" />
                     </picture>
                 </figure>
-                <div class="h-split__text">
-                    <h2 class="h-title" id="visit-title">{{home.visit.title}}</h2>
+                <div class="ui-split__text">
+                    <h2 class="ui-title" id="visit-title">{{home.visit.title}}</h2>
                     <p>{{home.visit.lead}}</p>
-                    <div class="h-places">
+                    <div class="ui-places">
                         <address>
                             <strong>{{home.visit.production}}</strong>
                             Via Alcide De Gasperi, 4<br />92020 San Biagio Platani (AG)
@@ -241,11 +241,11 @@
                             <a href="mailto:info@oliodivaleria.it">info@oliodivaleria.it</a>
                         </address>
                     </div>
-                    <div class="h-actions">
-                        <a class="h-btn h-btn--dark" href="https://wa.me/393273098513?text={{url:home.visit.whatsappText}}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> {{home.visit.whatsapp}}</a>
-                        <a class="h-btn h-btn--line" href="tel:+393273098513">{{home.visit.call}}</a>
+                    <div class="ui-actions">
+                        <a class="ui-btn ui-btn--dark" href="https://wa.me/393273098513?text={{url:home.visit.whatsappText}}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> {{home.visit.whatsapp}}</a>
+                        <a class="ui-btn ui-btn--line" href="tel:+393273098513">{{home.visit.call}}</a>
                     </div>
-                    <p><a class="h-link" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Alcide+De+Gasperi+4+92020+San+Biagio+Platani" target="_blank" rel="noopener noreferrer">{{home.visit.map}}</a></p>
+                    <p><a class="ui-link" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Alcide+De+Gasperi+4+92020+San+Biagio+Platani" target="_blank" rel="noopener noreferrer">{{home.visit.map}}</a></p>
                 </div>
             </div>
         </section>

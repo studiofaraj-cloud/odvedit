@@ -61,8 +61,10 @@ const asset = (path) => {
 };
 const stylesheet = (path) => `    <link rel="stylesheet" href="${asset(path)}" />`;
 
-// What every page with the shop header loads, in this order
-const SHARED_CSS = ['css/cart.css', 'css/quick-add.css', 'css/footer.css'];
+// Stylesheets, in this order: the design system, the cart (pages with the shop header), the page's
+// own, then header and footer
+const BASE_CSS = ['css/site.css'];
+const CART_CSS = ['css/cart.css'];
 const CHROME_CSS = ['css/site-header.css', 'css/site-footer.css'];
 const HEAD_SCRIPTS = ['js/translations.js', 'js/translator.js', 'js/site-header.js'];
 
@@ -149,7 +151,7 @@ function renderPage(page, lang) {
     const withCart = page.cart !== false;
     const body = fillTemplate(template(page), { lang, dict, vars: { lang, ...(page.vars ? page.vars(ctx) : {}) } });
 
-    const css = [...(withCart ? SHARED_CSS : []), ...(page.css || []), ...CHROME_CSS];
+    const css = [...BASE_CSS, ...(withCart ? CART_CSS : []), ...(page.css || []), ...CHROME_CSS];
     const endScripts = [
         ...(withCart ? ['js/quick-add.js'] : []),
         'js/cookie-utils.js', 'js/cookie-consent.js',
