@@ -10,7 +10,9 @@
     "check:translations": "node scripts/check-translations.mjs"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "html-validate": "^11.4.0",
+    "motion": "^14.2.0",
     "sharp": "^0.35.5"
   }
 }

@@ -37,7 +37,7 @@
         onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" /></noscript>
 
-    <link rel="stylesheet" href="/css/site.css?v=b99ac6897e" />
+    <link rel="stylesheet" href="/css/site.css?v=49ae9dcfa9" />
     <link rel="stylesheet" href="/css/cart.css?v=d15b46fe60" />
     <link rel="stylesheet" href="/css/home.css?v=d3ada6deed" />
     <link rel="stylesheet" href="/css/site-header.css?v=cbc087212e" />
@@ -212,7 +212,7 @@
         <section class="ui-certs" aria-labelledby="certs-title">
             <div class="ui-wrap ui-certs__inner">
                 <h2 class="ui-certs__title" id="certs-title">Certified quality</h2>
-                <ul class="ui-certs__list">
+                <ul class="ui-certs__list" data-animate="stagger">
                     <li>
                         <a class="ui-cert" href="/qualita.html#certifications">
                             <span class="ui-cert__logo"><img class="is-square" src="/assets/home/cert-bio-ue.webp" width="112" height="112" alt="" loading="lazy" decoding="async" /></span>
@@ -248,11 +248,11 @@
         <!-- Bestsellers, laid out like bottles on a shelf -->
         <section class="ui-section" id="prodotti" aria-labelledby="products-title">
             <div class="ui-wrap">
-                <div class="ui-head">
+                <div class="ui-head" data-animate="rise">
                     <h2 class="ui-title" id="products-title">Our customers' favourites</h2>
                     <p class="ui-lead">From the table bottle to the family tin: the same organic extra virgin olive oil, in different sizes.</p>
                 </div>
-                <ul class="ui-shelf">
+                <ul class="ui-shelf" data-animate="stagger">
                     <li class="product-card ui-bottle">
                         <div class="product-image ui-bottle__photo">
                             <a href="/prodotto-marasca.html" tabindex="-1" aria-hidden="true"><img src="/assets/img/products/marasca-480.webp" srcset="/assets/img/products/marasca-360.webp 360w, /assets/img/products/marasca-480.webp 480w, /assets/img/products/marasca-720.webp 720w, /assets/img/products/marasca-960.webp 960w" sizes="(min-width: 1040px) 270px, 46vw" width="1696" height="1696" alt="MARASCA organic extra virgin olive oil" loading="lazy" decoding="async" /></a>
@@ -312,13 +312,13 @@
         <!-- Family -->
         <section class="ui-section ui-section--leaf" id="famiglia" aria-labelledby="family-title">
             <div class="ui-wrap ui-split">
-                <figure class="ui-split__media">
+                <figure class="ui-split__media" data-animate="photo">
                     <picture>
                         <source type="image/webp" srcset="/assets/home/family-560.webp 560w, /assets/home/family-1080.webp 1080w" sizes="(min-width: 960px) 42vw, 100vw" />
                         <img src="/assets/1st-photo.jpg" width="1080" height="1080" alt="The family behind l'Olio di Valeria with their bottles among the olive trees" loading="lazy" decoding="async" />
                     </picture>
                 </figure>
-                <div class="ui-split__text">
+                <div class="ui-split__text" data-animate="rise">
                     <h2 class="ui-title" id="family-title">A Sicilian family, three generations of olive oil</h2>
                     <p>L'Olio di Valeria is a family-run farm founded in 1987 in San Biagio Platani, in the province of Agrigento. Since then we have looked after our olive groves with the same care and the same respect for the land.</p>
                     <p>Ours is a superior-category extra virgin olive oil, certified organic and vegan. You'll find it in restaurant kitchens, delicatessens and on the tables of people who want the real thing.</p>
@@ -333,7 +333,7 @@
         <!-- From tree to bottle: a real sequence, so the steps are numbered -->
         <section class="ui-section" id="metodo" aria-labelledby="process-title">
             <div class="ui-wrap ui-process">
-                <div class="ui-process__intro">
+                <div class="ui-process__intro" data-animate="rise">
                     <h2 class="ui-title" id="process-title">From tree to bottle</h2>
                     <p class="ui-lead">Six steps, all in our own hands, for an oil that keeps its aroma and its polyphenols.</p>
                     <picture>
@@ -342,7 +342,7 @@
                     </picture>
                     <p><a class="ui-link" href="/qualita.html">More about our quality</a></p>
                 </div>
-                <ol class="ui-steps">
+                <ol class="ui-steps" data-animate="stagger">
                     <li><h3>Pruning</h3><p>We tend the trees all year round so they bear healthy fruit.</p></li>
                     <li><h3>Hand harvest</h3><p>We pick the olives by hand, at just the right ripeness.</p></li>
                     <li><h3>Cold pressing</h3><p>We cold-press them within 24 hours of picking, to keep their aroma and goodness.</p></li>
@@ -356,12 +356,12 @@
         <!-- Shipping: tabular data, so a table -->
         <section class="ui-section ui-section--leaf" id="spedizioni" aria-labelledby="shipping-title">
             <div class="ui-wrap ui-narrow">
-                <h2 class="ui-title" id="shipping-title">We ship across Italy, Europe and worldwide</h2>
+                <h2 class="ui-title" id="shipping-title" data-animate="rise">We ship across Italy, Europe and worldwide</h2>
                 <table class="ui-rates">
                     <thead>
                         <tr><th scope="col">Destination</th><th scope="col">Cost</th><th scope="col">Details</th></tr>
                     </thead>
-                    <tbody>
+                    <tbody data-animate="stagger">
                         <tr>
                             <th scope="row">Italy</th>
                             <td class="ui-rates__price">€9.90</td>
@@ -391,7 +391,7 @@
                     <h2 class="ui-title" id="faq-title">Frequently asked questions</h2>
                     <p><a class="ui-link" href="/faq.html">All frequently asked questions</a></p>
                 </div>
-                <div class="ui-faq__list">
+                <div class="ui-faq__list" data-animate="stagger">
                     <details class="ui-faq__item" open>
                         <summary>How much does shipping cost?</summary>
                         <p>Shipping within Italy costs €9.90 and is free on orders of €100 or more. Shipping to the rest of Europe costs €24.90 and to the rest of the world €47.90, per order.</p>
@@ -423,13 +423,13 @@
         <!-- Visit and contact -->
         <section class="ui-section ui-section--leaf" id="contatti" aria-labelledby="visit-title">
             <div class="ui-wrap ui-split ui-split--reverse">
-                <figure class="ui-split__media">
+                <figure class="ui-split__media" data-animate="photo">
                     <picture>
                         <source type="image/webp" srcset="/assets/home/platani-valley-640.webp 640w, /assets/home/platani-valley-960.webp 960w" sizes="(min-width: 960px) 42vw, 100vw" />
                         <img src="/assets/Valle_del_Platani.jpg" width="960" height="720" alt="The Platani valley in the province of Agrigento" loading="lazy" decoding="async" />
                     </picture>
                 </figure>
-                <div class="ui-split__text">
+                <div class="ui-split__text" data-animate="rise">
                     <h2 class="ui-title" id="visit-title">Visit us in San Biagio Platani</h2>
                     <p>We're in the heart of Sicily, in the Platani valley, in the province of Agrigento.</p>
                     <div class="ui-places">
@@ -580,6 +580,7 @@
     <script src="/js/cookie-utils.js?v=34e038d2ac"></script>
     <script src="/js/cookie-consent.js?v=757715d6f5"></script>
     <script type="module" src="/js/site.js?v=1cf2ec745c"></script>
+    <script type="module" src="/js/animations.js?v=93befb47f8"></script>
     <script defer src="/js/home.js?v=42e032565a"></script>
 </body>
 

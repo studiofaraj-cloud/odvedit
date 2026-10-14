@@ -194,7 +194,9 @@ const runtime = loadTranslations(RUNTIME_PATH);
 const ADMIN_JS = /^(dashboard|admin|audit|rbac|auth|rate-limit|email-service|pr-strategy|config-loader)/;
 const keys = new Map();
 const need = (key, from) => { if (!keys.has(key)) keys.set(key, from); };
-for (const name of readdirSync(join(PUBLIC, 'js')).filter(n => n.endsWith('.js') && !ADMIN_JS.test(n) && n !== 'translations.js')) {
+// translations.js is the dictionary itself, animations.js a minified bundle (src/js/animations.js has no text)
+const GENERATED_JS = new Set(['translations.js', 'animations.js']);
+for (const name of readdirSync(join(PUBLIC, 'js')).filter(n => n.endsWith('.js') && !ADMIN_JS.test(n) && !GENERATED_JS.has(n))) {
     const source = readFileSync(join(PUBLIC, 'js', name), 'utf8');
     for (const [, key] of source.matchAll(/\b(?:t|qaT|translate)\(\s*['"]([A-Za-z][\w.-]*)['"]/g)) need(key, `js/${name}`);
     for (const [, key] of source.matchAll(/data-i18n(?:-placeholder|-aria-label)?="([^"$]+)"/g)) need(key, `js/${name}`);
