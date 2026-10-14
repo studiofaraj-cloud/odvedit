@@ -8,12 +8,13 @@
 //   5. Text: four languages, brand name, balanced HTML, nothing left untranslated
 //   6. Every key the browser looks up (data-i18n on browser-translated pages, t('…') in scripts)
 //      exists in all four languages of public/js/translations.js
+//   7. sitemap.xml lists every indexable page, and only pages that exist
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FileSystemConfigLoader, HtmlValidate } from 'html-validate';
-import { checkTranslations } from './check-translations.mjs';
+import { checkTranslations } from './lib/text-checks.mjs';
 import { LANGS } from './lib/content.mjs';
 import { loadSite } from './lib/pages.mjs';
 import { absolute, pagePath, SITE } from './lib/seo.mjs';
@@ -205,6 +206,20 @@ for (const f of files.filter(f => f.page.client)) {
 }
 for (const [key, from] of keys) {
     for (const lang of LANGS) if (typeof runtime[lang]?.[key] !== 'string') error(`js/translations.js [${lang}]`, `no "${key}" (used in ${from})`);
+}
+
+// ---------- 7. Sitemap ----------
+
+// Every indexable page is listed, and every address listed (alternates too) is a page that exists
+const sitemap = readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8');
+const listed = new Set(Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]));
+for (const f of files) {
+    const indexable = !f.page.client && !/<meta name="robots" content="[^"]*noindex/.test(html.get(f.file));
+    if (indexable && !listed.has(absolute(f.path))) error('sitemap.xml', `missing ${absolute(f.path)}`);
+}
+for (const href of new Set([...listed, ...Array.from(sitemap.matchAll(/hreflang="[^"]+" href="([^"]+)"/g), m => m[1])])) {
+    const target = localTarget(href, join(PUBLIC, 'sitemap.xml'));
+    if (!target || !existsSync(target.file)) error('sitemap.xml', `no page at ${href}`);
 }
 
 // ---------- Report ----------

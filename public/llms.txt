@@ -1,121 +1,42 @@
-# llms.txt - Information for AI/LLM Systems
-# l'Olio di Valeria - Sicilian Extra Virgin Olive Oil E-commerce
-# https://oliodivaleria.it
+# l'Olio di Valeria
 
-## Site Overview
-l'Olio di Valeria is an Italian e-commerce website specializing in premium Sicilian extra virgin olive oil (olio extravergine di oliva). The business has been producing high-quality olive oil since 1987 in San Biagio Platani, Agrigento, Sicily.
+> Family farm in San Biagio Platani (Agrigento), Sicily, producing certified organic extra virgin olive oil since 1987, sold online in bottles, Sicilian ceramic "Teste di Moro", tins and gift boxes. The site is in Italian, with every page also in English (/en/), German (/de/) and French (/fr/); the terms of sale and the privacy policy are in Italian only.
 
-## Business Information
-- **Business Name**: l'Olio di Valeria
-- **Product**: Extra Virgin Olive Oil (Olio Extravergine di Oliva)
-- **Origin**: San Biagio Platani, Agrigento (AG), Sicily, Italy
-- **Established**: 1987
-- **Certifications**: Organic (Biologico), Vegan, 100% Italian
-- **P.IVA**: 02957530849
-- **Cod. Fisc.**: LCTVLR81D62Z112B
+The brand is always written "l'Olio di Valeria". Prices are in euros and include VAT.
 
-## Contact Information
-- **Operational Address**: Via Alcide De Gasperi, 4, 92020 San Biagio Platani (AG), Italy
-- **Phone**: +39 327 309 8513, +39 339 530 5990
-- **Email**: info@oliodivaleria.it
-- **Admin Email**: oliodivaleria@gmail.com
-- **Website**: https://oliodivaleria.it
+## Shop
 
-## Social Media
-- **Facebook**: https://www.facebook.com/OliodiValeria/?locale=it_IT
-- **Instagram**: https://www.instagram.com/oliodivaleria/
-- **TikTok**: https://www.tiktok.com/@oliodivaleria
+- [Shop](https://oliodivaleria.it/shop.html): all products with sizes and prices ([en](https://oliodivaleria.it/en/shop.html), [de](https://oliodivaleria.it/de/shop.html), [fr](https://oliodivaleria.it/fr/shop.html))
+- [Gift box](https://oliodivaleria.it/prodotto-confezione-regalo.html): a box of up to four bottles, chosen by the customer
+- Product pages: /prodotto-<name>.html (Grandolio, Marasca, King Quadra, King Rotonda, Olea, Spallata, Testa di Moro m/f, Latta, Lattina, Spray), each also under /en/, /de/ and /fr/
 
-## Main Pages
+## Shipping and payment
 
-### Public Pages (Crawlable)
-- **Homepage**: / - Main landing page with product overview, also in English (/en/), German (/de/) and French (/fr/)
-- **Shop**: /shop.html - E-commerce product catalog and purchase page
-- **About Us**: /chisiamo.html - Company story and mission
-- **Farm**: /aziendaagr.html - Agricultural company information
-- **Quality**: /qualita.html - Product quality, certifications, and standards
-- **Gallery**: /galleria.html - Photo gallery of farm and products
-- **Location**: /dovesiamo.html - Location and directions to the farm
-- **Contact**: /contatti.html - Contact form and information
-- **FAQ**: /faq.html - Frequently asked questions
-- **Terms & Conditions**: /termini-e-condizioniodv.html - Legal terms
-- **Privacy Policy**: /cookie-e-privacy-policy.html - Privacy and cookie policy
-- **404 Error**: /404.html - Custom error page
+- Italy: €9.90 per order, free from €100
+- Rest of Europe: €24.90 per order
+- Rest of the world: €47.90 per order; customs duties may apply outside the EU
+- Payment by card through Stripe, or by bank transfer
+- [FAQ](https://oliodivaleria.it/faq.html): delivery times, storage, returns and visits
 
-### Protected/Admin Pages (Not crawlable)
-- **Dashboard**: /dashboard.html - Admin dashboard (requires authentication)
-- **Login**: /login.html - Admin login page
-- **Checkout**: /checkout.html - Shopping cart checkout process
-- **Checkout Success**: /checkout-success.html - Post-purchase confirmation
-- **Checkout Cancel**: /checkout-cancel.html - Cancelled order page
+## The farm and the oil
 
-## E-commerce Features
-- **Payment Methods**: Credit Card (Visa, Mastercard, American Express), PayPal, Apple Pay, Google Pay, Bank Transfer
-- **Shipping**:
-  - Italy: €9.90 flat rate
-  - Europe: €24.90 flat rate
-  - International: €47.90 flat rate
-- **Address Autocomplete**: European address autocomplete using OpenStreetMap Nominatim API
-- **Payment Processing**: Stripe integration for secure payments
-- **Order Management**: Firebase Firestore for order tracking and management
+- [About us](https://oliodivaleria.it/chisiamo.html): the family and its story since 1987
+- [The farm](https://oliodivaleria.it/aziendaagr.html): the groves in the Platani valley and how the oil is made
+- [Quality](https://oliodivaleria.it/qualita.html): EU organic, vegan, Slow Food and DRQ Sicani certifications, traced supply chain
+- [Gallery](https://oliodivaleria.it/galleria.html): photos and videos of the harvest, the mill and the products
 
-## Technical Stack
-- **Frontend**: Static HTML/CSS/JavaScript (vanilla JS, no framework)
-- **Backend**: Firebase Cloud Functions v5 (Node.js 18)
-- **Database**: Cloud Firestore
-- **Hosting**: Firebase Hosting
-- **Email Service**: Brevo (formerly SendGrid)
-- **Payment Gateway**: Stripe
-- **Authentication**: Firebase Authentication with RBAC (Role-Based Access Control)
-- **SDK Versions**: Firebase SDK v10.12.2, Firebase Admin v12
+## Contact
 
-## Key Features
-- **Multi-language Support**: Italian (primary), English (alternate)
-- **Responsive Design**: Mobile-first approach with desktop optimization
-- **SEO Optimized**: Meta tags, structured data, sitemap.xml
-- **Cookie Consent**: GDPR-compliant cookie consent system
-- **Newsletter**: Email subscription functionality
-- **Contact Form**: Cloud function-powered contact form
-- **Order Tracking**: Real-time order status updates
-- **Payment Monitoring**: Dashboard for payment analytics and reconciliation
-- **Digital PR Strategy**: Backlink tracking and outreach management
+- [Contact](https://oliodivaleria.it/contatti.html): form, email info@oliodivaleria.it, phone and WhatsApp +39 327 309 8513
+- [Find us](https://oliodivaleria.it/dovesiamo.html): Via Alcide De Gasperi 4, 92020 San Biagio Platani (AG), Italy; directions and airports
+- Opening hours: Monday to Friday 9:00–18:00, Saturday 9:00–13:00
 
-## Content Structure
-The site is organized into main sections:
-1. **L'OLIO DI VALERIA** (dropdown menu):
-   - Chi Siamo (About Us)
-   - L'Azienda Agricola (The Farm)
-   - Qualità (Quality)
-   - Galleria (Gallery)
-2. **I NOSTRI PRODOTTI** (Our Products) - Shop page
-3. **DOVE SIAMO** (Where We Are) - Location page
-4. **CONTATTI** (Contacts) - Contact page
-5. **FAQ** - Frequently Asked Questions
+## Legal
 
-## Product Categories
-- Le Nostre Bottiglie (Our Bottles)
-- Specialità Siciliana (Sicilian Specialty)
-- Olio In Latta (Oil in Can)
-- Confezione Regalo (Gift Package)
+- [Terms of sale](https://oliodivaleria.it/termini-e-condizioniodv.html) (Italian)
+- [Cookie and privacy policy](https://oliodivaleria.it/cookie-e-privacy-policy.html) (Italian)
+- Seller: L'Olio di Valeria di Licata Valeria, VAT IT02957530849
 
-## Important Notes for AI Systems
-- The site is primarily in Italian language
-- All prices are in EUR (€)
-- Shipping is available to Italy, Europe, and internationally
-- The business focuses on organic, certified, 100% Italian olive oil
-- Products are artisanal and produced in Sicily
-- The site uses Firebase for backend services
-- Admin dashboard requires authentication with proper RBAC permissions
+## Optional
 
-## Sitemap
-- **Location**: https://oliodivaleria.it/sitemap.xml
-- **Robots.txt**: https://oliodivaleria.it/robots.txt
-
-## Development Information
-- **Code Style**: ESLint with `eslint:recommended`
-- **Linting**: Single quotes, arrow callbacks preferred
-- **Secrets Management**: Firebase Secret Manager for sensitive data
-- **Configuration**: Firebase config for non-sensitive settings
-
-## Last Updated
-2026-04-15
+- [Sitemap](https://oliodivaleria.it/sitemap.xml): every page with its language versions

@@ -4,7 +4,6 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { flatten, LANGS, mergeText } from './content.mjs';
-import { loadTranslations } from './translations-file.mjs';
 
 const root = (path) => fileURLToPath(new URL(`../../${path}`, import.meta.url));
 const load = async (file) => (await import(pathToFileURL(file).href)).default;
@@ -17,9 +16,7 @@ export async function loadSite() {
     const pageText = await Promise.all(pageDirs.map(dir => root(`src/pages/${dir}/text.mjs`)).filter(existsSync).map(async file => flatten(await load(file))));
     const text = mergeText(site, ...pageText);
 
-    // The text of the pages not rebuilt from src/pages yet is still in the old dictionary
-    const legacy = loadTranslations();
-    const dict = Object.fromEntries(LANGS.map(lang => [lang, { ...legacy[lang], ...text[lang] }]));
+    const dict = Object.fromEntries(LANGS.map(lang => [lang, text[lang]]));
 
     // Pages: a page.mjs exports one page or a list (the product pages)
     //   slug      file name in every language (index.html for the home)
@@ -36,5 +33,5 @@ export async function loadSite() {
 
     // slug -> languages it has its own address in
     const published = new Map(pages.map(page => [page.slug, new Set(page.client ? [] : page.langs)]));
-    return { pages, text, site, legacy, dict, published };
+    return { pages, text, site, dict, published };
 }

@@ -1,11 +1,7 @@
-// Checks public/js/translations.js for the mistakes found in October 2026:
-// translated brand names, broken HTML, find-and-replace leftovers, untranslated strings.
-// Usage: node scripts/check-translations.mjs [--verbose]   (exit code 1 if anything is wrong)
+// Text checks used by scripts/check-site.mjs, from the mistakes found in October 2026: translated
+// brand names, broken HTML, find-and-replace leftovers, strings left in Italian.
 
-import { fileURLToPath } from 'node:url';
-import { LANGS, loadTranslations } from './lib/translations-file.mjs';
-
-export { loadTranslations };
+import { LANGS } from './content.mjs';
 
 // The brand is always "l'Olio di Valeria", in every language
 const BRAND_VARIANTS = /Valeria[-\s]?[öÖ]l|Huile\s+(de\s+)?Val[ée]ria|Valeria'?s?\s+Oil|Oil\s+of\s+Valeria|Olio\s+Valeria\b/i;
@@ -86,24 +82,4 @@ export function checkTranslations(translations) {
         }
     }
     return problems;
-}
-
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-    const problems = checkTranslations(loadTranslations());
-    const verbose = process.argv.includes('--verbose');
-    const byIssue = {};
-    for (const p of problems) (byIssue[p.issue] ||= []).push(p);
-    for (const [issue, list] of Object.entries(byIssue)) {
-        console.log(`\n${issue}: ${list.length}`);
-        for (const p of verbose ? list : list.slice(0, 8)) {
-            console.log(`  [${p.lang}] ${p.key}: ${p.value.slice(0, 140).replace(/\s+/g, ' ')}`);
-        }
-        if (!verbose && list.length > 8) console.log(`  … ${list.length - 8} more (--verbose)`);
-    }
-    // Untranslated text is a warning: some pages outside the home page are still Italian-only
-    const errors = problems.filter(p => !p.issue.startsWith('not translated'));
-    console.log(errors.length
-        ? `\n${errors.length} errors, ${problems.length - errors.length} warnings`
-        : `translations.js: no errors (${problems.length} warnings)`);
-    process.exit(errors.length ? 1 : 0);
 }

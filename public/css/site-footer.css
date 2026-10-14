@@ -5,7 +5,7 @@
    The header's black and gold, same container width so the two line up.
    Brand and social on the left, then products, company and contact; legal
    line, VAT number and the payment methods the checkout really accepts at
-   the bottom. Scoped under .sf: the pages still load the old footer.css.
+   the bottom. Everything is scoped under .sf.
    ========================================================================== */
 
 .sf {

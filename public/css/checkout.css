@@ -158,41 +158,6 @@ textarea.form-input {
     display: none;
 }
 
-/* Address suggestions (js/checkout-ui.js) */
-.address-autocomplete-container {
-    position: relative;
-}
-
-.address-suggestions {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-    display: none;
-    max-height: 300px;
-    margin-top: 4px;
-    overflow-y: auto;
-    border: 1px solid var(--rule);
-    border-radius: var(--r-sm);
-    background: var(--paper);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-}
-
-.address-suggestions.show {
-    display: block;
-}
-
-.address-suggestion-item {
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--rule);
-    cursor: pointer;
-}
-
-.address-suggestion-item:hover {
-    background: var(--leaf);
-}
-
 /* ---------- Payment methods ---------- */
 
 .payment-methods {
