@@ -181,7 +181,8 @@ function renderPage(page, lang) {
 
     const vars = {
         lang,
-        htmlAttrs: page.client ? '' : ` data-static-lang="${lang}"`,
+        // Browser-translated pages name the key of their <title> (js/translator.js)
+        htmlAttrs: page.client ? (page.titleKey ? ` data-i18n-title="${page.titleKey}"` : '') : ` data-static-lang="${lang}"`,
         title: escapeAttr(meta.title),
         description: escapeAttr(meta.description),
         head: headTags(page, lang, meta),

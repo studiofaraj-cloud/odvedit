@@ -560,6 +560,93 @@ export default {
         },
     },
 
+    // Pages with one address for every language, translated in the browser: 404 (src/pages/not-found)
+    // and the pages Stripe sends the customer back to (src/pages/payment-result)
+    notFound: {
+        metaTitle: {
+            it: 'Pagina non trovata | l\'Olio di Valeria',
+            en: 'Page not found | l\'Olio di Valeria',
+            de: 'Seite nicht gefunden | l\'Olio di Valeria',
+            fr: 'Page introuvable | l\'Olio di Valeria',
+        },
+        title: { it: 'Pagina non trovata', en: 'Page not found', de: 'Seite nicht gefunden', fr: 'Page introuvable' },
+        lead: {
+            it: 'La pagina che cerchi non esiste o è stata spostata.',
+            en: 'The page you\'re looking for doesn\'t exist or has moved.',
+            de: 'Die gesuchte Seite gibt es nicht oder sie wurde verschoben.',
+            fr: 'La page que vous cherchez n\'existe pas ou a été déplacée.',
+        },
+        text: {
+            it: 'Torna alla home per scoprire la nostra storia, oppure vai direttamente allo shop.',
+            en: 'Head back to the home page to discover our story, or go straight to the shop.',
+            de: 'Entdecken Sie auf der Startseite unsere Geschichte oder gehen Sie direkt zum Shop.',
+            fr: 'Revenez à l\'accueil pour découvrir notre histoire, ou allez directement à la boutique.',
+        },
+        home: { it: 'Torna alla home', en: 'Back to the home page', de: 'Zur Startseite', fr: 'Retour à l\'accueil' },
+        shop: { it: 'Vai allo shop', en: 'Go to the shop', de: 'Zum Shop', fr: 'Voir la boutique' },
+    },
+    payment: {
+        success: {
+            metaTitle: {
+                it: 'Ordine confermato | l\'Olio di Valeria',
+                en: 'Order confirmed | l\'Olio di Valeria',
+                de: 'Bestellung bestätigt | l\'Olio di Valeria',
+                fr: 'Commande confirmée | l\'Olio di Valeria',
+            },
+            title: { it: 'Ordine confermato!', en: 'Order confirmed!', de: 'Bestellung bestätigt!', fr: 'Commande confirmée !' },
+            lead: {
+                it: 'Grazie per il tuo ordine: il pagamento è andato a buon fine.',
+                en: 'Thank you for your order: your payment went through.',
+                de: 'Vielen Dank für Ihre Bestellung – Ihre Zahlung war erfolgreich.',
+                fr: 'Merci pour votre commande : votre paiement a bien été accepté.',
+            },
+            email: {
+                it: 'Riceverai un\'email di conferma con tutti i dettagli dell\'ordine all\'indirizzo che hai indicato. Prepariamo gli ordini entro 1–2 giorni lavorativi.',
+                en: 'You\'ll receive a confirmation email with all the details of your order at the address you gave. We prepare orders within 1–2 working days.',
+                de: 'Sie erhalten an die angegebene Adresse eine Bestätigung mit allen Einzelheiten Ihrer Bestellung. Wir bereiten Bestellungen innerhalb von 1–2 Werktagen vor.',
+                fr: 'Vous recevrez à l\'adresse indiquée un e-mail de confirmation avec tous les détails de votre commande. Nous préparons les commandes sous 1 à 2 jours ouvrés.',
+            },
+            help: {
+                it: 'Una domanda sull\'ordine? <a href="/contatti.html">Scrivici</a> o chiamaci al +39 327 309 8513.',
+                en: 'A question about your order? <a href="/contatti.html">Write to us</a> or call +39 327 309 8513.',
+                de: 'Eine Frage zu Ihrer Bestellung? <a href="/contatti.html">Schreiben Sie uns</a> oder rufen Sie +39 327 309 8513 an.',
+                fr: 'Une question sur votre commande ? <a href="/contatti.html">Écrivez-nous</a> ou appelez le +39 327 309 8513.',
+            },
+            shop: { it: 'Continua lo shopping', en: 'Continue shopping', de: 'Weiter einkaufen', fr: 'Continuer mes achats' },
+        },
+        cancel: {
+            metaTitle: {
+                it: 'Pagamento annullato | l\'Olio di Valeria',
+                en: 'Payment cancelled | l\'Olio di Valeria',
+                de: 'Zahlung abgebrochen | l\'Olio di Valeria',
+                fr: 'Paiement annulé | l\'Olio di Valeria',
+            },
+            title: { it: 'Pagamento annullato', en: 'Payment cancelled', de: 'Zahlung abgebrochen', fr: 'Paiement annulé' },
+            lead: {
+                it: 'Il pagamento non è stato completato e non ti è stato addebitato nulla.',
+                en: 'Your payment wasn\'t completed and you haven\'t been charged.',
+                de: 'Die Zahlung wurde nicht abgeschlossen, es wurde nichts abgebucht.',
+                fr: 'Le paiement n\'a pas abouti et rien ne vous a été débité.',
+            },
+            cart: {
+                it: 'Il tuo carrello è ancora qui: puoi riprovare quando vuoi. Se preferisci, al checkout puoi scegliere il bonifico bancario.',
+                en: 'Your cart is still here, so you can try again whenever you like. If you prefer, you can choose bank transfer at checkout.',
+                de: 'Ihr Warenkorb bleibt erhalten, Sie können es jederzeit erneut versuchen. Wenn Sie möchten, wählen Sie an der Kasse die Banküberweisung.',
+                fr: 'Votre panier vous attend : vous pouvez réessayer quand vous voulez. Si vous préférez, choisissez le virement bancaire au moment de payer.',
+            },
+            reasonsTitle: { it: 'Perché può succedere', en: 'Why this can happen', de: 'Mögliche Gründe', fr: 'Pourquoi cela peut arriver' },
+            reasons: {
+                cancelled: { it: 'Hai annullato il pagamento.', en: 'You cancelled the payment.', de: 'Sie haben die Zahlung abgebrochen.', fr: 'Vous avez annulé le paiement.' },
+                declined: { it: 'La banca ha rifiutato la carta.', en: 'Your bank declined the card.', de: 'Ihre Bank hat die Karte abgelehnt.', fr: 'Votre banque a refusé la carte.' },
+                error: { it: 'Si è verificato un errore tecnico.', en: 'A technical error occurred.', de: 'Ein technischer Fehler ist aufgetreten.', fr: 'Une erreur technique s\'est produite.' },
+                expired: { it: 'La sessione di pagamento è scaduta.', en: 'The payment session expired.', de: 'Die Zahlungssitzung ist abgelaufen.', fr: 'La session de paiement a expiré.' },
+            },
+            retry: { it: 'Riprova il pagamento', en: 'Try paying again', de: 'Erneut bezahlen', fr: 'Réessayer le paiement' },
+            shop: { it: 'Torna allo shop', en: 'Back to the shop', de: 'Zurück zum Shop', fr: 'Retour à la boutique' },
+            contact: { it: 'Contattaci', en: 'Contact us', de: 'Kontakt', fr: 'Nous contacter' },
+        },
+    },
+
     // Checkout (public/checkout.html, js/checkout-ui.js): flat names, used as they are by the checkout
     chk_cart_empty: {
         it: 'Il carrello è vuoto',

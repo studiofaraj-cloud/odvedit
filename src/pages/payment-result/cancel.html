@@ -1,0 +1,23 @@
+<!-- Payment cancelled or failed at Stripe; the cart is kept. Translated in the browser (src/content/site.mjs). -->
+        <section class="ui-section ui-result" aria-labelledby="page-title">
+            <div class="ui-wrap ui-narrow ui-cta">
+                <span class="ui-result__icon ui-result__icon--soft" aria-hidden="true"><i class="fas fa-rotate-left"></i></span>
+                <h1 id="page-title" data-i18n="payment.cancel.title">{{payment.cancel.title}}</h1>
+                <p class="ui-lead" data-i18n="payment.cancel.lead">{{payment.cancel.lead}}</p>
+                <p data-i18n="payment.cancel.cart">{{payment.cancel.cart}}</p>
+                <div class="ui-result__reasons">
+                    <h2 data-i18n="payment.cancel.reasonsTitle">{{payment.cancel.reasonsTitle}}</h2>
+                    <ul>
+                        <li data-i18n="payment.cancel.reasons.cancelled">{{payment.cancel.reasons.cancelled}}</li>
+                        <li data-i18n="payment.cancel.reasons.declined">{{payment.cancel.reasons.declined}}</li>
+                        <li data-i18n="payment.cancel.reasons.error">{{payment.cancel.reasons.error}}</li>
+                        <li data-i18n="payment.cancel.reasons.expired">{{payment.cancel.reasons.expired}}</li>
+                    </ul>
+                </div>
+                <div class="ui-actions ui-actions--center">
+                    <a class="ui-btn ui-btn--gold ui-btn--lg" href="/checkout.html"><i class="fas fa-credit-card" aria-hidden="true"></i> <span data-i18n="payment.cancel.retry">{{payment.cancel.retry}}</span></a>
+                    <a class="ui-btn ui-btn--dark ui-btn--lg" href="/shop.html"><span data-i18n="payment.cancel.shop">{{payment.cancel.shop}}</span></a>
+                    <a class="ui-btn ui-btn--line ui-btn--lg" href="/contatti.html"><span data-i18n="payment.cancel.contact">{{payment.cancel.contact}}</span></a>
+                </div>
+            </div>
+        </section>

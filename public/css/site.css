@@ -1396,6 +1396,26 @@ a.ui-cert:hover .ui-cert__logo img {
     color: var(--black);
 }
 
+/* Cookie and storage names: long, so they may break anywhere on narrow screens */
+.ui-prose code {
+    padding: 1px 6px;
+    border-radius: var(--r-xs);
+    background: var(--leaf);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+}
+
+.ui-prose nav {
+    padding: clamp(20px, 3vw, 28px);
+    border-radius: var(--r-md);
+    background: var(--leaf);
+}
+
+.ui-prose nav h2 {
+    margin-top: 0;
+    font-size: 1.125rem;
+}
+
 /* ---------- Motion ---------- */
 
 @keyframes ui-rise {

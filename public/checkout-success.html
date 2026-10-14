@@ -1,271 +1,267 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="it" data-i18n-title="payment.success.metaTitle">
 
-<html lang="it">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title data-i18n="t_69c38a12">Ordine Confermato - l'Olio di Valeria</title>
-<link href="assets/favicon.ico" rel="icon" type="image/x-icon"/>
-<!-- Resource Hints -->
-<link href="https://cdnjs.cloudflare.com" rel="dns-prefetch"/>
-<link crossorigin="" href="https://cdnjs.cloudflare.com" rel="preconnect"/>
-<!-- Font Awesome (async) -->
-<link as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'" rel="preload"/>
-<noscript><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/></noscript>
-<style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ordine confermato | l'Olio di Valeria</title>
+    <meta name="description" content="Grazie per il tuo ordine: il pagamento è andato a buon fine." />
+    <meta name="robots" content="noindex" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="l'Olio di Valeria" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:url" content="https://oliodivaleria.it/checkout-success.html" />
+    <meta property="og:title" content="Ordine confermato | l'Olio di Valeria" />
+    <meta property="og:description" content="Grazie per il tuo ordine: il pagamento è andato a buon fine." />
+    <meta property="og:image" content="https://oliodivaleria.it/assets/odv-bott.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" />
 
-        body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #f9fafb 0%, #e5e7eb 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
+    <link rel="icon" href="/assets/favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/assets/site.webmanifest" />
 
-        .success-container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-            max-width: 600px;
-            width: 100%;
-            padding: 40px;
-            text-align: center;
-        }
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" /></noscript>
 
-        .success-icon {
-            width: 80px;
-            height: 80px;
-            background: #10b981;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 24px;
-            animation: scaleIn 0.5s ease-out;
-        }
+    <link rel="stylesheet" href="/css/site.css?v=43514fb487" />
+    <link rel="stylesheet" href="/css/cart.css?v=356dee0902" />
+    <link rel="stylesheet" href="/css/result.css?v=00b332a254" />
+    <link rel="stylesheet" href="/css/site-header.css?v=581adce6a3" />
+    <link rel="stylesheet" href="/css/site-footer.css?v=a63250f484" />
 
-        .success-icon i {
-            font-size: 40px;
-            color: white;
-        }
+    <script type="importmap">{"imports":{"/js/cart.js":"/js/cart.js?v=4e4ff37b0f","/js/checkout.js":"/js/checkout.js?v=ab448236bb","/js/encryption-utils.js":"/js/encryption-utils.js?v=67cf3f6877","/js/firebase-config.js":"/js/firebase-config.js?v=fec5d7e4fc","/js/payment-config.js":"/js/payment-config.js?v=8b7b3ed216","/js/payment-providers.js":"/js/payment-providers.js?v=738eebbfa7","/js/payment-service.js":"/js/payment-service.js?v=18ea9e2404","/js/security-utils.js":"/js/security-utils.js?v=5c184776ff","/js/shipping.js":"/js/shipping.js?v=94303623fd"}}</script>
+    <script defer src="/js/translations.js?v=2d837b1b95"></script>
+    <script defer src="/js/translator.js?v=b04fc259e3"></script>
+    <script defer src="/js/site-header.js?v=7b481b5dc3"></script>
 
-        @keyframes scaleIn {
-            from {
-                transform: scale(0);
-            }
-            to {
-                transform: scale(1);
-            }
-        }
-
-        h1 {
-            color: #1f2937;
-            font-size: 28px;
-            margin-bottom: 16px;
-        }
-
-        .success-message {
-            color: #6b7280;
-            font-size: 16px;
-            line-height: 1.6;
-            margin-bottom: 32px;
-        }
-
-        .order-info {
-            background: #f9fafb;
-            border: 2px solid #eab308;
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 32px;
-        }
-
-        .order-info h2 {
-            color: #1f2937;
-            font-size: 20px;
-            margin-bottom: 16px;
-        }
-
-        .order-detail {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        .order-detail:last-child {
-            border-bottom: none;
-        }
-
-        .order-detail-label {
-            font-weight: 600;
-            color: #6b7280;
-        }
-
-        .order-detail-value {
-            color: #1f2937;
-            font-weight: 500;
-        }
-
-        .info-box {
-            background: #eff6ff;
-            border-left: 4px solid #3b82f6;
-            padding: 16px;
-            border-radius: 8px;
-            margin-bottom: 32px;
-            text-align: left;
-        }
-
-        .info-box p {
-            color: #1e40af;
-            font-size: 14px;
-            line-height: 1.6;
-            margin: 0;
-        }
-
-        .info-box i {
-            margin-right: 8px;
-        }
-
-        .actions {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 14px 28px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: #eab308;
-            color: #000000;
-        }
-
-        .btn-primary:hover {
-            background: #d4a007;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(234, 179, 8, 0.3);
-        }
-
-        .btn-secondary {
-            background: #f3f4f6;
-            color: #374151;
-        }
-
-        .btn-secondary:hover {
-            background: #e5e7eb;
-        }
-
-        @media (max-width: 640px) {
-            .success-container {
-                padding: 24px;
-            }
-
-            h1 {
-                font-size: 24px;
-            }
-
-            .actions {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-    </style>
-<script src="js/translations.js"></script>
-<script defer="" src="js/translator.js"></script><link href="css/language-switcher.css" rel="stylesheet"/>    <link href="css/common-header.css" rel="stylesheet" />
 </head>
-<body>
-<div class="success-container">
-<div class="success-icon">
-<i class="fas fa-check"></i>
+
+<body class="result-page">
+<!-- site-header:start · generated from src/partials/site-header.html by `npm run build`: edit there, not here -->
+<div class="sh-shell" data-sh>
+    <a class="sh-skip" href="#sh-content" data-i18n="header.skip">Vai al contenuto</a>
+    <header class="sh">
+        <div class="sh-wrap sh__inner">
+            <a class="sh__logo" href="/"><img src="/assets/odvlogo.png" width="361" height="85" alt="l'Olio di Valeria" /></a>
+
+            <nav class="sh__nav" aria-label="Menu principale" data-i18n-aria-label="header.navLabel">
+                <ul class="sh__list">
+                    <li><a class="sh__link" href="/" data-i18n="header.home">HOME</a></li>
+                    <li class="sh__item" data-sh-menu>
+                        <button class="sh__link sh__toggle" type="button" aria-expanded="false" aria-controls="sh-about">
+                            <span data-i18n="header.about">L'OLIO DI VALERIA</span>
+                            <svg class="sh__chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                        <div class="sh__submenu" id="sh-about">
+                            <a href="/chisiamo.html" data-i18n="header.chi_siamo">Chi siamo</a>
+                            <a href="/aziendaagr.html" data-i18n="header.azienda">L'azienda agricola</a>
+                            <a href="/qualita.html" data-i18n="header.qualita">Qualità</a>
+                            <a href="/galleria.html" data-i18n="header.galleria">Galleria</a>
+                        </div>
+                    </li>
+                    <li><a class="sh__link" href="/shop.html" data-i18n="header.products">I NOSTRI PRODOTTI</a></li>
+                    <li><a class="sh__link" href="/dovesiamo.html" data-i18n="header.where">DOVE SIAMO</a></li>
+                    <li><a class="sh__link" href="/contatti.html" data-i18n="header.contact">CONTATTI</a></li>
+                </ul>
+            </nav>
+
+            <div class="sh__actions">
+                <div class="language-switcher sh__lang">
+                    <button class="current-lang" type="button" aria-haspopup="true" aria-label="Lingua" data-i18n-aria-label="header.language"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="213.3" height="480" fill="#009246"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ce2b37"/></svg><span class="flag-text">IT</span><svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    <div class="lang-dropdown">
+                        <button class="lang-btn active" type="button" data-lang="it" lang="it"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="213.3" height="480" fill="#009246"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ce2b37"/></svg> <span>Italiano</span></button>
+                        <button class="lang-btn" type="button" data-lang="en" lang="en"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><path fill="#012169" d="M0 0h640v480H0z"/><path fill="#FFF" d="m75 0 244 181L562 0h78v62L400 241l240 178v61h-80L320 301 81 480H0v-60l239-178L0 64V0z"/><path fill="#C8102E" d="m424 281 216 159v40L369 281zm-184 20 6 35L54 480H0zM640 0v3L391 191l2-44L590 0zM0 0l239 176h-60L0 42z"/><path fill="#FFF" d="M241 0v480h160V0zM0 160v160h640V160z"/><path fill="#C8102E" d="M0 193v96h640v-96zM273 0v480h96V0z"/></svg> <span>English</span></button>
+                        <button class="lang-btn" type="button" data-lang="de" lang="de"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="640" height="160" fill="#000"/><rect y="160" width="640" height="160" fill="#D00"/><rect y="320" width="640" height="160" fill="#FFCE00"/></svg> <span>Deutsch</span></button>
+                        <button class="lang-btn" type="button" data-lang="fr" lang="fr"><svg class="flag-svg" viewBox="0 0 640 480" aria-hidden="true"><rect width="213.3" height="480" fill="#002395"/><rect x="213.3" width="213.4" height="480" fill="#fff"/><rect x="426.7" width="213.3" height="480" fill="#ED2939"/></svg> <span>Français</span></button>
+                    </div>
+                </div>
+                <button class="sh__cart cart-container" id="cartToggle" type="button" aria-label="Carrello" data-i18n-aria-label="header.cart">
+                    <span class="cart-icon"><i class="fas fa-shopping-bag" aria-hidden="true"></i></span>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button class="sh__burger" type="button" data-sh-open aria-controls="sh-drawer" aria-expanded="false" aria-label="Apri il menu" data-i18n-aria-label="header.menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
 </div>
-<h1 data-i18n="t_3b8c9a80">Ordine Confermato!</h1>
-<p class="success-message" data-i18n="t_847dbc85">
-            Grazie per il tuo ordine. Il pagamento è stato elaborato con successo.
-        </p>
-<div class="order-info" id="orderInfo" style="display: none;">
-<h2 data-i18n="t_47ffb582">Dettagli Ordine</h2>
-<div class="order-detail" data-i18n="t_9662de65">
-<span class="order-detail-label">Numero Ordine:</span>
-<span class="order-detail-value" id="orderId">-</span>
+
+<div class="sh-drawer" id="sh-drawer" data-sh-drawer hidden>
+    <div class="sh-drawer__scrim" data-sh-close></div>
+    <div class="sh-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu principale" data-i18n-aria-label="header.navLabel">
+        <div class="sh-drawer__head">
+            <img src="/assets/odvlogo.png" width="361" height="85" alt="l'Olio di Valeria" />
+            <button class="sh-drawer__close" type="button" data-sh-close aria-label="Chiudi il menu" data-i18n-aria-label="header.closeMenu">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+        </div>
+        <nav class="sh-drawer__nav" aria-label="Pagine del sito" data-i18n-aria-label="header.drawerNav">
+            <a class="sh-drawer__link" href="/" data-i18n="header.home">HOME</a>
+            <p class="sh-drawer__group" data-i18n="header.about">L'OLIO DI VALERIA</p>
+            <a class="sh-drawer__sub" href="/chisiamo.html" data-i18n="header.chi_siamo">Chi siamo</a>
+            <a class="sh-drawer__sub" href="/aziendaagr.html" data-i18n="header.azienda">L'azienda agricola</a>
+            <a class="sh-drawer__sub" href="/qualita.html" data-i18n="header.qualita">Qualità</a>
+            <a class="sh-drawer__sub" href="/galleria.html" data-i18n="header.galleria">Galleria</a>
+            <a class="sh-drawer__link" href="/shop.html" data-i18n="header.products">I NOSTRI PRODOTTI</a>
+            <a class="sh-drawer__link" href="/dovesiamo.html" data-i18n="header.where">DOVE SIAMO</a>
+            <a class="sh-drawer__link" href="/contatti.html" data-i18n="header.contact">CONTATTI</a>
+            <a class="sh-drawer__link" href="/faq.html">FAQ</a>
+        </nav>
+        <div class="sh-drawer__foot">
+            <a class="sh-drawer__shop" href="/shop.html"><i class="fas fa-shopping-bag" aria-hidden="true"></i><span data-i18n="header.shop">SHOP</span></a>
+            <div class="sh-drawer__contact">
+                <a href="tel:+393273098513"><i class="fas fa-phone" aria-hidden="true"></i>+39&nbsp;327&nbsp;309&nbsp;8513</a>
+                <a href="https://wa.me/393273098513" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>
+            </div>
+        </div>
+    </div>
 </div>
-<div class="order-detail" data-i18n="t_46e081de">
-<span class="order-detail-label">Importo:</span>
-<span class="order-detail-value" id="orderTotal">-</span>
-</div>
-</div>
-<div class="info-box">
-<p data-i18n="t_34141f29">
-<i class="fas fa-envelope"></i>
-                Riceverai una email di conferma con tutti i dettagli del tuo ordine all'indirizzo fornito.
+<span id="sh-content"></span>
+<!-- site-header:end -->
+
+    <main id="main">
+        <section class="ui-section ui-result" aria-labelledby="page-title">
+            <div class="ui-wrap ui-narrow ui-cta">
+                <span class="ui-result__icon" aria-hidden="true"><i class="fas fa-check"></i></span>
+                <h1 id="page-title" data-i18n="payment.success.title">Ordine confermato!</h1>
+                <p class="ui-lead" data-i18n="payment.success.lead">Grazie per il tuo ordine: il pagamento è andato a buon fine.</p>
+                <p data-i18n="payment.success.email">Riceverai un'email di conferma con tutti i dettagli dell'ordine all'indirizzo che hai indicato. Prepariamo gli ordini entro 1–2 giorni lavorativi.</p>
+                <p class="ui-small" data-i18n="payment.success.help">Una domanda sull'ordine? <a href="/contatti.html">Scrivici</a> o chiamaci al +39 327 309 8513.</p>
+                <div class="ui-actions ui-actions--center">
+                    <a class="ui-btn ui-btn--gold ui-btn--lg" href="/shop.html"><i class="fas fa-bag-shopping" aria-hidden="true"></i> <span data-i18n="payment.success.shop">Continua lo shopping</span></a>
+                    <a class="ui-btn ui-btn--dark ui-btn--lg" href="/"><i class="fas fa-house" aria-hidden="true"></i> <span data-i18n="notFound.home">Torna alla home</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<!-- site-footer:start · generated from src/partials/site-footer.html by `npm run build`: edit there, not here -->
+<footer class="sf">
+    <div class="sf-wrap sf__main">
+        <div class="sf__brand">
+            <a class="sf__logo" href="/"><img src="/assets/odvlogo.png" width="361" height="85" alt="l'Olio di Valeria" loading="lazy" decoding="async" /></a>
+            <p class="sf__about" data-i18n="footer.about">Tradizione siciliana dal 1987. Olio extravergine di oliva di qualità superiore dalle terre di San Biagio Platani.</p>
+            <p class="sf__follow" data-i18n="footer.follow">Seguici</p>
+            <ul class="sf__social">
+                <li><a href="https://www.instagram.com/oliodivaleria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+                <li><a href="https://www.facebook.com/OliodiValeria/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
+                <li><a href="https://www.tiktok.com/@oliodivaleria" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a></li>
+            </ul>
+        </div>
+
+        <nav class="sf__col" aria-labelledby="sf-products">
+            <h2 class="sf__title" id="sf-products" data-i18n="footer.products">Prodotti</h2>
+            <ul class="sf__links">
+                <li><a href="/shop.html" data-i18n="footer.bottles">Le nostre bottiglie</a></li>
+                <li><a href="/prodotto-testa-di-moro-f.html" data-i18n="footer.ceramics">Specialità siciliana</a></li>
+                <li><a href="/prodotto-latta.html" data-i18n="footer.tins">Olio in latta</a></li>
+                <li><a href="/prodotto-confezione-regalo.html" data-i18n="footer.giftBox">Confezione regalo</a></li>
+            </ul>
+        </nav>
+
+        <nav class="sf__col" aria-labelledby="sf-company">
+            <h2 class="sf__title" id="sf-company" data-i18n="footer.company">Azienda</h2>
+            <ul class="sf__links">
+                <li><a href="/chisiamo.html" data-i18n="header.chi_siamo">Chi siamo</a></li>
+                <li><a href="/aziendaagr.html" data-i18n="header.azienda">L'azienda agricola</a></li>
+                <li><a href="/qualita.html" data-i18n="header.qualita">Qualità</a></li>
+                <li><a href="/galleria.html" data-i18n="header.galleria">Galleria</a></li>
+                <li><a href="/dovesiamo.html" data-i18n="footer.where">Dove siamo</a></li>
+                <li><a href="/faq.html">FAQ</a></li>
+            </ul>
+        </nav>
+
+        <div class="sf__col sf__contact">
+            <h2 class="sf__title" data-i18n="footer.contact">Contatti</h2>
+            <address>
+                <p><strong data-i18n="footer.site">Sede operativa</strong><br /><span data-i18n="footer.address">Via Alcide De Gasperi, 4<br />92020 San Biagio Platani (AG)</span></p>
+                <p class="sf__lines">
+                    <a href="tel:+393273098513"><i class="fas fa-phone" aria-hidden="true"></i>+39&nbsp;327&nbsp;309&nbsp;8513</a>
+                    <a href="tel:+393395305990"><i class="fas fa-phone" aria-hidden="true"></i>+39&nbsp;339&nbsp;530&nbsp;5990</a>
+                    <a href="mailto:info@oliodivaleria.it"><i class="fas fa-envelope" aria-hidden="true"></i>info@oliodivaleria.it</a>
+                </p>
+            </address>
+            <a class="sf__whatsapp" href="https://wa.me/393273098513" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>
+        </div>
+    </div>
+
+    <div class="sf__bottom">
+        <div class="sf-wrap sf__bottom-inner">
+            <p class="sf__legal-id">
+                <span>© 2026 <a href="https://studiofaraj.it/" target="_blank" rel="noopener noreferrer">Studio Faraj</a>. <span data-i18n="footer.rights">Tutti i diritti riservati.</span></span>
+                <span data-i18n="footer.vat">P.IVA: 02957530849</span>
             </p>
+            <ul class="sf__legal">
+                <li><a href="/termini-e-condizioniodv.html" data-i18n="footer.terms">Termini e condizioni</a></li>
+                <li><a href="/cookie-e-privacy-policy.html" data-i18n="footer.privacy">Cookie e privacy policy</a></li>
+            </ul>
+            <p class="sf-sr" data-i18n="footer.payments">Metodi di pagamento accettati</p>
+            <ul class="sf__pay">
+                <li title="Visa"><i class="fab fa-cc-visa" aria-hidden="true"></i><span class="sf-sr">Visa</span></li>
+                <li title="Mastercard"><i class="fab fa-cc-mastercard" aria-hidden="true"></i><span class="sf-sr">Mastercard</span></li>
+                <li title="American Express"><i class="fab fa-cc-amex" aria-hidden="true"></i><span class="sf-sr">American Express</span></li>
+                <li title="Stripe"><i class="fab fa-stripe" aria-hidden="true"></i><span class="sf-sr">Stripe</span></li>
+                <li class="sf__bank"><i class="fas fa-building-columns" aria-hidden="true"></i><span data-i18n="footer.bank">Bonifico bancario</span></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+<!-- site-footer:end -->
+<!-- Quick add dialog (js/quick-add.js) and cart drawer (js/cart.js), on every page with the shop header -->
+<div class="quick-add-modal-overlay" id="quickAddOverlay">
+    <div class="quick-add-modal" role="dialog" aria-modal="true" aria-labelledby="qa-title">
+        <button class="quick-add-close" type="button" aria-label="Chiudi" data-i18n-aria-label="cart.closeDialog"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <div class="quick-add-content">
+            <img class="qa-image" id="qa-image" src="/assets/odvlogo.png" width="400" height="400" alt="" />
+            <div class="qa-details">
+                <p class="qa-title" id="qa-title">l'Olio di Valeria</p>
+                <p class="qa-brand">l'Olio di Valeria</p>
+                <p class="qa-sizes-title" data-i18n="cart.sizeTitle">Scegli il formato</p>
+                <div class="qa-sizes" id="qa-sizes"></div>
+                <div class="qa-qty-wrapper">
+                    <p class="qa-qty-title" data-i18n="cart.quantity">Quantità</p>
+                    <div class="qa-qty-selector">
+                        <button class="qa-qty-btn minus" type="button" aria-label="Diminuisci la quantità" data-i18n-aria-label="cart.decrease"><i class="fas fa-minus" aria-hidden="true"></i></button>
+                        <span class="qa-qty-val" id="qa-qty">1</span>
+                        <button class="qa-qty-btn plus" type="button" aria-label="Aumenta la quantità" data-i18n-aria-label="cart.increase"><i class="fas fa-plus" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <p class="qa-price" id="qa-price"></p>
+                <button class="qa-submit" id="qa-submit" type="button"><i class="fas fa-cart-plus" aria-hidden="true"></i> <span data-i18n="cart.add">Aggiungi al carrello</span></button>
+            </div>
+        </div>
+    </div>
 </div>
-<div class="actions" data-i18n="t_cd8eea98">
-<a class="btn btn-primary" href="shop.html">
-<i class="fas fa-shopping-bag"></i>
-                Continua lo Shopping
-            </a>
-<a class="btn btn-secondary" href="index.html">
-<i class="fas fa-home"></i>
-                Torna alla Home
-            </a>
-</div>
-</div>
-<script>
-        // Extract session_id from URL
-        const urlParams = new URLSearchParams(window.location.search);
-        const sessionId = urlParams.get('session_id');
 
-        if (sessionId) {
-            // Optionally retrieve order details from session
-            // For now, we'll just show a generic success message
-            // The order will be created via webhook and email will be sent automatically
-            console.log('Checkout session ID:', sessionId);
-        }
-
-        // You could optionally call a Cloud Function to get order details
-        // For now, the webhook will create the order and send emails automatically
-    </script>
-
-    
-
-    <!-- Cookie Consent Scripts -->
-    <script src="js/cookie-utils.js"></script>
-    <script src="js/cookie-consent.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            try {
-                if (typeof CookieUtils !== 'undefined' && typeof UserPreferences !== 'undefined') {
-                    window.userPreferences = new UserPreferences();
-                }
-            } catch (error) {
-                console.error('Error initializing cookie systems:', error);
-            }
-        });
-    </script>
-
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar" aria-labelledby="cart-title">
+    <div class="cart-header">
+        <h2 class="cart-title" id="cart-title" data-i18n="cart.title">Carrello</h2>
+        <button class="cart-close" id="cartClose" type="button" aria-label="Chiudi il carrello" data-i18n-aria-label="cart.close"><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <div class="empty-cart">
+            <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+            <p class="empty-cart__title" data-i18n="cart.emptyTitle">Il tuo carrello è vuoto</p>
+            <p data-i18n="cart.emptyText">Scegli un olio dallo shop per iniziare.</p>
+        </div>
+    </div>
+    <div class="cart-total" id="cartTotal" hidden>
+        <p class="total-row"><span class="total-label" data-i18n="cart.total">Totale</span> <span class="total-price" id="totalPrice">0,00 €</span></p>
+        <button class="checkout-btn" type="button"><i class="fas fa-credit-card" aria-hidden="true"></i> <span data-i18n="cart.checkout">Procedi all'acquisto</span></button>
+    </div>
+</aside>
+    <script src="/js/quick-add.js?v=a6343aee55"></script>
+    <script src="/js/cookie-utils.js?v=34e038d2ac"></script>
+    <script src="/js/cookie-consent.js?v=8383aaa0e3"></script>
+    <script type="module" src="/js/site.js?v=1cf2ec745c"></script>
+    <script type="module" src="/js/animations.js?v=f6d532789c"></script>
+    <script type="module" src="/js/checkout-result.js?v=02071e259c"></script>
 </body>
-</html>
 
+</html>

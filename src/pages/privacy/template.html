@@ -1,0 +1,154 @@
+<!-- Cookie e privacy policy, solo in italiano.
+     BOZZA DA VERIFICARE prima della pubblicazione (dal titolare, meglio con un consulente privacy).
+     Il testo del settembre 2025 (commit a3e894f), andato perso nel maggio 2026, descriveva cose che il sito
+     non fa più o non ha mai fatto (cookie PHPSESSID e csrftoken, commenti, plugin social di Facebook,
+     Twitter e LinkedIn, consenso dato «continuando la navigazione»). Questa versione descrive il sito di oggi:
+     moduli contatti e newsletter (Cloud Functions in us-central1, Firestore), ordini (Firestore, email
+     tramite Brevo, carte tramite Stripe), Google Analytics solo con consenso e solo nel checkout, mappa
+     Google solo dopo il clic, icone da cdnjs (Cloudflare). Da verificare: base giuridica e tempi di
+     conservazione, regione di Firestore, eventuali altri responsabili del trattamento (es. chi gestisce
+     il sito), nomina di un DPO (il vecchio testo citava un «responsabile della protezione dei dati»
+     senza nominarlo), data di ultimo aggiornamento da aggiungere quando il testo è approvato. -->
+{{=hero}}
+
+        <section class="ui-section">
+            <div class="ui-wrap">
+                <div class="ui-prose">
+                    <nav aria-labelledby="toc-title">
+                        <h2 id="toc-title">Indice</h2>
+                        <ol>
+                            <li><a href="#titolare">Titolare del trattamento</a></li>
+                            <li><a href="#dati">Quali dati trattiamo e perché</a></li>
+                            <li><a href="#conferimento">Conferimento dei dati</a></li>
+                            <li><a href="#destinatari">A chi comunichiamo i dati</a></li>
+                            <li><a href="#extra-ue">Trasferimenti fuori dall'Unione Europea</a></li>
+                            <li><a href="#conservazione">Per quanto tempo conserviamo i dati</a></li>
+                            <li><a href="#sicurezza">Modalità del trattamento e sicurezza</a></li>
+                            <li><a href="#diritti">I tuoi diritti</a></li>
+                            <li><a href="#cookie">Cookie e strumenti simili</a></li>
+                            <li><a href="#aggiornamenti">Aggiornamenti</a></li>
+                        </ol>
+                    </nav>
+
+                    <p>Questa pagina spiega come vengono trattati i dati personali di chi visita www.oliodivaleria.it (il «Sito»), ci scrive o acquista, ai sensi dell'articolo 13 del Regolamento (UE) 2016/679 («GDPR») e del Codice in materia di protezione dei dati personali (D.Lgs. 196/2003).</p>
+
+                    <h2 id="titolare">1. Titolare del trattamento</h2>
+                    <p>Il titolare del trattamento è <strong>L'Olio di Valeria di Licata Valeria</strong>, con sede legale in Contrada Serre 19, 92020 San Biagio Platani (AG), Italia. Partita IVA 02957530849.</p>
+                    <p>Per qualsiasi domanda o richiesta sulla privacy puoi scrivere a <a href="mailto:info@oliodivaleria.it">info@oliodivaleria.it</a> o chiamare il <a href="tel:+393273098513">+39&nbsp;327&nbsp;309&nbsp;8513</a>.</p>
+
+                    <h2 id="dati">2. Quali dati trattiamo e perché</h2>
+
+                    <h3>Dati di navigazione</h3>
+                    <p>Per mostrarti il Sito, i server che lo ospitano (Firebase Hosting, un servizio di Google) ricevono i dati tecnici di ogni richiesta, come l'indirizzo IP, il tipo di browser e la pagina richiesta. Servono solo a far funzionare il Sito e a proteggerlo; la base giuridica è il nostro legittimo interesse (art. 6, par. 1, lett. f del GDPR).</p>
+
+                    <h3>Messaggi dal modulo contatti</h3>
+                    <p>Quando ci scrivi dalla pagina <a href="/contatti.html">Contatti</a> trattiamo nome, email, telefono, tipo di richiesta e messaggio, solo per risponderti. La base giuridica è la tua richiesta (art. 6, par. 1, lett. b) o, per le richieste generiche, il nostro legittimo interesse a rispondere (lett. f). Lo stesso vale per le email che ci invii direttamente.</p>
+
+                    <h3>Ordini</h3>
+                    <p>Per gestire un ordine trattiamo nome e cognome, email, telefono, indirizzo di spedizione, eventuali note, i prodotti acquistati, l'importo e il metodo di pagamento. Ci servono per eseguire il contratto (consegna, assistenza, eventuale recesso) e per gli obblighi fiscali e contabili (art. 6, par. 1, lett. b e c). Se paghi con carta, i dati della carta sono trattati direttamente da Stripe: noi non li vediamo e non li conserviamo.</p>
+
+                    <h3>Newsletter</h3>
+                    <p>Se ti iscrivi alla newsletter, dalla pagina Contatti o spuntando la casella apposita durante l'ordine, usiamo il tuo indirizzo email per inviarti novità e offerte. La base giuridica è il tuo consenso (art. 6, par. 1, lett. a), che puoi revocare in qualsiasi momento scrivendoci, senza conseguenze sugli altri servizi.</p>
+
+                    <h3>Statistiche</h3>
+                    <p>Solo se lo accetti nel banner dei cookie, nella pagina di checkout usiamo Google Analytics per capire, in forma aggregata, come viene usato il Sito. La base giuridica è il tuo consenso, che puoi revocare in qualsiasi momento (vedi <a href="#cookie">Cookie e strumenti simili</a>).</p>
+
+                    <h3>Minori</h3>
+                    <p>Il Sito non è rivolto ai minori di 16 anni: se hai meno di 16 anni non puoi fornirci dati personali.</p>
+
+                    <h2 id="conferimento">3. Conferimento dei dati</h2>
+                    <ul>
+                        <li>I dati di navigazione sono necessari per visitare il Sito.</li>
+                        <li>I dati richiesti dal modulo contatti e dal checkout sono necessari: senza, non possiamo risponderti o gestire l'ordine.</li>
+                        <li>L'iscrizione alla newsletter e le statistiche sono facoltative: se le rifiuti, puoi comunque usare il Sito e acquistare.</li>
+                    </ul>
+
+                    <h2 id="destinatari">4. A chi comunichiamo i dati</h2>
+                    <p>I dati sono trattati da noi e dalle persone che autorizziamo. Per far funzionare il Sito ci affidiamo inoltre a questi fornitori, che li trattano per nostro conto o, dove indicato dalle loro condizioni, come titolari autonomi:</p>
+                    <ul>
+                        <li><strong>Google</strong> (Firebase): hosting del Sito, database in cui sono salvati messaggi, iscrizioni e ordini, funzioni che ricevono i moduli e, solo con il tuo consenso, Google Analytics;</li>
+                        <li><strong>Stripe</strong>: pagamenti con carta;</li>
+                        <li><strong>Brevo</strong>: invio delle email di conferma e di aggiornamento degli ordini;</li>
+                        <li><strong>corrieri</strong>: consegna degli ordini (nome, indirizzo e telefono);</li>
+                        <li><strong>Cloudflare</strong> (cdnjs): fornisce le icone del Sito e per questo riceve l'indirizzo IP del tuo browser;</li>
+                        <li><strong>Google Maps</strong>: solo se nella pagina <a href="/dovesiamo.html">Dove siamo</a> scegli di mostrare la mappa.</li>
+                    </ul>
+                    <p>I link ai nostri profili Instagram, Facebook e TikTok sono semplici collegamenti: finché non li apri, questi social non ricevono dati dal Sito. I dati non vengono diffusi né venduti.</p>
+
+                    <h2 id="extra-ue">5. Trasferimenti fuori dall'Unione Europea</h2>
+                    <p>Alcuni fornitori, come Google, Stripe e Cloudflare, possono trattare i dati anche negli Stati Uniti; in particolare, le funzioni che ricevono i moduli del Sito funzionano su server Google negli Stati Uniti. Questi trasferimenti avvengono sulla base della decisione di adeguatezza della Commissione europea sul Data Privacy Framework UE-USA o delle clausole contrattuali standard approvate dalla Commissione.</p>
+
+                    <h2 id="conservazione">6. Per quanto tempo conserviamo i dati</h2>
+                    <ul>
+                        <li>Messaggi dal modulo contatti o via email: 2 anni, se non ne nasce un rapporto di collaborazione.</li>
+                        <li>Ordini: per il tempo necessario a gestirli; fatture e documenti contabili per 10 anni, come richiesto dalla legge (art. 2220 del Codice civile).</li>
+                        <li>Newsletter: fino alla revoca del consenso e comunque per non più di 24 mesi dall'ultimo contatto.</li>
+                        <li>Statistiche di Google Analytics: secondo le impostazioni di conservazione del servizio, al massimo 14 mesi.</li>
+                        <li>Per tutti i dati: fino all'eventuale richiesta di cancellazione, salvo gli obblighi di legge.</li>
+                    </ul>
+
+                    <h2 id="sicurezza">7. Modalità del trattamento e sicurezza</h2>
+                    <p>I dati sono trattati con strumenti informatici e, quando serve, cartacei, con logiche strettamente legate alle finalità indicate e con le misure di sicurezza previste dall'articolo 32 del GDPR. Il Sito usa una connessione cifrata (HTTPS).</p>
+
+                    <h2 id="diritti">8. I tuoi diritti</h2>
+                    <p>In base agli articoli da 15 a 22 del GDPR puoi chiederci in qualsiasi momento:</p>
+                    <ul>
+                        <li>se trattiamo dati che ti riguardano e di accedervi;</li>
+                        <li>di correggere i dati inesatti o di completarli;</li>
+                        <li>di cancellarli;</li>
+                        <li>di limitarne il trattamento;</li>
+                        <li>di riceverli in un formato strutturato e leggibile da dispositivo automatico (portabilità);</li>
+                        <li>di opporti al trattamento basato sul nostro legittimo interesse.</li>
+                    </ul>
+                    <p>Puoi anche revocare in qualsiasi momento il consenso dato, senza che questo renda illecito il trattamento fatto prima della revoca. Per esercitare i tuoi diritti scrivi a <a href="mailto:info@oliodivaleria.it">info@oliodivaleria.it</a>.</p>
+                    <p>Se ritieni che il trattamento violi la normativa, puoi proporre reclamo al Garante per la protezione dei dati personali, secondo le modalità indicate su <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">www.garanteprivacy.it</a>.</p>
+
+                    <h2 id="cookie">9. Cookie e strumenti simili</h2>
+                    <p>I cookie sono piccoli file di testo che un sito salva nel browser per riconoscerlo durante la visita o in quelle successive. Strumenti simili, come l'archiviazione locale del browser, funzionano allo stesso modo: in questa pagina li chiamiamo tutti «cookie».</p>
+                    <p>Alla prima visita un banner ti chiede se accettare i cookie di statistica: puoi accettarli tutti, rifiutarli o scegliere. Senza una tua scelta usiamo solo i cookie tecnici, e continuare a navigare non vale come consenso. Puoi cambiare idea quando vuoi:</p>
+                    <p><button class="ui-btn ui-btn--dark" type="button" data-cookie-settings><i class="fas fa-sliders" aria-hidden="true"></i> Gestisci le preferenze sui cookie</button></p>
+
+                    <h3>Cookie tecnici (sempre attivi)</h3>
+                    <p>Servono a far funzionare il Sito e non richiedono il consenso.</p>
+                    <table>
+                        <thead>
+                            <tr><th scope="col">Nome</th><th scope="col">A cosa serve</th><th scope="col">Durata</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>cookieConsent</code></td><td>Ricorda le tue scelte sui cookie (archiviazione locale).</td><td>12 mesi, poi te lo chiediamo di nuovo</td></tr>
+                            <tr><td><code>_enc_oliodiValeriaCart</code>, <code>_app_enc_key</code></td><td>Conservano i prodotti nel carrello (archiviazione locale).</td><td>Finché svuoti il carrello o cancelli i dati del browser</td></tr>
+                            <tr><td><code>site_lang</code></td><td>Ricorda la lingua che hai scelto (archiviazione locale).</td><td>Finché cancelli i dati del browser</td></tr>
+                            <tr><td><code>csrf_token</code>, <code>csrf_token_timestamp</code></td><td>Proteggono il modulo d'ordine nel checkout (archiviazione di sessione).</td><td>Fino alla chiusura della scheda</td></tr>
+                            <tr><td><code>__stripe_mid</code>, <code>__stripe_sid</code></td><td>Cookie di Stripe nel checkout, per prevenire le frodi nei pagamenti.</td><td>1 anno e 30 minuti</td></tr>
+                            <tr><td>Database Firebase</td><td>Nel checkout e, se serve, nel modulo contatti: dati tecnici che permettono ai servizi Firebase di funzionare (archiviazione IndexedDB).</td><td>Gestita da Firebase</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Cookie di statistica (solo con il tuo consenso)</h3>
+                    <table>
+                        <thead>
+                            <tr><th scope="col">Nome</th><th scope="col">A cosa serve</th><th scope="col">Durata</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>_ga</code>, <code>_ga_&lt;ID&gt;</code></td><td>Google Analytics, nella pagina di checkout: distinguono le visite per statistiche aggregate.</td><td>2 anni</td></tr>
+                        </tbody>
+                    </table>
+                    <p>Il Sito non usa cookie di marketing o di profilazione.</p>
+
+                    <h3>Contenuti di terze parti</h3>
+                    <p>La mappa della pagina <a href="/dovesiamo.html">Dove siamo</a> viene caricata da Google solo se scegli di mostrarla: da quel momento Google può impostare i propri cookie, secondo la sua privacy policy.</p>
+
+                    <h3>Gestire i cookie dal browser</h3>
+                    <p>Puoi anche bloccare o cancellare i cookie dalle impostazioni del browser. Se blocchi i cookie tecnici, alcune funzioni, come il carrello, potrebbero non funzionare.</p>
+                    <ul>
+                        <li><a href="https://support.google.com/chrome/answer/95647?hl=it" target="_blank" rel="noopener noreferrer">Google Chrome</a></li>
+                        <li><a href="https://support.mozilla.org/it/kb/Gestione%20dei%20cookie" target="_blank" rel="noopener noreferrer">Mozilla Firefox</a></li>
+                        <li><a href="https://support.apple.com/it-it/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer">Safari</a></li>
+                        <li><a href="https://support.microsoft.com/it-it/edge/manage-cookies-in-microsoft-edge-view-allow-block-delete-and-use" target="_blank" rel="noopener noreferrer">Microsoft Edge</a></li>
+                    </ul>
+
+                    <h2 id="aggiornamenti">10. Aggiornamenti</h2>
+                    <p>Questa informativa può essere aggiornata, per esempio quando cambiano i servizi del Sito o la normativa. Ti invitiamo a consultare periodicamente questa pagina.</p>
+                </div>
+            </div>
+        </section>

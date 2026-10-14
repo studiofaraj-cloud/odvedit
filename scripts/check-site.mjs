@@ -202,7 +202,7 @@ for (const name of readdirSync(join(PUBLIC, 'js')).filter(n => n.endsWith('.js')
     for (const [, key] of source.matchAll(/data-i18n(?:-placeholder|-aria-label)?="([^"$]+)"/g)) need(key, `js/${name}`);
 }
 for (const f of files.filter(f => f.page.client)) {
-    for (const [, key] of html.get(f.file).matchAll(/data-i18n(?:-placeholder|-aria-label)?="([^"]+)"/g)) need(key, where(f));
+    for (const [, key] of html.get(f.file).matchAll(/data-i18n(?:-placeholder|-aria-label|-title)?="([^"]+)"/g)) need(key, where(f));
 }
 for (const [key, from] of keys) {
     for (const lang of LANGS) if (typeof runtime[lang]?.[key] !== 'string') error(`js/translations.js [${lang}]`, `no "${key}" (used in ${from})`);

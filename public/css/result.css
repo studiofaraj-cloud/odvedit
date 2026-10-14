@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Short message pages (src/pages/not-found, src/pages/payment-result): 404,
+   payment completed, payment cancelled. One centred block under the header.
+   ========================================================================== */
+
+.ui-result {
+    display: flex;
+    align-items: center;
+    min-height: 62vh;
+}
+
+.ui-result h1 {
+    margin-top: 16px;
+    font-size: clamp(2rem, 4vw + 1rem, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    text-wrap: balance;
+    color: var(--black);
+}
+
+.ui-result .ui-lead {
+    margin-top: 16px;
+}
+
+.ui-result p + p {
+    margin-top: 12px;
+}
+
+.ui-result .ui-actions {
+    margin-top: 32px;
+}
+
+/* The big 404 */
+.ui-result__code {
+    font-size: clamp(5rem, 18vw, 9rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--gold);
+}
+
+.ui-result__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 1.875rem;
+}
+
+.ui-result__icon--soft {
+    background: var(--leaf);
+    color: var(--gold-ink);
+}
+
+.ui-result__reasons {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 20px 28px;
+    border-radius: var(--r-md);
+    background: var(--leaf);
+    text-align: left;
+}
+
+.ui-result__reasons h2 {
+    margin-bottom: 8px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.ui-result__reasons ul {
+    padding-left: 1.2em;
+}
+
+.ui-result__reasons li + li {
+    margin-top: 4px;
+}
+
+.ui-result__reasons li::marker {
+    color: var(--gold-ink);
+}

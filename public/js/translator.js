@@ -70,6 +70,8 @@
         const dict = getDict(lang);
         if (!dict) return;
         document.querySelectorAll('[data-i18n], [data-i18n-placeholder], [data-i18n-aria-label]').forEach((el) => translateElement(el, dict));
+        const titleKey = document.documentElement.dataset.i18nTitle;
+        if (titleKey && dict[titleKey]) document.title = dict[titleKey];
         document.documentElement.lang = lang;
         rewriteLinks(lang);
         updateLanguageUI(lang);
