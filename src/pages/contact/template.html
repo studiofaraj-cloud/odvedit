@@ -1,0 +1,120 @@
+<!-- "Contatti" page body: the form (js/contact-form.js), details, visits, newsletter. Text in text.mjs. -->
+{{=hero}}
+
+        <section class="ui-section" aria-labelledby="form-title">
+            <div class="ui-wrap contact-grid">
+                <div data-animate="rise">
+                    <h2 class="ui-title" id="form-title">{{contact.form.title}}</h2>
+                    <p class="ui-lead">{{contact.form.lead}}</p>
+
+                    <form class="ui-form" id="contactForm" novalidate>
+                        <p class="ui-small">{{contact.form.required}}</p>
+                        <div class="ui-field">
+                            <label for="cf-name">{{contact.form.name}} <span aria-hidden="true">*</span></label>
+                            <input id="cf-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="cf-name-error" />
+                            <p class="ui-field__error" id="cf-name-error" hidden></p>
+                        </div>
+                        <div class="ui-form__row">
+                            <div class="ui-field">
+                                <label for="cf-email">{{contact.form.email}} <span aria-hidden="true">*</span></label>
+                                <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="150" aria-describedby="cf-email-error" />
+                                <p class="ui-field__error" id="cf-email-error" hidden></p>
+                            </div>
+                            <div class="ui-field">
+                                <label for="cf-phone">{{contact.form.phone}} <span aria-hidden="true">*</span></label>
+                                <input id="cf-phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" aria-describedby="cf-phone-error" />
+                                <p class="ui-field__error" id="cf-phone-error" hidden></p>
+                            </div>
+                        </div>
+                        <div class="ui-field">
+                            <label for="cf-inquiry">{{contact.form.inquiry}}</label>
+                            <select id="cf-inquiry" name="inquiry">
+                                <option value="generale">{{contact.form.inquiries.general}}</option>
+                                <option value="ordini">{{contact.form.inquiries.orders}}</option>
+                                <option value="wholesale">{{contact.form.inquiries.wholesale}}</option>
+                                <option value="visite">{{contact.form.inquiries.visits}}</option>
+                                <option value="altro">{{contact.form.inquiries.other}}</option>
+                            </select>
+                        </div>
+                        <div class="ui-field">
+                            <label for="cf-message">{{contact.form.message}} <span aria-hidden="true">*</span></label>
+                            <textarea id="cf-message" name="message" rows="6" required minlength="10" maxlength="2000" aria-describedby="cf-message-error"></textarea>
+                            <p class="ui-field__error" id="cf-message-error" hidden></p>
+                        </div>
+                        <p class="ui-small">{{contact.form.privacy}}</p>
+                        <button class="ui-btn ui-btn--gold ui-btn--lg" type="submit"><i class="fas fa-paper-plane" aria-hidden="true"></i> <span>{{contact.form.send}}</span></button>
+                        <p class="ui-form__status" role="status" hidden></p>
+                    </form>
+                </div>
+
+                <aside class="contact-details" aria-label="{{attr:footer.contact}}" data-animate="stagger">
+                    <div class="ui-card">
+                        <i class="fas fa-envelope ui-card__icon" aria-hidden="true"></i>
+                        <h3>{{contact.details.email}}</h3>
+                        <p><a href="mailto:info@oliodivaleria.it">info@oliodivaleria.it</a></p>
+                        <p class="ui-small">{{contact.details.emailNote}}</p>
+                    </div>
+                    <div class="ui-card">
+                        <i class="fas fa-phone ui-card__icon" aria-hidden="true"></i>
+                        <h3>{{contact.details.phone}}</h3>
+                        <p><a href="tel:+393273098513">+39&nbsp;327&nbsp;309&nbsp;8513</a><br /><a href="tel:+393395305990">+39&nbsp;339&nbsp;530&nbsp;5990</a></p>
+                        <p><a class="ui-link" href="https://wa.me/393273098513" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> {{contact.details.whatsapp}}</a></p>
+                    </div>
+                    <div class="ui-card">
+                        <i class="fas fa-clock ui-card__icon" aria-hidden="true"></i>
+                        <h3>{{contact.details.hours}}</h3>
+                        <dl class="contact-hours">
+                            <div><dt>{{contact.details.weekdays}}</dt><dd>9:00–18:00</dd></div>
+                            <div><dt>{{contact.details.saturday}}</dt><dd>9:00–13:00</dd></div>
+                            <div><dt>{{contact.details.sunday}}</dt><dd>{{contact.details.closed}}</dd></div>
+                        </dl>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--leaf" aria-labelledby="visit-title">
+            <div class="ui-wrap ui-split">
+                <figure class="ui-split__media" data-animate="photo">{{=visitPhoto}}</figure>
+                <div class="ui-split__text" data-animate="rise">
+                    <h2 class="ui-title" id="visit-title">{{contact.visit.title}}</h2>
+                    <p>{{contact.visit.text}}</p>
+                    <p>{{contact.visit.tours}}</p>
+                    <div class="ui-places">
+                        <address>
+                            <strong>{{farm.places.plant}}</strong>
+                            Via Alcide De Gasperi, 4<br />92020 San Biagio Platani (AG)
+                        </address>
+                        <address>
+                            <strong>{{farm.places.office}}</strong>
+                            Contrada Serre, 19<br />92020 San Biagio Platani (AG)
+                        </address>
+                    </div>
+                    <div class="ui-actions">
+                        <a class="ui-btn ui-btn--dark" href="/dovesiamo.html"><i class="fas fa-route" aria-hidden="true"></i> {{contact.visit.directions}}</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--dark" aria-labelledby="newsletter-title">
+            <div class="ui-wrap ui-narrow ui-cta" data-animate="rise">
+                <h2 class="ui-title" id="newsletter-title">{{contact.newsletter.title}}</h2>
+                <p class="ui-lead">{{contact.newsletter.text}}</p>
+                <form class="newsletter-form" id="newsletterForm" novalidate>
+                    <label class="ui-sr" for="nl-email">{{contact.newsletter.label}}</label>
+                    <input id="nl-email" name="email" type="email" autocomplete="email" required maxlength="150" placeholder="{{attr:contact.newsletter.label}}" aria-describedby="nl-email-error" />
+                    <button class="ui-btn ui-btn--gold" type="submit"><span>{{contact.newsletter.subscribe}}</span></button>
+                    <p class="ui-field__error" id="nl-email-error" hidden></p>
+                    <p class="ui-form__status" role="status" hidden></p>
+                </form>
+                <p class="newsletter-follow">{{contact.newsletter.follow}}</p>
+                <ul class="newsletter-social">
+                    <li><a href="https://www.instagram.com/oliodivaleria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+                    <li><a href="https://www.facebook.com/OliodiValeria/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
+                    <li><a href="https://www.tiktok.com/@oliodivaleria" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a></li>
+                </ul>
+            </div>
+        </section>
+
+        <script type="application/json" id="contact-messages">{{=messages}}</script>

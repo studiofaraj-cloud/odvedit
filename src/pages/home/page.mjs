@@ -1,7 +1,7 @@
 // The home page: /, /en/, /de/, /fr/
 import { stripTags } from '../../../scripts/lib/template.mjs';
 import { productCard } from '../../../scripts/lib/product-card.mjs';
-import { absolute, ORGANIZATION_ID, WEBSITE_ID, webPage } from '../../../scripts/lib/seo.mjs';
+import { absolute, BUSINESS, ORGANIZATION_ID, WEBSITE_ID, webPage } from '../../../scripts/lib/seo.mjs';
 
 // The four bestsellers on the shelf
 const BESTSELLERS = ['marasca', 'grandolio', 'king-quadra', 'latta'];
@@ -44,19 +44,9 @@ export default {
                 image: absolute('/assets/odv-bott.jpg'),
                 description: meta.description,
                 foundingDate: '1987',
-                telephone: '+39 327 309 8513',
-                email: 'info@oliodivaleria.it',
                 priceRange: '€€',
                 vatID: 'IT02957530849',
-                address: {
-                    '@type': 'PostalAddress',
-                    streetAddress: 'Via Alcide De Gasperi, 4',
-                    addressLocality: 'San Biagio Platani',
-                    addressRegion: 'AG',
-                    postalCode: '92020',
-                    addressCountry: 'IT'
-                },
-                geo: { '@type': 'GeoCoordinates', latitude: 37.5081, longitude: 13.5236 },
+                ...BUSINESS,
                 sameAs: ['https://www.instagram.com/oliodivaleria/', 'https://www.facebook.com/OliodiValeria/', 'https://www.tiktok.com/@oliodivaleria']
             },
             {

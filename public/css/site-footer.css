@@ -1,6 +1,6 @@
 /* ==========================================================================
    Site footer, shared by every page (markup: src/partials/site-footer.html,
-   written into the pages by `npm run build:header`).
+   written into the pages by `npm run build`).
 
    The header's black and gold, same container width so the two line up.
    Brand and social on the left, then products, company and contact; legal

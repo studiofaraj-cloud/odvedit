@@ -87,7 +87,7 @@ export default PRODUCTS.filter(product => !product.builder).map(product => {
                 price: money(first.price),
                 was: first.was ? money(first.was) : '',
                 wasHidden: first.was ? '' : ' hidden',
-                shipItaly: fill(t('productPage.shipping.italy'), { price: money(ITALY_RATE), free: money(ITALY_FREE_SHIPPING_FROM) }),
+                shipItaly: fill(t('productPage.shipping.italy'), { price: money(ITALY_RATE), free: money(ITALY_FREE_SHIPPING_FROM, { round: true }) }),
                 shipEurope: fill(t('productPage.shipping.europe'), { price: money(EUROPE_RATE) }),
                 shipWorld: fill(t('productPage.shipping.world'), { price: money(INTERNATIONAL_RATE) }),
                 faqItems,

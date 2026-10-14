@@ -1,0 +1,50 @@
+<!-- FAQ page body: three groups of questions and a closing call to contact us. Text in text.mjs, questions listed in page.mjs. -->
+{{=hero}}
+
+        <section class="ui-section" id="ordini" aria-labelledby="orders-title">
+            <div class="ui-wrap ui-faq">
+                <div data-animate="rise">
+                    <h2 class="ui-title" id="orders-title">{{faqPage.orders.title}}</h2>
+                    <p class="ui-small">{{faqPage.orders.note}}</p>
+                    <p><a class="ui-link" href="/shop.html">{{faqPage.orders.more}}</a></p>
+                </div>
+                <div class="ui-faq__list" data-animate="stagger">
+{{=ordersItems}}
+                </div>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--leaf" id="olio" aria-labelledby="products-title">
+            <div class="ui-wrap ui-faq">
+                <div data-animate="rise">
+                    <h2 class="ui-title" id="products-title">{{faqPage.products.title}}</h2>
+                    <p><a class="ui-link" href="/qualita.html">{{faqPage.products.more}}</a></p>
+                </div>
+                <div class="ui-faq__list" data-animate="stagger">
+{{=productsItems}}
+                </div>
+            </div>
+        </section>
+
+        <section class="ui-section" id="visite" aria-labelledby="visits-title">
+            <div class="ui-wrap ui-faq">
+                <div data-animate="rise">
+                    <h2 class="ui-title" id="visits-title">{{faqPage.visits.title}}</h2>
+                    <p><a class="ui-link" href="/dovesiamo.html">{{faqPage.visits.more}}</a></p>
+                </div>
+                <div class="ui-faq__list" data-animate="stagger">
+{{=visitsItems}}
+                </div>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--dark" aria-labelledby="cta-title">
+            <div class="ui-wrap ui-narrow ui-cta" data-animate="rise">
+                <h2 class="ui-title" id="cta-title">{{faqPage.cta.title}}</h2>
+                <p class="ui-lead">{{faqPage.cta.text}}</p>
+                <div class="ui-actions ui-actions--center">
+                    <a class="ui-btn ui-btn--gold ui-btn--lg" href="/contatti.html"><i class="fas fa-envelope" aria-hidden="true"></i> {{faqPage.cta.contact}}</a>
+                    <a class="ui-btn ui-btn--line-light ui-btn--lg" href="https://wa.me/393273098513" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> {{contact.details.whatsapp}}</a>
+                </div>
+            </div>
+        </section>

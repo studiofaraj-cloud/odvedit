@@ -6,7 +6,6 @@
   "scripts": {
     "build": "node scripts/build-site.mjs",
     "build:images": "node scripts/build-images.mjs",
-    "build:header": "node scripts/build-header.mjs",
     "check": "node scripts/check-site.mjs",
     "check:translations": "node scripts/check-translations.mjs"
   },

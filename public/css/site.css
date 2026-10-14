@@ -366,7 +366,8 @@ button {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 8%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.25));
+    /* Dark enough behind the breadcrumb (small text, 4.5:1) even on the brightest photos */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 8%, rgba(0, 0, 0, 0.62) 55%, rgba(0, 0, 0, 0.48));
 }
 
 .ui-page-hero__content {
@@ -419,7 +420,7 @@ button {
     list-style: none;
     margin-bottom: 16px;
     font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.72);
+    color: #fff;
     animation: ui-rise 700ms var(--ease-out) both;
 }
 
@@ -440,10 +441,6 @@ button {
     text-underline-offset: 4px;
 }
 
-.ui-crumbs [aria-current] {
-    color: rgba(255, 255, 255, 0.72);
-}
-
 /* On a white page (product pages) */
 .ui-crumbs--light ol {
     margin-block: 20px 12px;
@@ -460,10 +457,6 @@ button {
 
 .ui-crumbs--light li + li::before {
     color: var(--gold-ink);
-}
-
-.ui-crumbs--light [aria-current] {
-    color: var(--muted);
 }
 
 /* ---------- Certifications ----------
@@ -1258,6 +1251,94 @@ a.ui-cert:hover .ui-cert__logo img {
 
 .ui-places a {
     color: var(--text);
+}
+
+/* ---------- Forms ---------- */
+
+.ui-form {
+    display: grid;
+    gap: 18px;
+}
+
+.ui-form__row {
+    display: grid;
+    gap: 18px;
+}
+
+.ui-field {
+    display: grid;
+    gap: 6px;
+}
+
+.ui-field label {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.ui-field :is(input, select, textarea),
+.newsletter-form input {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 18px;
+    border: 1.5px solid var(--rule);
+    border-radius: var(--r-sm);
+    background: var(--paper);
+    color: var(--text);
+    font: inherit;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ui-field textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.ui-field :is(input, select, textarea):hover {
+    border-color: #b9bdae;
+}
+
+.ui-field :is(input, select, textarea):focus-visible,
+.newsletter-form input:focus-visible {
+    border-color: var(--gold-ink);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.35);
+}
+
+.ui-field [aria-invalid] {
+    border-color: #b91c1c;
+}
+
+.ui-field__error {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #b91c1c;
+}
+
+.ui-form__status {
+    padding: 14px 18px;
+    border-radius: var(--r-sm);
+    font-weight: 600;
+}
+
+.ui-form__status[data-type="success"] {
+    background: #dcfce7;
+    color: #14532d;
+}
+
+.ui-form__status[data-type="error"] {
+    background: #fee2e2;
+    color: #7f1d1d;
+}
+
+.ui-form [type="submit"] {
+    justify-self: start;
+}
+
+@media (min-width: 640px) {
+    .ui-form__row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 /* ---------- Prose: long text (legal pages) ---------- */

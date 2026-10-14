@@ -30,7 +30,7 @@ export default {
                 title: t('shop.title'),
                 lead: t('shop.lead'),
                 chips: [
-                    { icon: 'truck', text: t('shop.chips.shipping').replace('{free}', money(ITALY_FREE_SHIPPING_FROM)) },
+                    { icon: 'truck', text: t('shop.chips.shipping').replace('{free}', money(ITALY_FREE_SHIPPING_FROM, { round: true })) },
                     { icon: 'lock', text: t('shop.chips.payment') },
                     { icon: 'leaf', text: t('shop.chips.organic') }
                 ]

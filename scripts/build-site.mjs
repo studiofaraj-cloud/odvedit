@@ -109,7 +109,10 @@ function scriptTag(entry) {
 function context(page, lang) {
     const dict = DICT[lang];
     const t = translator(lang, dict);
-    const money = (amount) => new Intl.NumberFormat(LOCALES[lang], { style: 'currency', currency: 'EUR' }).format(amount);
+    // Prices keep their cents; round sums such as the free-shipping threshold can drop them ("100 €")
+    const money = (amount, { round = false } = {}) => new Intl.NumberFormat(LOCALES[lang], {
+        style: 'currency', currency: 'EUR', ...(round && Number.isInteger(amount) ? { minimumFractionDigits: 0 } : {})
+    }).format(amount);
     return {
         lang, dict, t, money, asset,
         from: (amount) => t('price.from').replace('{price}', money(amount)),

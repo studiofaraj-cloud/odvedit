@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Contact and location pages (src/pages/contact, src/pages/location):
+   details beside the form, newsletter, address cards, distances, airports
+   and the map that loads on request (js/map-consent.js). Forms and cards
+   are in css/site.css.
+   ========================================================================== */
+
+/* ---------- Contact ---------- */
+
+.contact-grid {
+    display: grid;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+}
+
+.contact-grid .ui-lead {
+    margin-bottom: 24px;
+}
+
+.contact-details {
+    display: grid;
+    gap: 16px;
+}
+
+.contact-details .ui-card h3 {
+    margin-bottom: 6px;
+}
+
+.contact-details .ui-card p + p {
+    margin-top: 8px;
+}
+
+.contact-details a:not([class]) {
+    font-weight: 600;
+}
+
+.contact-hours > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 6px;
+    border-bottom: 1px solid var(--rule);
+}
+
+.contact-hours dt {
+    color: var(--muted);
+}
+
+.contact-hours dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--black);
+}
+
+/* Newsletter, on a dark panel */
+.newsletter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 520px;
+    margin: 28px auto 0;
+}
+
+.newsletter-form input {
+    flex: 1 1 240px;
+    border-color: transparent;
+    border-radius: var(--r-pill);
+}
+
+.newsletter-form .ui-field__error,
+.newsletter-form .ui-form__status {
+    flex-basis: 100%;
+}
+
+.newsletter-form .ui-field__error {
+    color: #fca5a5;
+}
+
+.newsletter-follow {
+    margin-top: 36px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.newsletter-social {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+    list-style: none;
+}
+
+.newsletter-social a {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    color: #fff;
+    transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.newsletter-social a:hover {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--black);
+}
+
+/* ---------- Location ---------- */
+
+.loc-cards {
+    display: grid;
+    gap: clamp(16px, 2vw, 24px);
+}
+
+.loc-address {
+    font-style: normal;
+    line-height: 1.6;
+    color: var(--text);
+}
+
+.loc-address + .ui-small {
+    margin-top: 10px;
+}
+
+.loc-distances > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 9px;
+    border-bottom: 1px solid var(--rule);
+}
+
+.loc-distances dt {
+    font-weight: 600;
+    color: var(--black);
+}
+
+.loc-distances dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+
+.loc-distances + .ui-small {
+    margin-top: 12px;
+}
+
+/* The map: a photo with a note and a button until the visitor loads it */
+.ui-map {
+    position: relative;
+    overflow: hidden;
+    min-height: 360px;
+    border-radius: var(--r-leaf-mirror);
+    background: var(--black);
+}
+
+.ui-map > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.55;
+}
+
+.ui-map__consent {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: clamp(80px, 12vw, 120px) 24px;
+    text-align: center;
+    color: #fff;
+}
+
+.ui-map__consent p {
+    font-size: 0.9375rem;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Google's own grey while the map loads */
+.ui-map.is-loaded {
+    background: #e5e3df;
+}
+
+.ui-map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    border: 0;
+}
+
+@media (min-width: 720px) {
+    .loc-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 960px) {
+    .contact-grid {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    }
+}

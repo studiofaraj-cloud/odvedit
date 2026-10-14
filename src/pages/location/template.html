@@ -1,0 +1,75 @@
+<!-- "Dove siamo" page body: address, distances, directions, airports, the map (loaded on request). -->
+{{=hero}}
+
+        <section class="ui-section" aria-labelledby="address-title">
+            <div class="ui-wrap loc-cards" data-animate="stagger">
+                <div class="ui-card">
+                    <i class="fas fa-location-dot ui-card__icon" aria-hidden="true"></i>
+                    <h2 class="ui-subtitle" id="address-title">{{location.address.title}}</h2>
+                    <address class="loc-address">
+                        <strong>l'Olio di Valeria</strong><br />
+                        Via Alcide De Gasperi, 4<br />
+                        92020 San Biagio Platani (AG)<br />
+                        {{location.address.country}}
+                    </address>
+                    <p class="ui-small">{{location.address.gps}}: {{=gps}}</p>
+                    <div class="ui-actions">
+                        <a class="ui-btn ui-btn--dark" href="{{=mapsLink}}" target="_blank" rel="noopener noreferrer"><i class="fas fa-map-location-dot" aria-hidden="true"></i> {{location.address.open}}</a>
+                    </div>
+                </div>
+                <div class="ui-card">
+                    <i class="fas fa-car ui-card__icon" aria-hidden="true"></i>
+                    <h2 class="ui-subtitle">{{location.distances.title}}</h2>
+                    <dl class="loc-distances">
+{{=distances}}
+                    </dl>
+                    <p class="ui-small">{{location.distances.note}}</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--leaf" aria-labelledby="directions-title">
+            <div class="ui-wrap">
+                <div class="ui-head" data-animate="rise">
+                    <h2 class="ui-title" id="directions-title">{{location.directions.title}}</h2>
+                    <p class="ui-lead">{{location.directions.lead}}</p>
+                </div>
+                <ul class="ui-cards" data-animate="stagger">
+                    <li class="ui-card"><i class="fas fa-route ui-card__icon" aria-hidden="true"></i><h3>{{location.directions.palermo.title}}</h3><p>{{location.directions.palermo.text}}</p></li>
+                    <li class="ui-card"><i class="fas fa-route ui-card__icon" aria-hidden="true"></i><h3>{{location.directions.catania.title}}</h3><p>{{location.directions.catania.text}}</p></li>
+                    <li class="ui-card"><i class="fas fa-route ui-card__icon" aria-hidden="true"></i><h3>{{location.directions.trapani.title}}</h3><p>{{location.directions.trapani.text}}</p></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="ui-section" aria-labelledby="airports-title">
+            <div class="ui-wrap">
+                <div class="ui-head" data-animate="rise">
+                    <h2 class="ui-title" id="airports-title">{{location.airports.title}}</h2>
+                    <p class="ui-lead">{{location.airports.lead}}</p>
+                </div>
+                <ul class="ui-cards loc-airports" data-animate="stagger">
+                    <li class="ui-card"><p class="ui-card__value">PMO</p><p>{{location.airports.pmo}}</p></li>
+                    <li class="ui-card"><p class="ui-card__value">CTA</p><p>{{location.airports.cta}}</p></li>
+                    <li class="ui-card"><p class="ui-card__value">TPS</p><p>{{location.airports.tps}}</p></li>
+                    <li class="ui-card"><p class="ui-card__value">CIY</p><p>{{location.airports.ciy}}</p></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="ui-section ui-section--leaf" aria-labelledby="map-title">
+            <div class="ui-wrap ui-split">
+                <div class="ui-split__text" data-animate="rise">
+                    <h2 class="ui-title" id="map-title">{{location.map.title}}</h2>
+                    <p>{{location.map.text}}</p>
+                    <p><a class="ui-link" href="{{=mapsLink}}" target="_blank" rel="noopener noreferrer">{{location.address.open}}</a></p>
+                </div>
+                <div class="ui-map" data-map-src="{{=mapsEmbed}}" data-map-title="{{attr:location.map.frameTitle}}" data-animate="photo">
+                    {{=mapPhoto}}
+                    <div class="ui-map__consent">
+                        <p>{{location.map.consent}}</p>
+                        <button class="ui-btn ui-btn--gold" type="button"><i class="fas fa-map" aria-hidden="true"></i> {{location.map.load}}</button>
+                    </div>
+                </div>
+            </div>
+        </section>

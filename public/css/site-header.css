@@ -1,6 +1,6 @@
 /* ==========================================================================
    Site header, shared by every page (markup: src/partials/site-header*.html,
-   written into the pages by `npm run build:header`).
+   written into the pages by `npm run build`).
 
    Black, so the logo sits on the background it was drawn for; the site's gold
    for hover, the current page and the cart. The bar stays pinned at the top
