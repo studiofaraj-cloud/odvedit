@@ -1,9 +1,9 @@
 /**
  * createCheckoutSession against the Firestore emulator, with Stripe stubbed.
  *
- * Run from the repository root:
- *   firebase emulators:exec --only firestore --project demo-odv "node functions/test/checkoutSession.emulator.test.js"
- * (or `npm run test:checkout` in functions/).
+ * Run with `npm run test:checkout` in functions/ (test/run-checkout-tests.js
+ * starts the Firestore emulator from test/firebase.emulator.json, runs this
+ * file and stops the emulator again).
  */
 
 const assert = require('node:assert/strict');
