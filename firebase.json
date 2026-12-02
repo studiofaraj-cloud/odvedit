@@ -3,7 +3,7 @@
     {
       "source": "functions",
       "codebase": "default",
-      "runtime": "nodejs20",
+      "runtime": "nodejs22",
       "ignore": [
         "node_modules",
         ".git",
@@ -16,7 +16,8 @@
         "test_webhook_payload.json",
         "env.example",
         "firestore-rules-example.txt",
-        "migrations"
+        "migrations",
+        "test"
       ]
     }
   ],
