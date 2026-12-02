@@ -16,7 +16,8 @@
         "test_webhook_payload.json",
         "env.example",
         "firestore-rules-example.txt",
-        "migrations"
+        "migrations",
+        "test"
       ]
     }
   ],

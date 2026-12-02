@@ -2,25 +2,88 @@
  * createCheckoutSession — HTTPS endpoint that creates a Stripe Checkout session
  * for the frontend's checkout flow.
  *
- * REPLACES the legacy createCheckoutSession deployed from Firebase Studio that
- * we don't have source for. The original was serializing the entire cart into
- * Stripe metadata, which broke for big carts (Stripe limits each metadata
- * value to 500 chars — gift-box orders with multiple bottles hit ~700-1000).
+ * The amount charged comes from the order saved in Firestore by
+ * submitCheckoutOrder (orders/{orderDocumentId}), not from the cart in the
+ * request: the checkout page shrinks that cart for big orders (short keys,
+ * dropped lines), which used to turn lines into "Prodotto" at €0. The request
+ * body is only used when the order document is missing (see checkoutCart.js).
  *
- * This version puts ONLY {orderId, orderDocumentId, paymentMethod} in metadata
- * (each ≤ ~60 chars). The webhook (stripeWebhook.js) already uses orderDocumentId
- * to look up the full order from Firestore when it needs to send confirmation
- * receipts, so nothing downstream is lost.
+ * Metadata holds ONLY {orderId, orderDocumentId, paymentMethod}: Stripe limits
+ * each metadata value to 500 chars, and stripeWebhook.js reads the full order
+ * from Firestore through orderDocumentId.
  */
 
 const { onRequest } = require('firebase-functions/v2/https');
 const { defineSecret } = require('firebase-functions/params');
+const admin = require('firebase-admin');
 const stripe = require('stripe');
+const { CartError, loadCheckoutCart, buildLineItems, lineItemsTotalCents } = require('./checkoutCart');
 
 const stripeSecretKey = defineSecret('STRIPE_SECRET_KEY');
 
 const SUCCESS_URL = 'https://oliodivaleria.it/checkout-success.html?session_id={CHECKOUT_SESSION_ID}';
 const CANCEL_URL  = 'https://oliodivaleria.it/checkout-cancel.html';
+
+/**
+ * Creates the Stripe Checkout session for a request body.
+ * Returns {status, payload} for the HTTP response.
+ */
+const createCheckoutSessionForRequest = async ({ body, db, stripeClient }) => {
+    let cart;
+    try {
+        cart = await loadCheckoutCart(db, body || {});
+    } catch (err) {
+        if (err instanceof CartError) {
+            console.warn(`[Checkout Session] Refused (${err.status}): ${err.message}`, err.details || {});
+            return { status: err.status, payload: { success: false, error: err.message } };
+        }
+        throw err;
+    }
+
+    const lineItems = buildLineItems(cart);
+    const chargedCents = lineItemsTotalCents(lineItems);
+    if (cart.total !== null && Math.round(cart.total * 100) !== chargedCents) {
+        console.warn(`[Checkout Session] Order ${cart.orderId}: line items add up to ${chargedCents} cents, order total is ${Math.round(cart.total * 100)} cents`);
+    }
+
+    // Metadata: ONLY small reference fields. The webhook resolves the full
+    // order from Firestore using orderDocumentId.
+    const metadata = {
+        orderId: String(cart.orderId).slice(0, 500),
+        orderDocumentId: String(cart.orderDocumentId).slice(0, 500),
+        paymentMethod: 'card'
+    };
+
+    const sessionParams = {
+        mode: 'payment',
+        payment_method_types: ['card'],
+        line_items: lineItems,
+        success_url: SUCCESS_URL,
+        cancel_url: CANCEL_URL,
+        metadata,
+        payment_intent_data: { metadata },
+        locale: 'it'
+    };
+
+    // Prefill email when the customer provided one — Stripe Checkout shows it.
+    if (cart.email && typeof cart.email === 'string') {
+        sessionParams.customer_email = cart.email.trim();
+    }
+
+    const session = await stripeClient.checkout.sessions.create(sessionParams);
+
+    console.log(`[Checkout Session] Created session: ${session.id} for order: ${cart.orderId} (${cart.items.length} lines, ${chargedCents} cents, from ${cart.source})`);
+
+    return {
+        status: 200,
+        payload: {
+            success: true,
+            sessionId: session.id,
+            url: session.url,
+            orderId: cart.orderId
+        }
+    };
+};
 
 exports.createCheckoutSession = onRequest(
     {
@@ -45,85 +108,12 @@ exports.createCheckoutSession = onRequest(
         }
 
         try {
-            const body = req.body || {};
-            const items = Array.isArray(body.items) ? body.items : [];
-            const customerInfo = body.customerInfo || {};
-            const shippingCost = Number(body.shippingCost || body.shipping) || 0;
-            const orderId = body.orderId || '';
-            const orderDocumentId = body.orderDocumentId || '';
-
-            if (items.length === 0) {
-                console.warn('[Checkout Session] Empty cart for order:', orderId);
-                res.status(400).json({ success: false, error: 'Cart is empty' });
-                return;
-            }
-
-            const stripeClient = stripe(stripeSecretKey.value());
-
-            // Build Stripe line items from the cart. Each gets the product name +
-            // size as the display name shown on the Stripe-hosted payment page.
-            const lineItems = items.map((it) => {
-                const baseName = (it.name || 'Prodotto').toString().slice(0, 180);
-                const sizeStr = (it.size || '').toString().slice(0, 100);
-                const productName = sizeStr ? `${baseName} - ${sizeStr}` : baseName;
-                const unitAmount = Math.max(0, Math.round((Number(it.price) || 0) * 100));
-                const quantity = Math.max(1, Math.round(Number(it.quantity) || 1));
-                return {
-                    price_data: {
-                        currency: 'eur',
-                        product_data: { name: productName.slice(0, 200) },
-                        unit_amount: unitAmount
-                    },
-                    quantity
-                };
+            const { status, payload } = await createCheckoutSessionForRequest({
+                body: req.body || {},
+                db: admin.firestore(),
+                stripeClient: stripe(stripeSecretKey.value())
             });
-
-            // Shipping as a separate line item (free shipping = no line item added).
-            if (shippingCost > 0) {
-                lineItems.push({
-                    price_data: {
-                        currency: 'eur',
-                        product_data: { name: 'Spedizione' },
-                        unit_amount: Math.round(shippingCost * 100)
-                    },
-                    quantity: 1
-                });
-            }
-
-            // Metadata: ONLY small reference fields. The webhook resolves the full
-            // order from Firestore using orderDocumentId.
-            const metadata = {
-                orderId: String(orderId).slice(0, 500),
-                orderDocumentId: String(orderDocumentId).slice(0, 500),
-                paymentMethod: 'card'
-            };
-
-            const sessionParams = {
-                mode: 'payment',
-                payment_method_types: ['card'],
-                line_items: lineItems,
-                success_url: SUCCESS_URL,
-                cancel_url: CANCEL_URL,
-                metadata,
-                payment_intent_data: { metadata },
-                locale: 'it'
-            };
-
-            // Prefill email when the customer provided one — Stripe Checkout shows it.
-            if (customerInfo.email && typeof customerInfo.email === 'string') {
-                sessionParams.customer_email = customerInfo.email.trim();
-            }
-
-            const session = await stripeClient.checkout.sessions.create(sessionParams);
-
-            console.log(`[Checkout Session] Created session: ${session.id} for order: ${orderId}`);
-
-            res.status(200).json({
-                success: true,
-                sessionId: session.id,
-                url: session.url,
-                orderId
-            });
+            res.status(status).json(payload);
         } catch (err) {
             console.error('[Checkout Session] Error:', err);
             res.status(500).json({
