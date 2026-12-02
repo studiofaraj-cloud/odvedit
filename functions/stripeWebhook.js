@@ -51,239 +51,109 @@ const formatAddress = (customerInfo) => {
     return parts.filter(p => p).join(', ') || 'N/A';
 };
 
-const sendStripeOrderEmails = async (orderId, documentId, orderData, items, subtotal, shippingCost, total, customerInfo, brevoApiKey, fromEmail, adminEmail) => {
-    console.log(`[Webhook] sendStripeOrderEmails called for order: ${orderId}, documentId: ${documentId}`);
-    try {
-        // Use provided credentials (passed from the main webhook handler)
-        if (!brevoApiKey) {
-            console.warn('[Webhook] BREVO_API_KEY not provided, skipping email sending');
+// Cart items as stored on the order (or the short {n, s, q, p} form some
+// checkouts sent) in the shape the email templates expect.
+const normalizeItems = (items) => (Array.isArray(items) ? items : []).map(item => {
+    const normalized = {
+        name: item.name || item.n || 'Prodotto',
+        quantity: Number(item.quantity || item.q) || 1,
+        price: Number(item.price || item.unitPrice || item.pricePerUnit || item.p) || 0
+    };
+    if (normalized.price === 0 && item.total) {
+        normalized.price = item.total / normalized.quantity;
+    }
+    const size = item.size || item.s;
+    if (size) normalized.size = size;
+    if (item.volume) normalized.volume = item.volume;
+    if (item.id) normalized.id = item.id;
+    if (item.image) normalized.image = item.image;
+    return normalized;
+});
+
+/**
+ * Emails for a paid Stripe order. Each one goes out at most once, tracked by a
+ * flag on the order document:
+ *   - emailSent: the order confirmation. Normally the sendOrderConfirmationEmail
+ *     trigger already sent it when the checkout created the order, so it is only
+ *     sent here for an order that never got one;
+ *   - paymentReceiptSent: the customer's payment receipt (the payment confirmation);
+ *   - adminNotificationSent: the "payment received" notice to the shop.
+ */
+const sendStripeOrderEmails = async ({ orderId, documentId, order, sendConfirmation = true, brevoApiKey, fromEmail, adminEmail }) => {
+    if (!brevoApiKey) {
+        console.warn('[Webhook] BREVO_API_KEY not provided, skipping email sending');
+        return;
+    }
+    fromEmail = fromEmail || 'info@oliodivaleria.it';
+    adminEmail = adminEmail || 'oliodivaleria@gmail.com';
+    initializeBrevo(brevoApiKey);
+
+    const customerInfo = order.customerInfo || {};
+    const customerEmail = customerInfo.email;
+    const customerName = customerInfo.name || 'Cliente';
+    const items = normalizeItems(order.items);
+    const subtotal = Number(order.subtotal) || 0;
+    const shipping = Number(order.shippingCost != null ? order.shippingCost : order.shipping) || 0;
+    const total = Number(order.total) || subtotal + shipping;
+    const details = { items, subtotal, shipping, total, paymentMethod: 'card', paymentStatus: 'paid' };
+
+    const sent = [];
+    const trySend = async (flag, label, to, subject, buildHtml) => {
+        if (order[flag]) {
+            console.log(`[Webhook] ${label} already sent for order ${orderId}, skipping`);
             return;
         }
-        
-        if (!fromEmail) {
-            fromEmail = 'info@oliodivaleria.it';
+        if (!to) {
+            console.warn(`[Webhook] No recipient for ${label} (order ${orderId}), skipping`);
+            return;
         }
-        
-        if (!adminEmail) {
-            adminEmail = 'oliodivaleria@gmail.com';
-        }
-        
-        initializeBrevo(brevoApiKey);
-        
-        const customerEmail = customerInfo.email;
-        const customerName = customerInfo.name || 'Cliente';
-        
-        // Ensure items is an array and normalize item prices
-        const safeItems = Array.isArray(items) ? items.map(item => {
-            // Normalize item to ensure it has required fields for email templates
-            const normalized = {
-                name: item.name || 'Prodotto',
-                quantity: item.quantity || 1,
-                price: item.price || item.unitPrice || item.pricePerUnit || 0
-            };
-            
-            // If price is still 0, try to calculate from total
-            if (normalized.price === 0 && item.total && normalized.quantity > 0) {
-                normalized.price = item.total / normalized.quantity;
-            }
-            
-            // Preserve other fields
-            if (item.size) normalized.size = item.size;
-            if (item.volume) normalized.volume = item.volume;
-            if (item.id) normalized.id = item.id;
-            
-            return normalized;
-        }) : [];
-        
-        console.log(`[Webhook] Sending emails for paid order: ${orderId}`);
-        console.log(`[Webhook] Email details - Customer: ${customerEmail}, Items: ${safeItems.length}`);
-        
-        let orderConfirmationSent = false;
-        let paymentReceiptSent = false;
-        let adminNotificationSent = false;
-        
-        // 1. Send Order Confirmation to Customer
         try {
-            const confirmationHtml = generateOrderConfirmationEmail({
-                orderId: orderId,
-                customerName,
-                order: orderData,
-                orderDetails: {
-                    items: safeItems,
-                    subtotal: subtotal,
-                    shipping: shippingCost,
-                    total: total,
-                    paymentMethod: 'card',
-                    paymentStatus: 'paid',
-                    shippingAddress: formatAddress(customerInfo)
-                }
-            });
-            
-            await sendBrevoEmail(
-                customerEmail,
-                fromEmail,
-                `Conferma Ordine #${orderId} - l'Olio di Valeria`,
-                confirmationHtml
-            );
-            
-            orderConfirmationSent = true;
-            console.log(`[Webhook] ✅ Order confirmation email sent to: ${customerEmail}`);
+            await sendBrevoEmail(to, fromEmail, subject, buildHtml());
+            sent.push(flag);
+            console.log(`[Webhook] ✅ ${label} sent to: ${to}`);
         } catch (error) {
-            console.error(`[Webhook] ❌ Failed to send order confirmation email:`, error);
-            console.error(`[Webhook] Order confirmation error details:`, error.message);
-        }
-        
-        // 2. Send Payment Receipt to Customer
-        try {
-            // Create a proper Firestore Timestamp for payment date
-            const paymentTimestamp = admin.firestore.Timestamp.now();
-            const paymentDate = new Date().toLocaleDateString('it-IT');
-            
-            console.log(`[Webhook] Generating payment receipt email for order: ${orderId}`);
-            console.log(`[Webhook] Items count: ${safeItems.length}, Items sample:`, safeItems.length > 0 ? JSON.stringify(safeItems[0]) : 'none');
-            console.log(`[Webhook] Financials - Subtotal: ${subtotal}, Shipping: ${shippingCost}, Total: ${total}`);
-            
-            let receiptHtml;
-            try {
-                receiptHtml = generatePaymentReceiptEmail({
-                    orderId: orderId,
-                    customerName,
-                    order: orderData,
-                    orderDetails: {
-                        items: safeItems,
-                        subtotal: subtotal,
-                        shipping: shippingCost,
-                        total: total,
-                        paymentMethod: 'card',
-                        paymentTimestamp: paymentTimestamp
-                    }
-                });
-                console.log(`[Webhook] Payment receipt HTML generated successfully (${receiptHtml ? receiptHtml.length : 0} chars)`);
-            } catch (templateError) {
-                console.error(`[Webhook] ❌ Failed to generate payment receipt email template:`, templateError);
-                console.error(`[Webhook] Template error details:`, templateError.message);
-                console.error(`[Webhook] Template error stack:`, templateError.stack);
-                
-                // Fallback: Create a simple receipt email if template fails
-                console.log(`[Webhook] Creating fallback payment receipt email...`);
-                receiptHtml = `
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Ricevuta Pagamento</title>
-</head>
-<body style="font-family: Arial, sans-serif; padding: 20px;">
-    <h2>Ricevuta Pagamento</h2>
-    <p>Ciao ${customerName},</p>
-    <p>Abbiamo ricevuto il tuo pagamento con successo!</p>
-    <p><strong>Numero Ordine:</strong> ${orderId}</p>
-    <p><strong>Data Pagamento:</strong> ${paymentDate}</p>
-    <p><strong>Importo Pagato:</strong> €${total.toFixed(2)}</p>
-    <p><strong>Metodo di Pagamento:</strong> Carta di Credito</p>
-    <p>Grazie per il tuo acquisto!</p>
-    <p>L'Olio di Valeria</p>
-</body>
-</html>
-                `;
-                console.log(`[Webhook] Fallback payment receipt HTML created`);
-            }
-            
-            if (!receiptHtml || receiptHtml.trim().length === 0) {
-                throw new Error('Payment receipt HTML is empty');
-            }
-            
-            console.log(`[Webhook] Attempting to send payment receipt email to: ${customerEmail}`);
-            await sendBrevoEmail(
-                customerEmail,
-                fromEmail,
-                `Ricevuta Pagamento #${orderId} - l'Olio di Valeria`,
-                receiptHtml
-            );
-            
-            paymentReceiptSent = true;
-            console.log(`[Webhook] ✅ Payment receipt email sent successfully to: ${customerEmail}`);
-        } catch (error) {
-            console.error(`[Webhook] ❌ Failed to send payment receipt email:`, error);
-            console.error(`[Webhook] Payment receipt error details:`, error.message);
-            console.error(`[Webhook] Payment receipt error stack:`, error.stack);
+            console.error(`[Webhook] ❌ Failed to send ${label} for order ${orderId}:`, error.message);
             if (error.response) {
-                console.error(`[Webhook] Payment receipt Brevo API error:`, JSON.stringify(error.response.body, null, 2));
+                console.error('[Webhook] Brevo response:', JSON.stringify(error.response.body || error.response.data || {}));
             }
-            // Don't throw - allow other emails to continue
         }
-        
-        // 3. Send Admin Notification
-        try {
-            const adminHtml = generateAdminOrderNotificationEmail({
-                orderId: orderId,
-                documentId: documentId,
-                orderDetails: {
-                    items: safeItems,
-                    subtotal: subtotal,
-                    shipping: shippingCost,
-                    total: total,
-                    paymentMethod: 'card',
-                    paymentStatus: 'paid',
-                    customerInfo: customerInfo
-                }
-            });
-            
-            await sendBrevoEmail(
-                adminEmail,
-                fromEmail,
-                `Nuovo Ordine Ricevuto #${orderId} - l'Olio di Valeria`,
-                adminHtml
-            );
-            
-            adminNotificationSent = true;
-            console.log(`[Webhook] ✅ Admin notification email sent to: ${adminEmail}`);
-        } catch (error) {
-            console.error(`[Webhook] ❌ Failed to send admin notification email:`, error);
-            console.error(`[Webhook] Admin notification error details:`, error.message);
-        }
-        
-        // Mark emails as sent in Firestore
-        const docRef = db.collection('orders').doc(documentId);
-        const emailUpdateData = {};
-        
-        if (orderConfirmationSent) {
-            emailUpdateData.emailSent = true;
-            emailUpdateData.emailSentAt = admin.firestore.FieldValue.serverTimestamp();
-        }
-        
-        if (paymentReceiptSent) {
-            emailUpdateData.paymentReceiptSent = true;
-            emailUpdateData.paymentReceiptSentAt = admin.firestore.FieldValue.serverTimestamp();
-        }
-        
-        if (adminNotificationSent) {
-            emailUpdateData.adminNotificationSent = true;
-            emailUpdateData.adminNotificationSentAt = admin.firestore.FieldValue.serverTimestamp();
-        }
-        
-        if (Object.keys(emailUpdateData).length > 0) {
-            await docRef.update(emailUpdateData);
-        }
-        
-        const successCount = [orderConfirmationSent, paymentReceiptSent, adminNotificationSent].filter(Boolean).length;
-        console.log(`[Webhook] Email sending complete: ${successCount}/3 emails sent successfully for order: ${orderId}`);
-        
-    } catch (emailError) {
-        console.error('[Webhook] Error sending emails:', emailError);
-        console.error('[Webhook] Email error stack:', emailError.stack);
-        // Don't fail the webhook - order is created, emails can be retried
-        try {
-            const docRef = db.collection('orders').doc(documentId);
-            await docRef.update({
-                emailError: emailError.message,
-                emailErrorAt: admin.firestore.FieldValue.serverTimestamp()
-            });
-        } catch (updateError) {
-            console.error('[Webhook] Failed to update order with email error:', updateError);
-        }
-        // Don't throw - allow webhook to succeed even if emails fail
+    };
+
+    if (sendConfirmation) {
+        await trySend('emailSent', 'order confirmation', customerEmail,
+            `Conferma Ordine #${orderId} - l'Olio di Valeria`,
+            () => generateOrderConfirmationEmail({
+                orderId,
+                customerName,
+                orderDetails: { ...details, shippingAddress: formatAddress(customerInfo) }
+            }));
     }
+
+    await trySend('paymentReceiptSent', 'payment receipt', customerEmail,
+        `Ricevuta Pagamento #${orderId} - l'Olio di Valeria`,
+        () => generatePaymentReceiptEmail({
+            orderId,
+            customerName,
+            orderDetails: { ...details, paymentTimestamp: admin.firestore.Timestamp.now() }
+        }));
+
+    await trySend('adminNotificationSent', 'admin payment notice', adminEmail,
+        `Pagamento ricevuto €${total.toFixed(2)} - Ordine #${orderId}`,
+        () => generateAdminOrderNotificationEmail({
+            orderId,
+            documentId,
+            orderDetails: { ...details, customerInfo }
+        }));
+
+    if (sent.length > 0) {
+        const flags = {};
+        for (const flag of sent) {
+            flags[flag] = true;
+            flags[`${flag}At`] = admin.firestore.FieldValue.serverTimestamp();
+        }
+        await db.collection('orders').doc(documentId).update(flags);
+    }
+    console.log(`[Webhook] Emails for order ${orderId}: ${sent.length ? sent.join(', ') : 'none'} sent`);
 };
 
 const logWebhookEvent = async (event, status, error = null, metadata = {}) => {
@@ -510,253 +380,167 @@ const handleChargeDisputed = async (charge) => {
     return result;
 };
 
-const handleCheckoutSessionCompleted = async (session, brevoApiKey, fromEmail, adminEmail) => {
-    console.log(`[Webhook] Processing checkout.session.completed: ${session.id}`);
-    console.log(`[Webhook] Session metadata:`, JSON.stringify(session.metadata || {}, null, 2));
-    console.log(`[Webhook] Session livemode:`, session.livemode);
-
+const parseJsonMetadata = (value, fallback) => {
+    if (!value) return fallback;
     try {
-        // Extract order data from session metadata
-        const metadata = session.metadata || {};
-        
-        if (!metadata.orderId) {
-            // Check if this is a test event from Stripe CLI (no metadata at all)
-            const hasAnyMetadata = Object.keys(metadata).length > 0;
-            if (!hasAnyMetadata && !session.livemode) {
-                console.warn(`[Webhook] Test event from Stripe CLI detected (no metadata). Skipping order creation. This is expected for CLI test events.`);
-                return {
-                    created: false,
-                    skipped: true,
-                    reason: 'test_event_no_metadata',
-                    message: 'Test event from Stripe CLI - metadata not available'
-                };
-            }
-            
-            // For real payments, metadata should always be present
-            console.error(`[Webhook] Order ID missing from checkout session metadata for session: ${session.id}`);
-            console.error(`[Webhook] Available metadata keys:`, Object.keys(metadata));
-            throw new Error('Order ID missing from checkout session metadata. This indicates the checkout session was not created with proper metadata.');
-        }
-
-        // Parse customer info from metadata
-        let customerInfo;
-        try {
-            customerInfo = JSON.parse(metadata.customerInfo || '{}');
-            if (!customerInfo.email) {
-                throw new Error('Customer email is required');
-            }
-        } catch (e) {
-            console.error('[Webhook] Failed to parse customerInfo from metadata:', e);
-            console.error('[Webhook] Raw customerInfo:', metadata.customerInfo);
-            return {
-                created: false,
-                skipped: true,
-                reason: 'invalid_customer_info',
-                message: `Invalid customer info in metadata: ${e.message}`
-            };
-        }
-
-        // Parse items from metadata
-        let items;
-        try {
-            items = JSON.parse(metadata.items || '[]');
-            if (!Array.isArray(items) || items.length === 0) {
-                throw new Error('Items array is empty or invalid');
-            }
-        } catch (e) {
-            console.error('[Webhook] Failed to parse items from metadata:', e);
-            console.error('[Webhook] Raw items:', metadata.items);
-            return {
-                created: false,
-                skipped: true,
-                reason: 'invalid_items',
-                message: `Invalid items in metadata: ${e.message}`
-            };
-        }
-
-        // Parse pricing
-        const subtotal = parseFloat(metadata.subtotal || '0');
-        const shippingCost = parseFloat(metadata.shippingCost || '0');
-        const total = parseFloat(metadata.total || '0');
-
-        // Determine payment status from session
-        const paymentStatus = session.payment_status === 'paid' ? 'paid' : 
-                            session.payment_status === 'unpaid' ? 'pending' : 
-                            'pending';
-
-        console.log(`[Webhook] Payment status determined: ${paymentStatus} (from session.payment_status: ${session.payment_status})`);
-
-        // Determine order status
-        const status = paymentStatus === 'paid' ? 'processing' : 'pending';
-        console.log(`[Webhook] Order status determined: ${status}`);
-
-        // Prepare order document matching existing schema
-        const orderData = {
-            orderId: metadata.orderId,
-            transactionId: session.id,
-            stripeCheckoutSessionId: session.id,
-            stripePaymentIntentId: session.payment_intent || null,
-            customerInfo: {
-                name: customerInfo.name || '',
-                email: customerInfo.email || session.customer_details?.email || '',
-                phone: customerInfo.phone || session.customer_details?.phone || '',
-                company: customerInfo.company || '',
-                address: customerInfo.address || session.shipping_details?.address?.line1 || '',
-                houseNumber: customerInfo.houseNumber || session.shipping_details?.address?.line2 || '',
-                city: customerInfo.city || session.shipping_details?.address?.city || '',
-                province: customerInfo.province || session.shipping_details?.address?.state || '',
-                postalCode: customerInfo.postalCode || session.shipping_details?.address?.postal_code || '',
-                country: customerInfo.country || session.shipping_details?.address?.country || 'IT',
-                customCountry: customerInfo.customCountry || '',
-                notes: customerInfo.notes || '',
-                marketingConsent: customerInfo.marketingConsent || false,
-                termsAccepted: customerInfo.termsAccepted || false
-            },
-            items: items,
-            subtotal: subtotal,
-            shippingCost: shippingCost,
-            shipping: shippingCost,
-            total: total,
-            paymentMethod: metadata.paymentMethod || 'card',
-            paymentStatus: paymentStatus,
-            status: status,
-            paymentProvider: 'Stripe',
-            paymentMetadata: {
-                checkoutSessionId: session.id,
-                paymentIntentId: session.payment_intent,
-                paymentStatus: session.payment_status
-            },
-            timestamp: admin.firestore.FieldValue.serverTimestamp(),
-            createdAt: admin.firestore.Timestamp.now()
-        };
-        const updateData = { ...orderData };
-        delete updateData.timestamp;
-        delete updateData.createdAt;
-
-        const ordersRef = db.collection('orders');
-
-        // Prefer updating an existing order created before redirect
-        const orderDocumentId = metadata.orderDocumentId || '';
-        if (orderDocumentId) {
-            const existingDoc = await ordersRef.doc(orderDocumentId).get();
-            if (existingDoc.exists) {
-                const existingData = existingDoc.data();
-                const emailsAlreadySent = existingData.emailSent && existingData.paymentReceiptSent;
-                
-                console.log(`[Webhook] Existing order email status - emailSent: ${existingData.emailSent}, paymentReceiptSent: ${existingData.paymentReceiptSent}, emailsAlreadySent: ${emailsAlreadySent}`);
-                
-                await existingDoc.ref.update({
-                    ...updateData,
-                    updatedAt: admin.firestore.FieldValue.serverTimestamp()
-                });
-                console.log(`[Webhook] Updated existing order by documentId: ${orderDocumentId}`);
-                
-                // Send emails if not already sent and payment is successful
-                console.log(`[Webhook] Checking email send conditions - emailsAlreadySent: ${emailsAlreadySent}, paymentStatus: ${paymentStatus}`);
-                if (!emailsAlreadySent && paymentStatus === 'paid') {
-                    console.log(`[Webhook] ✅ Calling sendStripeOrderEmails for existing order (documentId path)`);
-                    console.log(`[Webhook] Email function parameters - orderId: ${metadata.orderId}, documentId: ${orderDocumentId}, items: ${items.length}, total: ${total}`);
-                    try {
-                        await sendStripeOrderEmails(metadata.orderId, orderDocumentId, orderData, items, subtotal, shippingCost, total, customerInfo, brevoApiKey, fromEmail, adminEmail);
-                        console.log(`[Webhook] ✅ sendStripeOrderEmails completed for existing order (documentId): ${metadata.orderId}`);
-                    } catch (emailError) {
-                        console.error(`[Webhook] ❌ sendStripeOrderEmails threw an error (documentId path):`, emailError);
-                        console.error(`[Webhook] Email error stack:`, emailError.stack);
-                        // Don't throw - allow webhook to complete
-                    }
-                } else {
-                    console.log(`[Webhook] ⚠️ Skipping email send - emailsAlreadySent: ${emailsAlreadySent}, paymentStatus: ${paymentStatus}`);
-                }
-                
-                return {
-                    created: false,
-                    orderId: metadata.orderId,
-                    documentId: orderDocumentId,
-                    updated: true
-                };
-            }
-        }
-
-        // Fallback: find by orderId
-        const existingOrderQuery = await ordersRef
-            .where('orderId', '==', metadata.orderId)
-            .limit(1)
-            .get();
-
-        if (!existingOrderQuery.empty) {
-            const existingDoc = existingOrderQuery.docs[0];
-            const existingData = existingDoc.data();
-            const emailsAlreadySent = existingData.emailSent && existingData.paymentReceiptSent;
-            
-            console.log(`[Webhook] Existing order email status (orderId path) - emailSent: ${existingData.emailSent}, paymentReceiptSent: ${existingData.paymentReceiptSent}, emailsAlreadySent: ${emailsAlreadySent}`);
-            
-            await existingDoc.ref.update({
-                ...updateData,
-                updatedAt: admin.firestore.FieldValue.serverTimestamp()
-            });
-            console.log(`[Webhook] Updated existing order by orderId: ${metadata.orderId}`);
-            
-            // Send emails if not already sent and payment is successful
-            console.log(`[Webhook] Checking email send conditions (orderId path) - emailsAlreadySent: ${emailsAlreadySent}, paymentStatus: ${paymentStatus}`);
-            if (!emailsAlreadySent && paymentStatus === 'paid') {
-                console.log(`[Webhook] ✅ Calling sendStripeOrderEmails for existing order (orderId path)`);
-                console.log(`[Webhook] Email function parameters - orderId: ${metadata.orderId}, documentId: ${existingDoc.id}, items: ${items.length}, total: ${total}`);
-                try {
-                    await sendStripeOrderEmails(metadata.orderId, existingDoc.id, orderData, items, subtotal, shippingCost, total, customerInfo, brevoApiKey, fromEmail, adminEmail);
-                    console.log(`[Webhook] ✅ sendStripeOrderEmails completed for existing order (orderId): ${metadata.orderId}`);
-                } catch (emailError) {
-                    console.error(`[Webhook] ❌ sendStripeOrderEmails threw an error (orderId path):`, emailError);
-                    console.error(`[Webhook] Email error stack:`, emailError.stack);
-                    // Don't throw - allow webhook to complete
-                }
-            } else {
-                console.log(`[Webhook] ⚠️ Skipping email send (orderId path) - emailsAlreadySent: ${emailsAlreadySent}, paymentStatus: ${paymentStatus}`);
-            }
-            
-            return {
-                created: false,
-                orderId: metadata.orderId,
-                documentId: existingDoc.id,
-                updated: true
-            };
-        }
-
-        // Create order in Firestore
-        const docRef = await ordersRef.add(orderData);
-
-        console.log(`[Webhook] Order created from checkout session: ${docRef.id} (orderId: ${metadata.orderId})`);
-        console.log(`[Webhook] Checking payment status for email sending: paymentStatus=${paymentStatus}, brevoApiKey=${!!brevoApiKey}, fromEmail=${fromEmail}, adminEmail=${adminEmail}`);
-
-        // Send emails immediately for paid Stripe orders
-        if (paymentStatus === 'paid') {
-            console.log(`[Webhook] ✅ Payment status is 'paid', calling sendStripeOrderEmails for new order`);
-            console.log(`[Webhook] Email function parameters - orderId: ${metadata.orderId}, documentId: ${docRef.id}, items: ${items.length}, total: ${total}`);
-            try {
-                await sendStripeOrderEmails(metadata.orderId, docRef.id, orderData, items, subtotal, shippingCost, total, customerInfo, brevoApiKey, fromEmail, adminEmail);
-                console.log(`[Webhook] ✅ sendStripeOrderEmails completed for order: ${metadata.orderId}`);
-            } catch (emailError) {
-                console.error(`[Webhook] ❌ sendStripeOrderEmails threw an error:`, emailError);
-                console.error(`[Webhook] Email error stack:`, emailError.stack);
-                throw emailError;
-            }
-        } else {
-            console.log(`[Webhook] ⚠️ Payment status is '${paymentStatus}', skipping email send`);
-        }
-
-        return {
-            created: true,
-            orderId: metadata.orderId,
-            documentId: docRef.id,
-            paymentStatus: paymentStatus
-        };
-
-    } catch (error) {
-        console.error('[Webhook] Error handling checkout session completed:', error);
-        throw error;
+        return JSON.parse(value);
+    } catch (e) {
+        return fallback;
     }
 };
 
-const processWebhookEvent = async (event, brevoApiKey, fromEmail, adminEmail) => {
+// The checkout saves the order in Firestore before redirecting to Stripe and
+// puts its document id (orderDocumentId) and number (orderId) in the session
+// metadata. The cart and the customer details are read from that document.
+const findOrderForSession = async (session, metadata) => {
+    const ordersRef = db.collection('orders');
+    if (metadata.orderDocumentId) {
+        const snap = await ordersRef.doc(metadata.orderDocumentId).get();
+        if (snap.exists) return snap;
+    }
+    if (metadata.orderId) {
+        const byOrderId = await ordersRef.where('orderId', '==', metadata.orderId).limit(1).get();
+        if (!byOrderId.empty) return byOrderId.docs[0];
+    }
+    const bySession = await ordersRef.where('stripeCheckoutSessionId', '==', session.id).limit(1).get();
+    return bySession.empty ? null : bySession.docs[0];
+};
+
+// Last resort when the order document is missing: rebuild the order from the
+// session so a paid order is never lost. Old sessions carried the cart and the
+// customer as JSON metadata; current ones don't, so the lines come from Stripe.
+const buildOrderFromSession = async (session, metadata, stripeClient) => {
+    const details = session.customer_details || {};
+    const address = details.address || (session.shipping_details && session.shipping_details.address) || {};
+    const legacyCustomer = parseJsonMetadata(metadata.customerInfo, {});
+    let items = parseJsonMetadata(metadata.items, []);
+    let shippingCost = parseFloat(metadata.shippingCost || '0') || 0;
+
+    if ((!Array.isArray(items) || items.length === 0) && stripeClient) {
+        const lineItems = await stripeClient.checkout.sessions.listLineItems(session.id, { limit: 100 });
+        items = [];
+        shippingCost = 0;
+        for (const line of lineItems.data) {
+            const amount = (line.amount_total || 0) / 100;
+            if (line.description === 'Spedizione') {
+                shippingCost += amount;
+                continue;
+            }
+            const quantity = line.quantity || 1;
+            items.push({ name: line.description || 'Prodotto', quantity, price: amount / quantity });
+        }
+    }
+
+    const total = (session.amount_total || 0) / 100;
+    return {
+        orderId: metadata.orderId || session.id,
+        customerInfo: {
+            name: legacyCustomer.name || details.name || '',
+            email: legacyCustomer.email || details.email || session.customer_email || '',
+            phone: legacyCustomer.phone || details.phone || '',
+            address: legacyCustomer.address || address.line1 || '',
+            houseNumber: legacyCustomer.houseNumber || address.line2 || '',
+            city: legacyCustomer.city || address.city || '',
+            province: legacyCustomer.province || address.state || '',
+            postalCode: legacyCustomer.postalCode || address.postal_code || '',
+            country: legacyCustomer.country || address.country || 'IT',
+            notes: legacyCustomer.notes || ''
+        },
+        items: Array.isArray(items) ? items : [],
+        subtotal: Math.round((total - shippingCost) * 100) / 100,
+        shippingCost,
+        shipping: shippingCost,
+        total,
+        paymentMethod: 'card',
+        source: 'stripe_webhook_rebuild'
+    };
+};
+
+const handleCheckoutSessionCompleted = async (session, { stripeClient, brevoApiKey, fromEmail, adminEmail } = {}) => {
+    const metadata = session.metadata || {};
+    console.log(`[Webhook] Processing checkout.session.completed: ${session.id} (livemode: ${session.livemode}, payment_status: ${session.payment_status})`);
+    console.log('[Webhook] Session metadata:', JSON.stringify(metadata));
+
+    if (!metadata.orderId && !metadata.orderDocumentId) {
+        // Not started by the shop's checkout (a Stripe CLI test event, a Payment Link...).
+        console.warn(`[Webhook] Session ${session.id} has no order reference in its metadata, skipping`);
+        return { skipped: true, reason: 'no_order_reference' };
+    }
+
+    const paid = session.payment_status === 'paid';
+    const now = admin.firestore.FieldValue.serverTimestamp();
+    const updates = {
+        stripeCheckoutSessionId: session.id,
+        transactionId: session.id,
+        stripePaymentIntentId: session.payment_intent || null,
+        stripeAmount: session.amount_total != null ? session.amount_total : null,
+        stripeCurrency: session.currency || null,
+        paymentProvider: 'Stripe',
+        paymentMetadata: {
+            checkoutSessionId: session.id,
+            paymentIntentId: session.payment_intent || null,
+            paymentStatus: session.payment_status
+        },
+        lastWebhookEvent: 'checkout.session.completed',
+        lastWebhookTimestamp: now,
+        updatedAt: now
+    };
+
+    const orderSnap = await findOrderForSession(session, metadata);
+    let order;
+    let documentId;
+    let rebuilt = false;
+
+    if (orderSnap) {
+        order = orderSnap.data();
+        documentId = orderSnap.id;
+        if (paid) {
+            updates.paymentStatus = 'paid';
+            updates.paymentTimestamp = now;
+            // Move a waiting order forward, but never pull back one the shop has
+            // already moved on (e.g. shipped) when Stripe re-delivers the event.
+            if (!order.status || order.status === 'pending' || order.status === 'awaiting_payment') {
+                updates.status = 'processing';
+            }
+        }
+        await orderSnap.ref.update(updates);
+        console.log(`[Webhook] Order ${documentId} (${order.orderId}) updated, paymentStatus: ${updates.paymentStatus || order.paymentStatus}`);
+    } else {
+        console.warn(`[Webhook] No order found for session ${session.id} (orderId: ${metadata.orderId}, orderDocumentId: ${metadata.orderDocumentId}), rebuilding it from Stripe`);
+        order = await buildOrderFromSession(session, metadata, stripeClient);
+        Object.assign(order, updates, {
+            paymentStatus: paid ? 'paid' : 'pending',
+            status: paid ? 'processing' : 'pending',
+            paymentTimestamp: paid ? now : null,
+            timestamp: now,
+            createdAt: admin.firestore.Timestamp.now()
+        });
+        const ref = await db.collection('orders').add(order);
+        documentId = ref.id;
+        rebuilt = true;
+        console.log(`[Webhook] Order ${documentId} rebuilt from session ${session.id}`);
+    }
+
+    if (paid) {
+        await sendStripeOrderEmails({
+            orderId: order.orderId || metadata.orderId,
+            documentId,
+            order,
+            // A rebuilt order gets its confirmation from the onCreate trigger.
+            sendConfirmation: !rebuilt,
+            brevoApiKey,
+            fromEmail,
+            adminEmail
+        });
+    } else {
+        console.log(`[Webhook] Session ${session.id} is not paid yet (${session.payment_status}), no emails sent`);
+    }
+
+    return { orderId: order.orderId || metadata.orderId, documentId, paid, rebuilt };
+};
+
+// ctx: { stripeClient, brevoApiKey, fromEmail, adminEmail }
+const processWebhookEvent = async (event, ctx = {}) => {
     const eventType = event.type;
 
     console.log(`[Webhook] Processing event: ${eventType} (${event.id})`);
@@ -785,7 +569,7 @@ const processWebhookEvent = async (event, brevoApiKey, fromEmail, adminEmail) =>
                     break;
 
                 case 'checkout.session.completed':
-                    result = await handleCheckoutSessionCompleted(event.data.object, brevoApiKey, fromEmail, adminEmail);
+                    result = await handleCheckoutSessionCompleted(event.data.object, ctx);
                     break;
 
                 default:
@@ -794,7 +578,7 @@ const processWebhookEvent = async (event, brevoApiKey, fromEmail, adminEmail) =>
             }
 
             // Log successful processing (even if result indicates order not found - that's OK for some events)
-            await logWebhookEvent(event, 'success', null, result);
+            await logWebhookEvent(event, result && result.skipped ? 'skipped' : 'success', null, result);
             console.log(`[Webhook] Successfully processed event: ${event.id}`, result);
             
             return {
@@ -851,9 +635,9 @@ const handleStripeWebhook = async (req, res, stripeSecretKey, webhookSecret, bre
     }
 
     let event;
+    const stripeInstance = stripe(stripeSecretKey);
 
     try {
-        const stripeInstance = stripe(stripeSecretKey);
         event = stripeInstance.webhooks.constructEvent(
             req.rawBody,
             sig,
@@ -877,7 +661,12 @@ const handleStripeWebhook = async (req, res, stripeSecretKey, webhookSecret, bre
     }
 
     try {
-        const processResult = await processWebhookEvent(event, brevoApiKey, fromEmail, adminEmail);
+        const processResult = await processWebhookEvent(event, {
+            stripeClient: stripeInstance,
+            brevoApiKey,
+            fromEmail,
+            adminEmail
+        });
 
         if (!res.headersSent) {
             res.status(200).json({
@@ -907,17 +696,16 @@ const handleStripeWebhook = async (req, res, stripeSecretKey, webhookSecret, bre
             console.error('[Webhook] Failed to log error event:', logError);
         }
         
-        // Always return 200 OK to Stripe to acknowledge receipt and prevent retries
-        // This prevents Stripe from retrying the same event repeatedly
-        // We log the error internally for debugging
+        // Answer with an error so Stripe retries the event (for up to 3 days) and
+        // shows the failed delivery in its dashboard. Handlers are idempotent:
+        // each email is flagged on the order once sent, so a retry never repeats it.
         if (!res.headersSent) {
-            res.status(200).json({
+            res.status(500).json({
                 success: false,
                 received: true,
                 error: 'Error processing webhook event (logged internally)',
                 eventId: event?.id,
-                eventType: event?.type,
-                note: 'Event received and logged. Check logs for details.'
+                eventType: event?.type
             });
         } else {
             // If headers already sent, log a warning
